@@ -1,1237 +1,1067 @@
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>ชาตินี้เอาไงดี — เกมข้อความสำหรับคนเดียว</title>
+<title>ชีวิตติดกะ · ตลาดท่าลม</title>
 <style>
-:root{color-scheme:light dark;--ink:var(--foreground,#1a252a);--quiet:#59646a;--rule:var(--border,#d3d9da);--link:#005b58;--warn:#a3341a;--paper:var(--background,#fafaf7);--solid:#075851;--on:#fff}
-@media(prefers-color-scheme:dark){:root{--ink:var(--foreground,#edeeec);--quiet:#b4bfc2;--rule:var(--border,#455253);--link:#89dacc;--warn:#ffb89c;--paper:var(--background,#171b1e);--solid:#a4e9da;--on:#0d302a}}
+:root{color-scheme:light dark;--paper:#f8f6ef;--ink:#192e32;--dim:#566563;--line:#cbd1ca;--pale:#ebece3;--sea:#005d50;--deep:#05493e;--white:#fffcf4;--hot:#a43b21;--tint:#e0eee5;--shade:#edddc7;--focus:#ac4b16}
+@media(prefers-color-scheme:dark){:root{--paper:#151e20;--ink:#f5f2e9;--dim:#b5c4c0;--line:#40504f;--pale:#202e30;--sea:#8ee4c8;--deep:#b1ebd6;--white:#123b34;--hot:#ffb293;--tint:#233e39;--shade:#453527;--focus:#f2c09e}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Leelawadee UI","Noto Sans Thai",Tahoma,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-main{width:min(810px,100%);margin:0 auto;padding:clamp(13px,3.6vw,36px) clamp(15px,3.7vw,32px) 32px}
-h1,h2,h3,p,ul,ol,dl{margin:0}h1{font-size:clamp(23px,4.6vw,31px);line-height:1.35;letter-spacing:-.03em}h2{font-size:clamp(22px,4.2vw,28px);line-height:1.43;margin:10px 0 6px}h3{font-size:18px;line-height:1.5;margin:15px 0 5px}
-p+p,p+ul{margin-top:6px}p{overflow-wrap:anywhere}strong,b{font-weight:700}
-button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:transparent;border:none;border-radius:0;font-weight:600;padding:6px 0;line-height:1.45;text-align:left;color:var(--link);touch-action:manipulation}
-button:not(:disabled):hover{text-decoration:underline;text-underline-offset:4px}
-button:disabled{color:var(--quiet);cursor:default;font-weight:400}button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--link);outline-offset:3px}
-:focus:not(:focus-visible){outline:none}main:focus{outline:none}
-small,.small,.dim{font-size:.88em;color:var(--quiet)}.issue{color:var(--warn)}.em{color:var(--link);font-weight:700}
-header,.line,.nav,.actions,.tabular{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px}
-header{border-bottom:1px solid var(--rule);padding:0 0 12px;margin-bottom:13px}
-.nav{font-size:.9em;justify-content:flex-start;gap:0 17px}.nav button{padding:5px 0}
-.actions{margin:12px 0 6px;justify-content:flex-start;gap:6px 18px}
-.primary{background:var(--solid);color:var(--on);padding:9px 18px;border-radius:4px;text-align:center}
-button.primary:hover{text-decoration:none;filter:brightness(1.1)}
-hr{border:0;border-top:1px solid var(--rule);margin:14px 0}dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 22px;margin:14px 0}dt{color:var(--quiet)}dd{margin:0;overflow-wrap:anywhere}
-.choices{margin:13px 0 7px;border-top:1px solid var(--rule)}.choice{display:grid;grid-template-columns:1.65em minmax(0,1fr) max-content;align-items:center;gap:1px 4px;width:100%;padding:11px 0;border-bottom:1px solid var(--rule)}
-.choice small{display:block;grid-column:2/-1;line-height:1.53;font-weight:400;font-size:.86em}
-.choice .key{align-self:start;font-weight:500;font-size:.88em;padding-top:2px}.price{font-size:.91em;text-align:right;font-weight:600}
-.choice:hover:not(:disabled){text-decoration:none}.choice:hover:not(:disabled) .caption{text-decoration:underline;text-underline-offset:4px}
-.compact .choice{padding:8px 0}
-.stats{display:flex;flex-wrap:wrap;gap:0 17px;font-size:.9em;line-height:1.8;margin:4px 0 8px}.stats span{white-space:nowrap}.stats b{margin-left:3px}
-.tip{margin-top:8px;font-size:.9em;color:var(--quiet)}
-summary{color:var(--link);cursor:pointer;font-weight:600}details{margin-top:10px}details>p{margin-top:5px}
-.categories{display:flex;align-items:baseline;justify-content:flex-start;flex-wrap:wrap;gap:2px 25px;border-bottom:1px solid var(--rule);margin-top:5px;font-size:.94em}.categories button{font-weight:500;padding:7px 0 8px;border-bottom:2px solid transparent}.categories [aria-pressed=true]{border-bottom-color:currentColor;font-weight:750}.categories+.choices{border:0;margin-top:0}.extra summary{font-weight:500;font-size:.9em}.extra{margin:5px 0}.foot{margin-top:14px;font-size:.8em;color:var(--quiet);line-height:1.6;overflow-wrap:anywhere}
-ol,ul{padding-inline-start:1.32em}li+li{margin-top:4px}
-input,textarea{width:100%;border:1px solid var(--rule);background:var(--paper);padding:8px 10px;border-radius:3px}textarea{resize:vertical;min-height:86px;font-family:monospace;font-size:14px}label{display:block;margin:12px 0 5px}
-output{display:block;margin-top:6px}time{font-weight:650}.history section{padding-block:9px;border-bottom:1px solid var(--rule)}.history h3{margin:0 0 4px}
-@media(max-width:560px){.categories{justify-content:space-between;gap:2px 8px;font-size:.9em}.categories button{min-height:42px}.choice .price{font-size:.85em}body{font-size:16px}header{gap:4px 12px;padding-bottom:7px;margin-bottom:10px}.nav{gap:0 14px}h1{font-size:23px}h2{font-size:22px}h3{font-size:17px}.choice{grid-template-columns:1.37em minmax(0,1fr) max-content;padding:11px 0;gap:2px 3px}.choice small{font-size:.865em}.stats{gap:0 12px}.primary{padding:9px 15px}.actions{gap:5px 14px}dl{gap:7px 12px}.compact .choice{padding:9px 0}.price{font-size:.84em}}
-
-/* One pinned line carries the live time and cash above the short action list. */
-.hud{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:8px 0 9px;background:var(--paper);border-bottom:2px solid var(--rule);margin-bottom:8px;font-variant-numeric:tabular-nums}
-.hud .points{color:var(--link);display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap;font-size:.94em;font-weight:650;line-height:1.1}
-.hud .points.issue{color:var(--warn)}
-.points b{font-size:34px;line-height:1.2;font-weight:750;min-width:1.24em;text-align:center;letter-spacing:-.025em}
-.hud .balance{font-size:1em;white-space:nowrap}
-.hud .primary{margin-left:auto;white-space:nowrap;padding:8px 16px;min-height:40px}
-header{margin-bottom:10px}
-.line{overflow-wrap:anywhere}
-.live h1{font-size:22px}.ongoing{margin:0 0 4px}
-.live button,summary{scroll-margin-top:90px}
-.live .line{column-gap:8px}
-.eyebrow{color:var(--link);font-weight:700;font-size:.9em;margin-top:14px}
-.eyebrow+h2{margin-top:1px}
-.scene p,.surprise p{max-width:42em}
-.scene .choice,.surprise .choice{min-height:52px}
-.scene .price:empty,.surprise .price:empty{display:none}
-.scene .caption,.surprise .caption{grid-column:2/-1}
-.receipt{display:flex;align-items:baseline;gap:8px;justify-content:space-between;margin-bottom:4px;font-size:.93em;min-height:34px}
-.receipt span{overflow-wrap:anywhere}
-.receipt button{font-size:.98em;flex:none;min-width:40px;text-align:right;padding:6px 0}
-.town,.location{font-size:.89em;color:var(--quiet);line-height:1.55}
-.town{font-weight:600;color:var(--ink)}
-.location{margin:3px 0 0}
-.hud+.receipt{margin-top:-4px}
-.compact .action-row{padding:10px 0;min-height:49px;line-height:1.45}
-.action-row .caption{overflow-wrap:anywhere}
-.action-row .key{padding-top:1px}
-.action-row .place{font-size:.84em;font-weight:400;color:var(--quiet)}
-.rowcash{display:inline-block;white-space:nowrap;font-size:.88em;font-weight:550;margin-left:9px;color:var(--ink)}
-.action-row .price{font-size:.98em;white-space:nowrap;font-weight:700}
-.action-row:disabled .rowcash,.action-row:disabled .price{color:var(--quiet);font-weight:400}
-.action-row:disabled .issue{color:var(--quiet)}
-.extra{margin-top:7px}
-.extra summary{font-size:.9em;color:var(--quiet);padding:5px 0}
-.stats{gap:3px 20px;font-size:.98em}
-.stats b{margin-left:5px}
-.stats em{font-size:.9em;font-style:normal;font-weight:600}
-.good,.punch,.ongoing{color:var(--link)}
-.report h2{margin:6px 0 8px}
-.outcomes{margin:0 0 9px}
-.punch,.echo{font-weight:550}
-.outcomes .echo{font-size:.93em}
-.echo b{display:block;font-size:.92em}
-.summary-money{margin:4px 0;font-weight:550;font-size:.94em}
-.summary-money:empty{display:none}
-.report .stats,.period{padding-top:10px;margin-top:12px;border-top:1px solid var(--rule)}
-.period h3{margin:0 0 4px}
-.reasons{margin:11px 0 6px}
-details>summary{padding:4px 0}
-.reasons ol{margin-top:7px;font-size:.89em}
-.history details{margin:0}
-.history section{padding-block:5px}
-.history summary{font-weight:600}
-.report .actions{margin-top:15px}
-@media(max-width:560px){
- main{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom))}
- .live h1{font-size:19px}
- .live .nav{gap:0 10px}
- .hud{gap:4px 10px;padding:6px 0}
- .hud .points{font-size:14px;gap:4px}
- .points b{font-size:30px}
- .hud .balance{font-size:.93em}
- .hud .primary{min-height:38px;padding:7px 12px;font-size:.94em}
- .action-row .price{font-size:.93em}
- .compact .action-row{padding:10px 0}
- .stats{font-size:.92em;gap:3px 13px}
- .rowcash{margin-left:6px}
- .receipt{min-height:32px}
- .categories{gap:0 12px}
+body{background:var(--paper);color:var(--ink);margin:0;font:17px/1.55 "Leelawadee UI","Noto Sans Thai",Tahoma,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:930px;margin:auto;padding:24px clamp(16px,4vw,42px) 44px;outline:none}
+h1,h2,h3,p,ol,fieldset{margin:0}h1,h2,h3,strong,b{font-weight:720}
+h1{font-size:clamp(52px,11vw,84px);letter-spacing:-.055em;line-height:1.28;margin:28px 0 4px}
+h2{font-size:clamp(26px,5vw,34px);line-height:1.4;margin:15px 0 9px;letter-spacing:-.02em}
+h3{font-size:1.12em;margin:20px 0 6px}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{background:transparent;border:none;line-height:1.45;padding:7px 0;color:var(--sea);border-radius:4px;font-weight:650;touch-action:manipulation}
+button:disabled{color:var(--dim);cursor:default}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+button:hover:not(:disabled),summary:hover{text-decoration:underline;text-underline-offset:4px}
+button,summary,input{scroll-margin-top:112px}
+button.primary,button.secondary{padding:10px 20px;font-weight:700;white-space:nowrap;border:1px solid var(--sea)}
+button.primary{background:var(--sea);color:var(--white)}
+button.primary:hover:not(:disabled),.launch:hover:not(:disabled){background:var(--deep);text-decoration:none}
+button.secondary:hover:not(:disabled){background:var(--tint);text-decoration:none}
+small,.muted,.quiet,footer{font-size:.88em;color:var(--dim)}
+p,.pair,.playerline,summary,button{overflow-wrap:anywhere}
+p+p{margin-top:.28em}
+summary{font-weight:650;color:var(--sea);padding-block:9px}
+details{margin-top:9px}
+ol{padding-inline-start:1.35em}li+li{margin-top:.48em}
+.mast,header,.buttons,.pair,.playerline,.meta,.recent,.city,.placehead,.resume,.launch,.choices button,.hudtop,.sleep-line,header nav,.answer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.buttons{justify-content:flex-start;flex-wrap:wrap;gap:5px 20px;margin:18px 0}
+.mast,header{border-bottom:2px solid var(--ink);padding-bottom:8px}
+.mast span,.eyebrow{font-size:.86em;color:var(--sea);font-weight:700;letter-spacing:.025em}
+header strong{font-size:1.2em;letter-spacing:-.04em}header nav{gap:17px;font-size:.9em}
+main:not(.in-play){max-width:760px}
+.menu,.narrow{max-width:635px;margin:0 auto}
+.menu{padding-top:clamp(0px,4vw,32px)}
+.menu .mast span{font-size:1em;letter-spacing:.03em}
+.dek{font-size:1.12em;color:var(--dim);margin:0 0 30px}
+.dek strong{color:var(--ink);white-space:nowrap}
+.resume{padding:12px 0;border-top:1px solid var(--line);margin:0 0 9px}
+.launch{width:100%;color:var(--white);background:var(--sea);padding:18px 21px;text-align:left;margin-bottom:10px;border-radius:7px}
+.launch b{display:block;font-size:1.24em}
+.launch small{display:block;color:inherit;font-weight:450;margin-top:3px}
+.launch strong{white-space:nowrap;border-bottom:1px solid currentColor}
+.choices button{width:100%;padding:17px 4px;text-align:left;border-bottom:1px solid var(--line);border-radius:0}
+.choices b{font-size:1.09em;flex-shrink:0}
+.choices span{color:var(--dim);font-weight:450;font-size:.92em;text-align:right}
+footer{padding-top:22px;line-height:1.6}
+fieldset{padding:0;border:0;min-width:0}
+legend,label{display:block;font-size:.92em;font-weight:650;margin:15px 0 6px;padding:0}
+input{width:100%;min-width:0;background:var(--paper);border:1px solid var(--line);padding:10px 12px;border-radius:4px}
+.segment,.sleep-options{display:flex;gap:7px}
+.segment button,.sleep-options button{flex:1;min-width:0;border:1px solid var(--line);padding:10px 2px}
+button[aria-pressed=true]{background:var(--sea);color:var(--white);border-color:var(--sea)}
+form .muted,.notes{margin-top:14px}
+.positive{color:var(--sea)}.notice,.warn{color:var(--hot)!important}
+.notice{margin:5px 0 15px}.link{color:var(--sea)}
+.playerline{font-size:.93em;margin-top:11px;color:var(--dim);flex-wrap:wrap;row-gap:1px}
+.playerline b{color:var(--ink)}
+.hud{position:sticky;top:0;z-index:5;background:var(--paper);padding:3px 0 8px;border-bottom:2px solid var(--ink)}
+.hudtop{gap:clamp(12px,5vw,44px);justify-content:flex-start}
+.clock,.cash{font-size:1em;font-weight:550;white-space:nowrap;padding:3px 0;color:var(--ink);display:flex;align-items:baseline;gap:5px}
+.clock{color:var(--sea)}
+.clock span{order:-1}
+.clock strong,.cash strong,.result-number b{font-size:2em;font-weight:740;letter-spacing:-.035em;line-height:1.3}
+.cash strong{font-size:1.55em}
+.close-week{margin-left:auto}
+.stats{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.92em;gap:0 11px;color:var(--dim)}
+.stats b{color:var(--ink);padding-left:2px}.stats .warn b{color:inherit}.stats span{white-space:nowrap}
+.meta{font-size:.82em;flex-wrap:wrap;row-gap:0}
+.meta button{padding:5px 0;font-weight:500}
+.sleep-line,.recent{background:var(--tint);font-size:.9em;padding:8px 12px;line-height:1.6;min-height:48px;border-radius:4px}
+.sleep-line{justify-content:start;gap:6px;flex-wrap:wrap}
+.sleep-line button{padding:4px 12px}
+.sleep-line .quiet{margin-left:auto;font-size:.95em}
+.recent button{flex:none;padding:2px}
+.quip{color:var(--sea);font-size:.95em}
+.city{font-size:.88em;line-height:1.5;padding:11px 0;gap:12px;border-bottom:1px solid var(--line)}
+.city .quiet,.city .positive{font-size:1em;margin-top:1px}
+.offer-link{background:var(--shade);color:var(--ink);white-space:nowrap;padding:7px 11px}
+.district{display:grid;grid-template-columns:minmax(119px,22%) minmax(0,1fr);gap:25px;padding-top:12px}
+.where{display:flex;flex-direction:column;align-self:start;gap:2px}
+.where button{text-align:left;padding:9px 13px}
+.where button:not([aria-pressed=true]):hover,.act:not(:disabled):hover,.answer:not(:disabled):hover,.choices button:hover{background:var(--pale);text-decoration:none}
+.placehead{align-items:baseline;padding:5px 0 10px;flex-wrap:wrap;row-gap:0}
+.placehead strong{font-size:1.1em}
+.placehead span,.hint{font-size:.86em;color:var(--dim)}
+.hint{padding:0 0 9px}
+.act{display:grid;grid-template-columns:1.55em minmax(0,1fr) max-content;gap:3px;align-items:start;font-weight:450;color:var(--ink);text-align:left;width:100%;border-top:1px solid var(--line);border-radius:0;padding:11px 1px}
+.act .num{font-size:.85em;line-height:1.8;color:var(--dim)}
+.act b,.costtime{color:var(--sea);font-weight:700}
+.act .impact,.act .locked,.via,.act .place{font-size:.85em;color:var(--dim);line-height:1.45}
+.act .impact,.act .locked,.via{display:block;margin-top:2px}
+.act .place{margin-left:8px}
+.act .locked{color:var(--hot)}
+.costtime{text-align:right;white-space:nowrap}
+.via{font-size:.78em;font-weight:450}
+.act .price{display:inline-block;color:var(--sea);margin-left:9px;font-size:.91em;font-weight:650;white-space:nowrap}
+.act .cost{color:var(--hot)}
+.act:disabled b,.act:disabled .costtime,.act:disabled .price{color:var(--dim);font-weight:500}
+.exhausted{padding:14px 0}.exhausted p{margin-bottom:10px}
+.sleep-options button span,.sleep-options small{display:block;color:inherit;font-size:.86em;font-weight:450}
+.eyebrow{margin-top:22px}.eyebrow+h2{margin-top:5px}
+.event{max-width:640px;margin:20px auto 0}
+.answers{margin-top:17px;border-top:1px solid var(--line)}
+.answer{width:100%;border-bottom:1px solid var(--line);border-radius:0;padding:16px 3px;text-align:left}
+.answer span{color:var(--dim);font-size:.88em;font-weight:450;text-align:right}
+.totals{margin:17px 0 12px}
+.pair{padding:4px 0;align-items:baseline}.pair span{color:var(--dim)}
+.pair strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pair.sum{border-top:1px solid var(--line);margin-top:7px;padding-top:10px;font-size:1.09em}
+.pair.sum span{color:var(--ink);font-weight:650}
+.ledger,.notes,.book ol{font-size:.92em}
+.book{border-top:1px solid var(--line);padding-top:3px;margin-top:10px}
+.report .stats{padding:5px 0 11px}.bot-log{margin-bottom:12px}
+.scores{margin:16px 0}.scores details{margin:0;border-top:1px solid var(--line)}
+.scores summary{display:grid;grid-template-columns:2.2em 1fr max-content;align-items:center;gap:10px;padding:12px 0}
+.scores .rank{font-weight:550;color:var(--dim)}
+.scores b{font-size:1.32em}
+.scores .totals{margin:0 0 13px 3em;font-size:.9em}
+.result-number b{color:var(--sea);font-size:2.45em}
+@media(max-width:700px){
+ body{font-size:16px}main{padding:13px 16px 28px}
+ .district{display:block;padding-top:10px}.where{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+ .where button{text-align:center;padding:8px 0;font-size:.94em}
+ .actions{margin-top:6px}.hudtop{gap:18px}
+ .playerline{margin-top:9px}.placehead{padding:6px 0}
+ .sleep-line{gap:4px}.sleep-line button{padding:4px 8px}
+ .stats{font-size:.85em;column-gap:6px}.clock strong{font-size:1.9em}
+ .hudtop .primary{padding:8px 11px;font-size:.93em}.hudtop .cash strong{font-size:1.4em}
+ header{padding-bottom:4px}header nav{gap:13px}
+ .city{gap:5px;flex-wrap:wrap;padding:8px 0}.offer-link{padding:4px 7px}
+ .meta button{font-size:.98em}.sleep-options{gap:3px}
+ .sleep-options button,.segment button{font-size:.9em}
+ .choices button{padding-block:16px}
+ .score-number{white-space:nowrap}
 }
-@media(max-width:373px){
- .live .nav,.live header{gap:2px 8px;font-size:14px}
- .live h1{font-size:17px}
- .hud{gap:3px 7px}
- .hud .balance{font-size:13px}
- .hud .points{font-size:13px;gap:3px}
- .points b{font-size:27px}
- .hud .primary{padding:7px 10px}
- .categories{gap:2px 7px;font-size:.86em}
+@media(max-width:465px){
+ .clock span{display:none}.hudtop{gap:14px}
+ .act{grid-template-columns:1.24em minmax(0,1fr) max-content;padding:10px 0}
+ .act .price,.act .place{margin-left:5px}.act .place{display:none}.costtime{font-size:.93em}
+ .meta{gap:0 8px;font-size:.79em}.stats b{padding-left:0}
+ .sleep-line,.recent{padding:6px 8px;font-size:.87em;min-height:42px}
+ .sleep-line .quiet{margin-left:1px}.meta button{white-space:nowrap}
+ .city{font-size:.83em}.playerline{font-size:.87em}.stats{font-size:.83em}
+ .choices span{font-size:.85em}.launch{padding:15px}.launch b{font-size:1.17em}
+ .choices b{font-size:1em}.dek{font-size:1em}
+ .placehead span{font-size:.79em}.answer{flex-wrap:wrap;gap:3px 12px}
+ .menu h1{font-size:55px}.ledger{font-size:.88em}
 }
-</style></head>
+@media(max-width:374px){
+ main{padding-inline:11px}
+ header strong{font-size:1.06em}header nav{font-size:.85em;gap:9px}
+ .hudtop{gap:9px}.hudtop .clock{font-size:.86em}.hudtop .cash{font-size:.86em}
+ .hudtop .primary{padding:7px;font-size:.84em}
+ .stats{font-size:12px;column-gap:4px}.meta,.sleep-line{font-size:12px}
+ .sleep-line button{padding:4px 5px}.where button{font-size:.86em}
+ .choices button{flex-wrap:wrap;gap:0 6px}
+}
+</style>
+</head>
 <body>
-<main id="game" tabindex="-1"><noscript>โปรดเปิด JavaScript ในเบราว์เซอร์เพื่อเล่นเกมนี้</noscript></main>
+<main id="game" tabindex="-1"><noscript>โปรดเปิด JavaScript เพื่อเล่นชีวิตติดกะ</noscript></main>
 <script id="engine">
 'use strict';
-const Life=(()=>{
-const VERSION=3;
-const phases=[
-  ['ทารก',[0,1,2],50],['เด็ก',[6,9,12],70],['วัยรุ่น',[14,16,17],90],
-  ['วัยทำงาน',[18,21,25,30,37,45,54],100],['วัยชรา',[60,68,76,82],80]
-];
-const stages=phases.flatMap(([name,ages,time],phase)=>ages.map((age,k)=>({name,phase,age,time,no:k+1,count:ages.length})));
-const fmt=n=>Math.round(n).toLocaleString('en-US'), baht=n=>fmt(n)+' บาท', signed=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
-const clamp=(n,a=0,b=100)=>Math.min(b,Math.max(a,Math.round(n)));
-const stage=g=>stages[g.i];
-function roll(seed,tag){
- let x=(seed^0x9e3779b9)>>>0;
- for(let i=0;i<tag.length;i++)x=Math.imul(x^tag.charCodeAt(i),16777619);
- x=Math.imul(x^(x>>>16),0x7feb352d);
- x=Math.imul(x^(x>>>15),0x846ca68b);
- return (x^(x>>>16))>>>0;
-}
-const pick=(n,k,a)=>a[roll(n,k)%a.length];
-const given=['เจ้าเอย','มิน','ธาม','มะลิ','แก้ม','คิว','อุ่น','ต้นกล้า','นที','เจน','เหนือ','วิน','ปอ','ขิม','เมษา','ข้าวปั้น','พลอย','ตุลย์'];
-const dads=['วิทย์','เดช','หมึก','ณัฐ','แป๊ะ','ชาติ','มานพ','ภูมิ','เอก','อาทิตย์','ชาญ','ไก่','ทรงพล','อัคร'];
-const moms=['สายใจ','อ้อย','จันทร์','แหม่ม','บัว','ปราง','นิดา','อรุณี','แก้ว','กิ่ง','อร','วิภา','เพ็ญ','ขวัญ'];
-const jobs=[['ครู',2,3],['ช่างซ่อมรถ',2,1],['พนักงานออฟฟิศ',2,1],['เจ้าของร้านอาหาร',3,0],['คนขับรถส่งของ',1,0],['เจ้าของโรงพิมพ์',3,2],['พยาบาล',2,2],['คนทำสวน',1,1],['นักดนตรีอิสระ',1,0],['วิศวกร',3,2],['คนขายข้าวแกง',1,0],['ช่างตัดเสื้อ',2,1],['พนักงานร้านสะดวกซื้อ',1,1]];
-const familyTasks={
- 'ครู':'เตรียมใบงาน','ช่างซ่อมรถ':'จัดกล่องเครื่องมือ','พนักงานออฟฟิศ':'เรียงเอกสาร','เจ้าของร้านอาหาร':'เขียนเมนูประจำวัน',
- 'คนขับรถส่งของ':'วางเส้นทางส่งของ','เจ้าของโรงพิมพ์':'พับหนังสือเล่มจิ๋ว','พยาบาล':'ทำป้ายตารางเวร','คนทำสวน':'เพาะต้นกล้า',
- 'นักดนตรีอิสระ':'ซ้อมร้องประสาน','วิศวกร':'อ่านแบบแปลน','คนขายข้าวแกง':'เขียนป้ายราคา','ช่างตัดเสื้อ':'เลือกผ้าทำกระเป๋า',
- 'พนักงานร้านสะดวกซื้อ':'ฝึกทอนเงิน'
-};
-const traits=[['ใจอ่อน',6,5],['เข้มงวด',-3,-6],['รักการเรียน',1,12],['เชื่อว่าต้องพึ่งตัวเอง',0,-12],['ขี้เล่น',5,0],['ห่วงลูกมาก',7,9],['พูดน้อย',1,-1]];
-const homes=[['ห้องเช่าชั้นบนของร้านค้า',0,3],['บ้านไม้ของยาย',1,6],['แฟลตเก่าใกล้ตลาด',0,4],['ทาวน์เฮาส์สองชั้น',2,1],['บ้านเดี่ยวมีสนาม',3,0],['ห้องแถวหน้าปากซอย',1,3]];
-const areas=[
- ['ริมคลองสบาย','ตลาด','นั่งเรือไปตลาดฟรี'],['ชุมชนหลังโรงเรียน','โรงเรียน','เดินไปเรียนได้โดยไม่เสียเวลา'],
- ['ย่านสถานีรถไฟ','ที่ทำงาน','เดินทางไปที่ทำงานฟรี'],['ถนนสายเก่า','สวน','สวนอยู่หน้าบ้าน'],
- ['ชานเมืองใกล้มหาวิทยาลัย','วิทยาลัย','ไปวิทยาลัยไม่เสียเวลา'],['ซอยโรงพยาบาล','คลินิก','ไปคลินิกไม่เสียเวลา']
-];
-function birth(seed,name,version){
- const draw=(k,a)=>pick(seed,k,a);
- const parent=(id,names)=>({name:draw(id,names),job:draw(id+'job',jobs),trait:draw(id+'trait',traits)});
- const dad=parent('dad',dads),mom=parent('mom',moms),home=draw('home',homes),area=draw('area',areas);
- const resources=dad.job[1]+mom.job[1]+home[1];
- const talent=draw('gift',['หัวไว','ช่างคุย','ใจเย็น','แข็งแรง','หัวการค้า']);
- const initial=(resources-1)*2800;
- return {version,seed,name:name||draw('you',given),dad,mom,area,home,resources,talent,initial,uncle:draw('uncle',['ชู','แสง','เมฆ','ทวี','พล','พร','ยศ']),
- friend:draw('friend',['ปาล์ม','นัท','มอส','ใบชา','ออม','โบ','ภู','เจ']),secret:roll(seed,'old-album')%5===0,
- phase:'birth',i:0,hp:76+home[2],joy:65,bond:55+dad.trait[1]+mom.trait[1],stress:4,
- know:1+dad.job[2]+mom.job[2],cash:0,xp:0,edu:0,job:0,shops:0,sold:0,help:0,fund:0,
- flags:{},time:0,where:'บ้าน',fed:true,homeType:'family',journal:[],last:'',loss:0};
-}
-const statNames={cash:'เงิน',hp:'สุขภาพ',joy:'ความสุข',bond:'ผูกพัน',stress:'เครียด',know:'ความรู้',xp:'ประสบการณ์',edu:'วิชา',time:'เวลา',fund:'กองทุน',help:'ทุนเรียน'};
-const stats=['hp','joy','bond','stress','know'];
-// The five personal stats and experience settle together. Spending, inventory
-// and the time clock are live. A pending gain never unlocks a job mid-turn.
-const hidden=[...stats,'xp'];
-const shift=(g,delta)=>{
- for(const [k,v] of Object.entries(delta)){
-  const dest=g.pending&&hidden.includes(k)?g.pending:g;
-  dest[k]=stats.includes(k)?clamp(dest[k]+v):dest[k]+v;
- }
-};
-const describe=d=>Object.entries(d).filter(([k,v])=>v&&statNames[k]).map(([k,v])=>k==='cash'?signed(v)+' บาท':k==='help'?(v>0?'เรียนฟรี '+v+' ครั้ง':'ใช้ทุน 1 ครั้ง'):statNames[k]+' '+signed(v)).join(' · ');
-const value=(g,k)=>g.pending?.[k]??g[k];
-const snap=g=>Object.fromEntries(Object.keys(statNames).map(k=>[k,value(g,k)]));
-const diff=(from,g,skip=[])=>Object.fromEntries(Object.keys(statNames).filter(k=>!skip.includes(k)&&value(g,k)!==from[k]).map(k=>[k,value(g,k)-from[k]]));
-const beginChanges=g=>{g.pending=Object.fromEntries(hidden.map(k=>[k,g[k]]))};
-const opt=(name,delta,after,flags={},lock='')=>({name,delta,after,flags,lock});
-const scene=(name,text,...options)=>({name,text,options});
-const afford=(g,n)=>g.cash<n?'ต้องมีเงินสด '+baht(n):'';
-function door(g){
- const v=roll(g.seed,'door')%100;
- const backing=clamp(Math.round((g.bond-60)*.43+(g.resources-5)*3+(g.dad.trait[2]+g.mom.trait[2])*.56),-20,20);
- const out=clamp(27-backing,9,52),study=clamp(28+backing+Math.floor(g.know/5),13,60);
- return v<out?'out':v>=100-study?'study':v%2===0?'family':'choice';
-}
-
-function story(g) {
- const {age:a}=stage(g),f=g.flags,u='ลุง'+g.uncle,p=g.friend;
- const k=roll(g.seed,'episode'+a),v=k%2;
- const s=scene,o=opt,pay=n=>afford(g,n);
- if(a===0)return v?s('ตีสามสิบเจ็ดนาที','ทั้งบ้านเพิ่งหลับ คุณลืมตาขึ้นมาเจอพ่อยืนชงนม ใครสักคนกำลังจะได้นอนต่อ',
-  o('ส่งเสียงเรียกพ่อ',{bond:5,joy:3},'พ่ออุ้มคุณเดินรอบห้องจนจำรอยร้าวบนฝ้าได้ทุกเส้น',{night:'dad'}),
-  o('กำมือแม่ไว้แล้วหลับต่อ',{hp:5,bond:3},'แม่ค่อย ๆ ดึงมือออก คุณกำแน่นกว่าเดิม',{night:'mom'}),
-  o('จ้องพัดลมเพดานอย่างจริงจัง',{know:3,joy:4},'นั่นคือสิ่งแรกในโลกที่คุณอยากรู้ว่ามันหมุนได้ยังไง',{night:'fan'})):
-  s('เสียงแรกในบ้าน','คนทั้งบ้านยื่นหน้าเข้ามาดู มีคนเคาะช้อนกับแก้วเบา ๆ รอว่าคุณจะหันไปทางไหน',
-   o('หันตามเสียงช้อน',{know:3,joy:3},'แม่เก็บช้อนคันนั้นไว้ในลิ้นชัก',{night:'spoon'}),
-   o('ยิ้มให้พ่อ',{bond:6,joy:3},'พ่อเล่าเรื่องรอยยิ้มนี้ซ้ำไปอีกหลายปี',{night:'dad'}),
-   o('หาวแล้วซบแม่',{hp:6,bond:2},'ทั้งห้องลดเสียงลงพร้อมกัน',{night:'mom'}));
- if(a===1)return v?s('คำแรก','พ่อกับแม่ผลัดกันสอนให้เรียกตัวเอง ส่วนคนข้างบ้านกำลังซ่อมรั้วอยู่พอดี',
-  o('เรียก “พ่อ”',{bond:6},'พ่อเก็บเสียงนี้เป็นเสียงเรียกเข้าอยู่สามปี',{word:'พ่อ'}),
-  o('เรียก “แม่”',{bond:6},'แม่หัวเราะจนทำช้อนตก',{word:'แม่'}),
-  o('ชี้ไปนอกรั้วแล้วเรียก “ลุง”',{joy:8,know:2},`${u}ทำค้อนหลุดมือ ไม่มีใครคาดว่าคำแรกจะเป็นคำนี้`,{word:'ลุง',hint:true})):
-  s('แข่งเดินสามก้าว',`พ่อรออยู่ปลายเสื่อ แม่ถือกล้วยไว้ให้ ส่วน${u}เอารถของเล่นมาฝาก`,
-   o('เดินไปหาพ่อ',{hp:5,bond:3},'ก้าวที่สองก็เซลงอ้อมแขนพ่อพอดี',{walk:'พ่อ'}),
-   o('คลานไปเอากล้วย',{hp:4,joy:5},'คุณค้นพบว่าความเร็วสำคัญกว่าท่าทาง',{walk:'กล้วย'}),
-   o('เข็นรถไปหาคนข้างบ้าน',{know:3,bond:3},`${u}เขียนชื่อคุณไว้ใต้ท้องรถ`,{hint:true,walk:'รถ'}));
- if(a===2)return v?s('กำแพงว่าง ๆ กับสีแท่งหนึ่ง','กระดาษอยู่ซ้ายมือ กำแพงสีขาวอยู่ตรงหน้า คุณมีดินสอสีแดงอยู่แท่งเดียว',
-  o('ลองวาดรูปครอบครัวลงกระดาษ',{know:4,bond:4},'รูปคนแขนยาวสามคนขึ้นไปอยู่บนตู้เย็น',{art:true}),
-  o('วาดประตูอีกบานบนกำแพง',{joy:10,bond:-3},'พ่อทาสีทับ แต่เว้นลูกบิดเล็ก ๆ นั้นไว้',{art:true}),
-  o('ยื่นสีให้แม่วาดด้วยกัน',{bond:7,joy:4},'แม่วาดเรือลำหนึ่งที่เหมือนรองเท้ามากกว่าเรือ',{paper:true})):
-  s('กล่องที่แพงกว่าของเล่น','ญาติซื้อหุ่นยนต์ตัวใหญ่มาให้ แต่กล่องกระดาษดูน่าสนใจกว่าเยอะ',
-   o('ทำกล่องเป็นบ้าน',{know:4,joy:4},'บ้านหลังแรกมีประตูหนึ่งบานและหน้าต่างที่พ่อช่วยเจาะ',{craft:true}),
-   o('พาหุ่นยนต์ไปเดินเล่น',{hp:6,joy:4},'คุณพาเพื่อนใหม่ไปทั่วซอย',{craft:false}),
-   o('ชวนแม่มาเล่นขายของ',{bond:6,know:2},'คุณขายกล่องเปล่าให้แม่ได้หนึ่งกอด',{vendor:true}));
- if(a===6)return v?s('เงินค่าขนมวันแรก',`${p}นั่งข้างคุณในห้อง ป.1 วันนี้เพื่อนลืมกล่องข้าว คุณมีพอซื้อข้าวกับขนมอย่างละชิ้น`,
-  o('แบ่งข้าวกันคนละครึ่ง',{bond:7,joy:5},`หลังจากนั้น${p}จองที่นั่งข้างคุณทุกเช้า`,{best:true}),
-  o('ชวนไปช่วยครูยกสมุดแลกขนม',{know:4,bond:3},'สองคนได้ขนมมาคนละห่อ',{best:true}),
-  o('หยอดเงินค่าขนมใส่กระปุก',{cash:800,joy:-2},'เสียงเหรียญดังขึ้นอีกนิดทุกเย็น',{pig:true})):
-  s('โต๊ะริมหน้าต่าง',`มีที่ว่างสองที่ ข้าง${p}ที่กำลังต่อจรวด กับข้างชั้นหนังสือที่ครูเพิ่งจัดใหม่`,
-   o(`นั่งข้าง${p}`,{joy:6,bond:6},'จรวดลำแรกพุ่งเข้าตะกร้าผ้าของครู',{best:true}),
-   o('นั่งอ่านหนังสือ',{know:6,joy:1},'คุณอ่านเรื่องนักสำรวจซ้ำจนเล่าต่อได้ทั้งเล่ม',{book:true}),
-   o('ไปช่วยครูจัดโต๊ะเพิ่ม',{hp:4,know:2,bond:4},'จากนี้มีมุมต่อจรวดอยู่ข้างชั้นหนังสือ',{craft:true}));
- if(a===9)return s('รูปที่หล่นจากอัลบั้ม',
-  g.secret?`ในรูปก่อนคุณเกิด แม่ยืนข้าง${u} ริมรูปถูกพับไว้ พ่อชะงักนิดหนึ่งตอนเห็นคุณถือมัน`:
-  `ในรูปเก่า พ่อ แม่ กับ${u}ยืนเรียงกันหน้าบ้านหลังแรก มีตัวเลขเขียนไว้ด้านหลัง`,
-  o('พลิกดูด้านหลังและเก็บรูปไว้',{know:3,joy:1},g.secret?'หลังรูปเขียนว่า “วันที่เราตกลงกันว่าจะดูแลเด็กคนนี้”':'ตัวเลขคือบ้านเลขที่เก่าของยาย คุณเก็บรูปลงซอง',{photo:true}),
-  o('เอารูปไปถามพ่อ',{bond:7},g.secret?'พ่อบอกว่า “ไว้โตกว่านี้เราค่อยคุยกันนะ” แล้วลูบหัวคุณ':'พ่อลุกไปหยิบอัลบั้มเล่มที่สอง เรื่องเล่ายาวไปจนดึก',{asked:true}),
-  o('ใส่กลับแล้วไปปั่นจักรยาน',{hp:6,joy:5},'เย็นนั้นคุณปั่นได้โดยไม่ต้องใช้ล้อพยุง',{cycling:true}));
- if(a===12)return f.art||f.craft||v?s('โต๊ะเดียวในงานโรงเรียน',`${p}ขอให้ช่วยคิดว่าจะขายอะไรดี โรงเรียนให้โต๊ะมาหนึ่งตัว ไม่มีงบตั้งต้น`,
-  o('วาดรูปเพื่อนแลกค่าขนม',{cash:f.art?3400:1800,know:3},'รูปแรกขายให้เจ้าตัว รูปที่สองขายให้แม่ของเจ้าตัว',{draw:true}),
-  o('เปิดร้านน้ำสมุนไพร',{cash:f.vendor?4000:2400,xp:1,stress:4},'คุณได้เรียนรู้ว่าน้ำแข็งก็มีต้นทุน',{seller:true}),
-  o('ทำโต๊ะรับฝากกระเป๋าฟรี',{bond:8,joy:6},'มีคนแวะมาคุยทั้งวัน',{best:true})):
-  s('ค่ายปิดเทอม','โรงเรียนจัดค่ายครั้งแรกที่ต้องนอนค้าง คุณมีเวลาสมัครได้แค่ค่ายเดียว',
-   o('ค่ายหุ่นยนต์',{know:7,stress:4},'หุ่นของคุณหมุนเป็นวงกลม แต่อย่างน้อยมันก็ขยับ',{tools:true}),
-   o('ค่ายกีฬา',{hp:9,joy:4},'คุณได้เหรียญกระดาษจากเพื่อนร่วมทีม',{team:true}),
-   o('กลับไปช่วยที่บ้าน',{cash:1800,bond:8},'แม่ให้ค่าขนมเพิ่มพร้อมสอนจดบัญชี',{seller:true}));
- if(a===14)return v?s('เพื่อนคนหนึ่งไม่มีชุดพละ',`${p}ไม่ยอมลงสนามมาสองอาทิตย์แล้ว วันนี้คุณเพิ่งรู้ว่าชุดเก่าใส่ไม่ได้`,
-  o('ช่วยกันหาชุดมือสอง',{bond:9,joy:4},'เพื่อนชวนคุณซ้อมแข่งผลัดหลังเลิกเรียน',{best:true}),
-  o('ออกเงินซื้อให้',{cash:-700,bond:12,joy:6},'เพื่อนจำเรื่องนี้ได้นานกว่าที่คุณคิด',{best:true,helped:true},pay(700)),
-  o('ขอครูตั้งกองกลางของห้อง',{know:5,stress:5,bond:4},'ทั้งห้องเริ่มแลกของที่ไม่ได้ใช้',{organise:true})):
-  s('คลิปแรกในชีวิต','เพื่อนในห้องกำลังประกวดคลิปหนึ่งนาที หัวข้อ “อีกสิบปีฉันจะอยู่ที่ไหน”',
-   o('เป็นคนตัดต่อ',{know:5,xp:1,stress:5},'คลิปหนึ่งนาทีใช้เวลาตัดถึงตีสอง',{cut:true}),
-   o('เล่นเป็นเจ้าของร้านขายข้าว',{cash:1300,joy:7},'คนดูถามว่าร้านอยู่ไหน ทั้งที่ยังไม่มีร้านจริง',{seller:true}),
-   o('ชวนพ่อแม่มาเข้ากล้อง',{bond:10,joy:5},'พ่อเตรียมบทไว้สี่หน้า กล้องถ่ายได้แค่สิบวินาที',{film:true}));
- if(a===16)return s('เย็นวันหนึ่งข้างรั้ว',
-  f.photo||f.asked?`${u}เอากล่องเหล็กเก่ามาฝาก บอกว่า “สงสัยเรื่องรูปวันนั้นอยู่ใช่ไหม”`:
-  `${u}กำลังจะย้ายบ้าน แกวางกล่องเหล็กไว้แล้วพูดว่า “ของบางอย่างควรเก็บไว้จนกว่าเราจะพร้อม”`,
-  o('รับกล่องมาเก็บไว้',{know:4},g.secret?'ในกล่องมีซองปิดผนึกระบุว่า “เปิดเมื่ออายุครบ 25 ปี”':'คุณเจอแผนที่ซอยสมัยก่อนกับสมุดบันทึกรายรับร้านเก่า',{box:true}),
-  o('ขอให้พ่อกับแม่ช่วยเล่าเรื่องเก่า',{bond:10,stress:-6},'คืนนั้นทุกคนนั่งคุยกันนานกว่าปกติ แม่สัญญาว่าจะตอบเมื่อคุณพร้อม',{talk:true}),
-  o('ช่วยขนของวันหยุด',{cash:4200,hp:-2,xp:1},'ลุงฝากค่าขนมไว้ให้ พร้อมที่อยู่ใหม่หลังกล่อง',{move:true}));
- if(a===17)return s('ก่อนเทอมสุดท้าย',
-  `โรงเรียนให้เขียนคำสัญญาหนึ่งข้อถึงตัวเองในวันเกษียณ คุณจะฝากประโยคไหนไว้ในซอง`,
-  o('จะมีเงินสำรองอย่างน้อย 300,000 บาท',{cash:3000},'คุณเริ่มจดรายรับรายจ่ายลงสมุด',{dream:'money'}),
-  o('จะเปิดร้านของตัวเองให้ได้ 2 สาขา',{xp:1},'คุณร่างชื่อร้านไว้เต็มหน้าสุดท้าย',{dream:'shop'}),
-  o('จะได้เป็นหัวหน้าทีมสักครั้ง',{know:5},'คุณเริ่มสนใจว่าคนที่นำทีมเก่งทำอะไรกันบ้าง',{dream:'job'}),
-  o('จะกินข้าวกับคนที่รักอย่างน้อย 5 ตอน และมีความผูกพัน 75 ขึ้นไป',{bond:6},'คุณวาดโต๊ะกินข้าวตัวเดิมไว้ท้ายจดหมาย',{dream:'family'}));
-
- if(a===18){
-  const d=door(g);
-  if(d==='out')return s('กระเป๋าหนึ่งใบหน้าบ้าน',
-   'วันเกิดครบ 18 ปี คุณกลับมาเจอกระเป๋าวางหน้าประตู พ่อบอกว่า “จากวันนี้ต้องหางานเลี้ยงตัวเองแล้วนะ” คืนนี้คุณจะนอนที่ไหน',
-   o('ไปศูนย์พักชั่วคราว แล้วรับงานตลาดทันที',{cash:16000,xp:1,stress:12,bond:-8,time:-20},'คุณยกของจนร้านสุดท้ายปิด มีเงินก้อนแรกแล้ว แต่ที่พักชั่วคราวทำให้เหนื่อยง่าย รีบเก็บเงินเช่าห้อง',{door:'out',stay:'shelter'}),
-   o(`ขอแบ่งห้องกับ${p}`,{cash:f.best?-1500:-5000,bond:6,stress:4},f.best?'เพื่อนเก่าจำวันที่คุณเคยช่วยไว้ได้ ค่ามัดจำเลยเหลือนิดเดียว':'คุณได้ที่นอนใกล้ตลาด แต่ต้องผลัดกันทำความสะอาด',{door:'out',stay:'shared'},pay(f.best?1500:5000)),
-   o('สมัครเป็นลูกมือร้านที่มีหอพัก',{job:1,stress:7,bond:-5},'ร้านรับคุณเข้าทำงานพร้อมที่พักฟรีจนกว่าจะเปลี่ยนงานหรือเกษียณ',{door:'out',stay:'dorm'}));
-  if(d==='study')return s('ซองค่าเทอมบนโต๊ะข้าว',
-   'แม่ดันซองเงินมาตรงหน้า “ถ้าอยากเรียนต่อ ที่บ้านช่วยไหว” พ่อเอาตารางเรียนมานั่งดูด้วย คุณอยากเริ่มต้นอย่างไร',
-   o('รับทุนแล้วเรียนต่อที่วิทยาลัย',{help:3,know:4,bond:5},'ครอบครัวจ่ายค่าเรียนให้ 3 วิชา เลือกไปเรียนที่วิทยาลัยเพื่อรับวุฒิ',{door:'study',funded:true}),
-   o('เรียนไปด้วย ทำงานไปด้วย',{help:2,xp:1,cash:8000,stress:4},'คุณได้ทุนสองวิชากับงานผู้ช่วยชั่วคราว',{door:'study',cooperative:true}),
-   o('ขอใช้เงินเป็นทุนเปิดร้าน',{cash:29000,bond:-3},'แม่ขอให้คุณเก็บบัญชีร้านทุกเดือน',{door:'study',backer:true}));
-  if(d==='family')return s('ป้ายรับสมัครคนในบ้าน',
-   `งานของแม่ที่เป็น${g.mom.job[0]}กำลังยุ่ง พ่ออยากให้คุณช่วยสักพัก แต่คุณก็มีแผนของตัวเอง`,
-   o('ทำงานกับแม่',{xp:2,cash:12000,bond:8,time:-20},'คุณได้รู้ว่ากว่าที่บ้านจะหาเงินมาได้ต้องทำอะไรบ้าง',{door:'family',familyBiz:true}),
-   o('ขอสมัครงานที่ศูนย์อาชีพ',{job:1,joy:4},'คุณได้งานประจำแรก ที่บ้านให้พักต่อได้',{door:'family'}),
-   o('ขอทุนจากชุมชน',{help:g.know>=40?3:1,know:3},'ผลการเรียนตอนเด็กถูกนำมาพิจารณา คุณได้สิทธิ์เรียนที่วิทยาลัย',{door:'family'}));
-  return s('กุญแจสำรอง','ครอบครัวให้คุณเลือกว่าจะอยู่บ้านต่อหรือออกไปตั้งตัว คุณวางแผนอย่างไรกับอิสรภาพครั้งแรก',
-   o('อยู่บ้านและช่วยออกค่าใช้จ่าย',{bond:6,joy:3},'คุณมีบ้านให้กลับทุกวัน และที่บ้านช่วยแนะนำลูกค้ากลุ่มแรก',{door:'choice',regular:true}),
-   o('เช่าห้องใกล้ที่ทำงาน',{cash:-8000,joy:12},'คุณมีห้องของตัวเองและเดินไปทำงานฟรี',{door:'choice',stay:'rent'},pay(8000)),
-   o('รับงานฝึกอาชีพต่างอำเภอ',{cash:11000,xp:2,time:-20,know:4},'คุณกลับมาพร้อมใบรับรองการทำงาน',{door:'choice',toolkit:true}));
- }
- if(a===21 && f.door==='out')return s('เบอร์บ้านที่ไม่ได้รับสาย',
-  'ไม่มีใครโทรมาหาคุณตั้งแต่วันนั้น วันนี้มีสายที่ไม่ได้รับสามสายจากพ่อ',
-  o('โทรกลับแล้วนัดกินข้าว',{bond:17,joy:6,stress:-6},g.version>=2?'พ่อขอโทษที่วันนั้นไม่ได้ถามว่าคุณจะนอนไหน เขาเก็บห้องคุณไว้ ถ้าอยากกลับ เลือกได้ที่ “ที่พัก”':'พ่อขอโทษที่วันนั้นไม่ได้ถามว่าคุณจะนอนไหน คุณกลับไปเยี่ยมบ้านได้',{reconcile:true}),
-  o('ฝากข้อความสั้น ๆ ว่ายังสบายดี',{bond:5,stress:-8},'คุณยังต้องการเวลา แต่ไม่ต้องหลบเบอร์นี้อีกแล้ว',{space:true}),
-  o('ไปคุยกับคนที่ช่วยคุณในวันนั้น',{joy:10,bond:7,xp:1},'คำแนะนำครั้งนั้นพาคุณไปรู้จักลูกค้าใหม่',{regular:true}));
- if(a===21 && f.lessons>=3)return s('งานแรกที่มีชื่อเราอยู่บนป้าย',
-  `${f.teacher}ส่งรูปคุณตอนช่วยงานที่บ้านมาให้ดู “ยังจำที่เราทำด้วยกันได้ไหม” คนในซอยอยากจ้างคุณจัดงานเปิดตลาดเสาร์นี้`,
-  o('ลองรับงานด้วยตัวเอง',{cash:23000,xp:2,time:-20,stress:8},'คุณเซ็นรับเงินด้วยชื่อตัวเองเป็นครั้งแรก ภูมิใจกว่าที่คิด',{ownName:true}),
-  o(`ชวน${f.teacher}มาช่วยเหมือนเมื่อก่อน`,{cash:14000,bond:12,joy:5,time:-15},'พอจบงาน คนแถวนั้นก็เริ่มแวะมาถามว่าเปิดร้านที่ไหน ถ้ามีร้านจะรับเพิ่มตอนละ 5,000 บาท',{regular:true,parentCrew:true}),
-  o(`สอน${p}ให้รับงานต่อ แล้วไปเรียน`,{help:g.edu<3?Math.min(2,3-g.edu):0,know:6,bond:6},'คุณได้คนไว้ใจมาช่วยรับงาน ส่วนตัวเองมีเวลาเรียนสิ่งที่สนใจ',{mentor:true}));
- if(a===21 && g.version>=2 && g.edu===3)return s('วันรับวุฒิที่ฝนตก',
-  `โรงเรียนเก่าขอให้คุณกลับมาเล่าเรื่องเรียนต่อ บริษัทที่ไปฝึกงานก็เรียกสัมภาษณ์วันเดียวกัน ${p}อาสาให้ยืมรถ`,
-  o('กลับไปคุยกับรุ่นน้อง',{joy:8,know:4,bond:7},'วันนั้นมีคนยกมือถามเยอะจนคุณต้องนั่งต่อที่โรงอาหาร หลังเกษียณ คุณจะรับงานสอนพิเศษได้',{mentor:true}),
-  o('ไปทดสอบงานกับบริษัท',{cash:16000,xp:2,stress:6,time:-15},'คุณได้ค่าจ้างทดลองงาน กับเบอร์โทรที่เขาบอกให้เก็บไว้ให้ดี',{intern:true}),
-  o(`ไปฉลองกับ${p}`,{joy:13,stress:-17,bond:6},'ทั้งสองคนถ่ายรูปชุดเปียกฝนไว้ในซองใส่วุฒิ',{best:true}));
- if(a===21)return s('ก๋วยเตี๋ยว 80 ชาม',
-  `ป้าหวานต้องส่งก๋วยเตี๋ยวงานใหญ่ แต่เวลาตรงกับนัดสัมภาษณ์ทุนของคุณพอดี ${p}บอกว่า “ถ้าอยากให้ช่วยก็โทรมานะ”`,
-  o('ไปสัมภาษณ์ทุน',{help:2,know:4},'คุณได้ทุนสองวิชาและรู้จักอาจารย์คนใหม่',{mentor:true}),
-  o('ช่วยป้าหวานส่งให้ครบ',{cash:19000,xp:2,time:-20,bond:6},'ลูกค้าเก็บเบอร์คุณไว้ ถ้าเปิดร้านจะมีรายได้เพิ่มตอนละ 5,000 บาท',{regular:true}),
-  o(`จ้าง${p}ช่วยส่งของ`,{cash:-3500,help:1,bond:7,joy:6},'เพื่อนส่งของทัน คุณได้ทุนหนึ่งวิชาและมีลูกค้ารออยู่หากเปิดร้าน',{regular:true},pay(3500)));
- if(a===25 && g.version>=2 && !g.secret && f.box && v){
-  return s('ร้านที่หายไปจากแผนที่',
-   `สมุดในกล่องเหล็กพาคุณกลับไปที่${g.area[0]} แม่เล่าว่าก่อนคุณเกิด แม่กับ${u}เคยเปิดร้านด้วยกัน พ่อเป็นคนเขียนชื่อร้านบนป้าย ตอนนี้เจ้าของที่กำลังจะคืนป้ายให้`,
-   o('ขอสูตรเก่ากับอุปกรณ์ที่ยังใช้ได้',{know:5,xp:1,time:-10},'ลุงเปิดห้องเก็บของให้ ใช้อุปกรณ์เก่าแล้วเปิดร้านหรือขยายสาขาถูกลง 10,000 บาท',{kitchen:true,oldSign:true,marketDay:true}),
-   o('ขอจัดร้านเฉพาะเสาร์อาทิตย์',{cash:20000,stress:6,time:-20},'ลูกค้าเก่าสั่งเมนูที่ไม่มีในป้าย คุณจดไว้ทุกจาน ถ้าเปิดร้านจะมีรายรับเพิ่มตอนละ 5,000 บาท',{regular:true,marketDay:true,oldSign:true}),
-   o('ชวนทุกคนกลับไปถ่ายรูปที่เดิม',{joy:10,bond:12},'ในรูปเก่าพ่ออยู่หลังกล้อง วันนี้คุณตั้งเวลาถ่ายเองเพื่อให้ทุกคนได้อยู่ในรูป',{familyPhoto:true,marketDay:true}));
- }
- if(a===25 && (f.box||f.asked||f.talk||f.photo||f.hint)){
-  const lead=f.box&&g.secret?'ถึงวันเปิดซองในกล่องเหล็กแล้ว':f.photo?'แม่หยิบรูปเก่าใบนั้นขึ้นมาอีกครั้ง คราวนี้มีซองจดหมายแนบมาด้วย':'พ่อเรียกคุณมานั่งที่โต๊ะตัวเดิม บนนั้นมีซองจดหมายจ่าหน้าถึงคุณ';
-  return s('ชื่อที่อยู่ใต้รอยพับ',`${lead} “อยากฟังเรื่องวันเกิดของลูกให้จบไหม” แม่ถาม`,
-   o('เปิดซองและฟังทุกคนเล่าจนจบ',g.secret?{stress:12,know:3}:{bond:12,joy:4},g.secret?
-   `แม่ยืนยันว่า${u}ข้างบ้านคือพ่อแท้ ๆ ของคุณ พ่อ${g.dad.name}รู้มาตลอดและเลือกเลี้ยงคุณมาตั้งแต่วันแรก อยู่ ๆ คำว่า “ลุง” ก็พูดยากขึ้นมา`:
-   `${u}เป็นคนขับรถพาแม่ไปคลอดในคืนที่น้ำท่วม เขายังเก็บใบเสร็จค่าน้ำมันวันนั้นไว้เลย`,{truth:g.secret?'revealed':'driver'}),
-   o('ถามพ่อถึงวันที่พากลับบ้าน',{bond:13,joy:7},'พ่อเล่าว่าอุ้มคุณตัวเกร็งตลอดทาง แม่ต้องคอยเตือนให้หายใจ',{dadStory:true}),
-   o('เก็บไว้จนกว่าจะพร้อม',{stress:-10,joy:3},'คุณพับกระดาษกลับลงซอง เรื่องนี้รอได้',{sealed:true}));
- }
- if(a===25||a===37){
-  if(a===37&&f.truth==='revealed')return s('วันพ่อสองโต๊ะ',
-    `พ่อ${g.dad.name}จองโต๊ะร้านเดิมไว้แล้ว จู่ ๆ ${u}ก็ส่งข้อความมาชวนกินข้าววันเดียวกัน`,
-    o('ชวนทั้งคู่มากินข้าวด้วยกัน',{bond:16,stress:-9,cash:-2000},'มื้อนั้นเงียบไปห้านาที จนทั้งสองคนเริ่มเถียงกันว่าใครสอนคุณปั่นจักรยาน',{two:true},pay(2000)),
-    o('กินกับพ่อที่เลี้ยงมา แล้วโทรหาลุง',{joy:10,bond:9},'คุณยังเรียกทั้งคู่เหมือนเดิม แต่คราวนี้ไม่ต้องเดาว่าพวกเขาคิดอะไร',{dadStory:true}),
-    o('ใช้วันหยุดอยู่กับตัวเอง',{stress:-20,hp:5},'คุณเขียนจดหมายถึงทั้งสองคน แล้วยังไม่ต้องส่งมัน',{space:true}));
-  if(a===37 && g.version>=2 && (g.job>=2||f.partnerWork||f.intern) && k%3!==0)return s('ลบชื่อออกจากตารางโอที',
-    `ร้านข้าวที่บ้านชอบกำลังจะปิดตัวลง แม่${g.mom.name}จองโต๊ะคืนสุดท้ายไว้ แต่มีงานเร่งเข้ามาช่วงเย็นพอดี`,
-    o('ขอส่งงานก่อนเวลาแล้วไปกินข้าว',{time:-20,bond:14,joy:8,stress:6},'คุณไปทันจานสุดท้าย แม่แอบจดสูตรน้ำจิ้มกลับมาด้วย มื้อนี้นับเป็นตอนที่ได้กินข้าวด้วยกัน',{lastMeal:true}),
-    o('รับงานด่วนแล้วโทรกลับไปหาแม่',{cash:32000,stress:10,bond:-9,time:-15},'กลับถึงบ้านดึก มีถุงกับข้าวแขวนอยู่ที่ประตูพร้อมกระดาษว่า “อุ่นก่อนกินนะ”',{lateDinner:true}),
-    o('ชวนทีมแบ่งเวรกันทำ',{xp:2,know:4,bond:6},'คราวหน้าคุณจะเป็นคนสลับเวรให้เพื่อน ทุกคนลงชื่อไว้ในตารางเดียวกัน',{mentor:true}));
-  if(a===25 || (v && !f.marketDay))return s('ห้องแถวติดป้ายเซ้ง',
-    'เจ้าของห้องแถวหน้าตลาดกำลังเกษียณ เขาชอบที่คุณถามเรื่องลูกค้าก่อนถามเรื่องค่าเช่า',
-    o('ไปช่วยงานเพื่อเรียนรู้ร้าน',{xp:2,know:5,time:-20},'เขายอมให้ยืมอุปกรณ์ เปิดหรือขยายร้านถูกลง 10,000 บาท',{kitchen:true,marketDay:true}),
-    o('รับจ้างขนของ',{cash:13000,hp:-4,stress:6},'ของหนักที่สุดในร้านคือสมุดบัญชีตอนขายดี',{marketDay:true}),
-    o('ชวนเจ้าของร้านเดินเล่น',{bond:8,joy:5,stress:-10},'เขาเล่าครั้งแรกที่ขายได้เพียงถ้วยเดียวทั้งวัน',{marketDay:true}));
-  return s('น้ำขึ้นถึงปากซอย',`ฝนตกไม่หยุดมาสามวัน ${p}ส่งข่าวว่าทางเข้าตลาดจะปิดพรุ่งนี้`,
-   o('ไปช่วยยกของที่ศูนย์ชุมชน',{time:-20,bond:13,hp:-4,joy:6},'พอถึงคราวคุณต้องยกของ ทั้งซอยก็มาช่วย',{community:true}),
-   o('ซื้อตู้เก็บของกันน้ำ',{cash:-12000,stress:-18},'เอกสารและหนังสือของคุณปลอดภัยดี',{safe:true},pay(12000)),
-   o('ขนของขึ้นชั้นบนด้วยตัวเอง',{stress:10,hp:-3,xp:1},'คุณเจอกล่องของเล่นเก่าที่คิดว่าหายไปนานแล้ว'));
- }
- if(a===30 && g.version>=2 && f.best && v)return s('เพื่อนที่เคยจองโต๊ะให้',
-  `อยู่ ๆ ${p} ก็ส่งข้อความมาว่า “ขอไปพักด้วยสักคืนได้ไหม” เพื่อนเพิ่งตกงาน วันนี้เหลือเงินพอค่ารถเที่ยวเดียว`,
-  o('ไปหาที่พักด้วยกัน',{time:-15,bond:14,joy:5},'คุณสองคนนั่งรอเจ้าของห้องจนเกือบเช้า เพื่อนบอกว่า ถ้าคุณเดือดร้อนเมื่อไรก็โทรมา',{helpedFriend:true}),
-  o('ชวนกันไปรับงานออกบูธ',{cash:18000,time:-20,xp:1,stress:6},'แบ่งค่าจ้างคนละครึ่ง เหมือนที่เคยแบ่งขนมกันตอนเด็ก',{partnerWork:true}),
-  o('โทรหาคนรู้จักที่กำลังรับคน',{know:4,bond:8,stress:-6},'วันรุ่งขึ้นเพื่อนส่งภาพป้ายชื่อพนักงานมาให้คุณดูเป็นคนแรก',{friendJob:true}));
- if(a===30)return s('รูปหมู่ที่งานเลี้ยงรุ่น',
-  `เพื่อนเก่าบางคนมีลูก บางคนเปิดร้าน บางคนเพิ่งเริ่มหางานใหม่ ${p}ถามว่า “แล้วแกอยากให้สิบปีข้างหน้าเป็นยังไง”`,
-  o('อยากมีคนกลับมากินข้าวด้วย',{bond:12,joy:9},'คุณเริ่มเปิดโต๊ะเย็นวันศุกร์ให้คนสำคัญ คนแรกที่มาถึงคือคนที่คุณแอบชอบ',{partner:true}),
-  o('อยากลองเริ่มอะไรกับเพื่อน',{cash:f.best?18000:9000,xp:1,stress:5},'คุณกับเพื่อนรับงานชิ้นแรกและแบ่งกำไรกัน',{partnerWork:true}),
-  o('อยากมีเวลาพักจริง ๆ',{stress:-24,hp:8,joy:5},'คุณลบแอปงานออกจากโทรศัพท์เครื่องที่พกไปเที่ยว',{rested:true}));
- if(a===45){
-  if(g.shops)return s('วันที่ร้านคุณต้องต่อคิว','มีคนมารีวิวร้านจนลูกค้าล้น คุณมีช่องว่างพอรับงานใหญ่ได้อีกหนึ่งงาน',
-    o('รับออร์เดอร์ทั้งหมด',{cash:42000,time:-20,stress:14,hp:-4},'ยอดขายทำสถิติใหม่ สมุดจดคิวใช้หมดสองเล่ม'),
-    o('แบ่งลูกค้าให้ร้านข้าง ๆ',{bond:14,joy:9,sold:2},'ร้านข้าง ๆ ตอบแทนด้วยการรับของคุณไปขายอีกสองรอบ',{community:true}),
-    o('พักหนึ่งวันตามสัญญา',{stress:-20,hp:8},'คุณแขวนป้าย “พรุ่งนี้เจอกัน” แล้วออกไปเที่ยว'));
-  if(g.job>1)return s('จดหมายจากฝ่ายบุคคล','บริษัทเสนอให้คุณย้ายไปดูแลโครงการต่างจังหวัด มีเงินพิเศษแลกกับวันหยุดที่หายไป',
-    o('รับงาน',{cash:39000,xp:2,stress:14,bond:-8,time:-20},'คุณกลับมาพร้อมผลงานก้อนใหญ่ แต่พลาดงานวันเกิดของคนที่บ้าน'),
-    o('ขอทำหน้าที่สอนทีมใหม่',{know:7,xp:1,joy:7},'รุ่นน้องเริ่มเรียกคุณว่าครู',{mentor:true}),
-    o('ขอใช้วันลาสะสม',{hp:7,stress:-19,bond:7},'คุณได้นั่งรถไฟขบวนเช้าโดยไม่ต้องเปิดคอม'));
-  return s('งานประกาศรับคนด่วน','โรงงานเปิดใหม่แถวบ้านรับคนทุกวุฒิ ที่วิทยาลัยก็เปิดสอนฟรีพอดี',
-   o('รับงานสองกะ',{cash:30000,stress:13,hp:-4,time:-20,xp:2},'คุณเริ่มมองเห็นทางตั้งตัวได้อีกครั้ง'),
-   o('ไปเรียนเพิ่ม',{help:2,know:7},'คุณได้สิทธิ์เรียนฟรีสองครั้ง'),
-   o('รับงานครึ่งวัน',{cash:10000,bond:5,joy:5},'ยังมีเวลาไปกินข้าวที่บ้านตอนเย็น'));
- }
- if(a===54 && g.version>=2 && (f.helpedFriend||f.partnerWork||f.friendJob))return s('สัญญาที่เขียนบนหลังใบเสร็จ',
-  `${p}ยื่นสมุดเล่มเก่าให้ “จำวันที่เราต้องวิ่งหางานกันได้ไหม” ตอนนี้เพื่อนมีร้านแล้ว และชวนคุณมาวางแผนหลังเกษียณ`,
-  o('ร่วมลงเงินเปิดมุมกาแฟเล็ก ๆ',{cash:-30000},'เพื่อนจะแบ่งกำไรให้ตอนละ 10,000 บาท ตั้งแต่คุณอายุ 60',{coffee:true},pay(30000)),
-  o('รับเป็นคนสอนพนักงานใหม่',{cash:10000,time:-15,know:5,xp:1},'เพื่อนเขียนชื่อคุณลงในตารางสอน หลังเกษียณจะมีคลาสให้สอนต่อ',{mentor:true}),
-  o('ขอจองโต๊ะไว้คุยกันทุกเย็น',{joy:10,bond:10,stress:-10},'เพื่อนติดป้ายจองโต๊ะทั้งที่ไม่มีใครนั่งร้านนี้ช่วงเย็นเลย',{sameTable:true}));
- if(a===54)return s('อีกหกปีก็เกษียณแล้ว',
-  f.partner?'คนรักยื่นสมุดเล่มหนึ่งให้ ในเล่มมีรายชื่อที่ที่อยากไปด้วยกันเต็มไปหมด':'คุณพบสมุดเปล่าที่เคยซื้อไว้เขียนแผนหลังเกษียณ หน้ากระดาษเริ่มเหลืองแล้ว',
-  o('จ่ายค่าสมาชิกกองทุนบำนาญท้องถิ่น',{cash:-38000},'คุณจะได้รับเงินเพิ่ม 13,000 บาททุกตอนในวัยชรา',{pension:true},pay(38000)),
-  o('สอนงานให้คนรุ่นถัดไป',{know:5,bond:10,time:-20,xp:1},'หลังเกษียณ คุณจะมีงานสอนรายได้ดีรออยู่',{mentor:true}),
-  o('เริ่มดูแลตัวเองตั้งแต่วันนี้',{hp:11,stress:-14,joy:4},'คุณเริ่มเดินรอบคลองทุกเช้า'));
- if(a===60){
- const achieved=dream(g);
- return s('ถึงเวลาแกะจดหมาย',`ตอนอายุ 17 คุณเขียนว่า “${achieved.name}” วันนี้${achieved.done?'คุณทำได้แล้ว':'ยังมีบางอย่างที่ไปไม่ถึง'} คุณจะเก็บอะไรกลับจากวันทำงานวันสุดท้าย`,
-  o('เก็บเบอร์ลูกค้าและเพื่อนร่วมงาน',{cash:7000,xp:1,bond:6},'มีคนโทรมาขอคำปรึกษาตั้งแต่เย็นวันแรก',{mentor:true}),
-  o('กลับไปกินข้าวที่บ้าน',{bond:14,joy:10},'มื้อนี้คุณมีเวลาเล่าจนจบโดยไม่ต้องดูนาฬิกา',{supper:true}),
-  o('พาตัวเองไปเที่ยวโดยไม่วางแผน',{cash:-8000,hp:9,joy:16,stress:-20},'คุณนั่งรถจนสุดสายแล้วลองเดินกลับหนึ่งสถานี',{travel:true},pay(8000)));
- }
- if(a===68&&g.secret&&!f.truth)return s('จดหมายที่มาช้าไปหลายปี',`มีซองเก่าส่งมาจากบ้านของ${u} ข้างในมีลายมือแม่เขียนถึงวันที่คุณเกิด`,
-   o('เปิดอ่านจนจบ',{stress:9,bond:3},`ในจดหมายแม่บอกว่า ${u}คือพ่อแท้ ๆ ส่วนพ่อ${g.dad.name}เลือกอยู่ดูแลคุณตั้งแต่วันแรก เรื่องที่ทุกคนเงียบไว้มาหลายสิบปีจึงค่อย ๆ ชัดขึ้น`,{truth:'revealed'}),
-   o('เก็บความทรงจำที่มีอยู่ก็พอ',{joy:8,stress:-9},'คุณวางซองไว้หลังอัลบั้ม แล้วหยิบรูปครอบครัวออกมาตั้งแทน',{closed:true}));
- if(a===68 && g.version>=2 && (f.helpedFriend||f.sameTable||f.coffee))return s('กระป๋องที่เขียนชื่อคุณไว้',
-  `${p}เทเหรียญกองใหญ่ลงบนโต๊ะ “ที่บอกว่าจะตอบแทนน่ะ เก็บมาวันละเหรียญเลยนะ” บางเหรียญเก่าจนเลิกใช้ไปแล้ว`,
-  o('เอาไปนับด้วยกันที่ธนาคาร',{cash:14000,joy:6},'คนที่ต่อแถวข้างหลังคงจำคุณไปอีกนาน',{jar:true}),
-  o('เลี้ยงข้าวเด็กในซอย',{bond:14,joy:9},'ไม่มีใครต้องนั่งมองเพื่อนกินข้าวคนเดียว',{lunch:true}),
-  o('เอาเหรียญเก่ามาทำสมุดเรื่องเล่า',{know:8,stress:-12},'หน้าแรกเป็นรูปโต๊ะที่คุณสองคนเคยนั่งตอนประถม',{coins:true}));
- if(a===68)return s('งานรุ่นที่ศาลาริมคลอง',`${p}จำได้ว่าตอนเด็กคุณชอบทำอะไร เพื่อนส่งบัตรเชิญเขียนมือมาขอให้คุณขึ้นเวที`,
-  o('เล่าเรื่องน่าอายสมัยเรียน',{joy:14,bond:7},'คนที่หัวเราะดังที่สุดคือตัวคุณเอง'),
-  o('จัดโต๊ะสอนทักษะอาชีพ',{cash:f.mentor?22000:11000,know:4},'คนที่มาเรียนอายุน้อยกว่าคุณเกือบห้าสิบปี'),
-  o('นั่งฟังกับเพื่อนเงียบ ๆ',{stress:-17,hp:6,bond:5},'บางประโยคแค่สบตาก็รู้กัน'));
- if(a===76 && g.version>=2 && f.mentor && v)return s('นักเรียนคนสุดท้าย',
-  'มีเด็กคนหนึ่งหอบสมุดมาเต็มแขน “ถ้ายังไม่รู้ว่าชอบอะไร ผมควรเรียนอะไรดีครับ” คุณจำได้ว่าเคยถามคำถามคล้ายกันตอนอายุ 17',
-  o('ให้ทุนไปลองเรียนทุกอย่างที่สนใจ',{cash:-18000,bond:12,joy:15},'ไม่กี่เดือนต่อมามีโปสการ์ดจากห้องเรียนทำขนมปังส่งมาถึงบ้าน',{scholar:true},pay(18000)),
-  o('ชวนเดินคุยกันรอบคลอง',{time:-15,hp:8,joy:6},'สุดทางเดินเด็กคนนั้นตัดสินใจได้เอง ทั้งที่คุณยังไม่ได้ให้คำตอบเลย',{walkTalk:true}),
-  o('เล่าให้ฟังว่าตอนอายุ 17 เคยฝันอะไร',{bond:9,know:4},'เด็กคนนั้นเริ่มเขียนจดหมายถึงตัวเองในวันเกษียณบนกระดาษแผ่นแรก',{letter:true}));
- if(a===76)return s('ต้นไม้ต้นสุดท้ายริมคลอง',v?'เทศบาลจะปรับทางเดิน ชุมชนชวนคุณมาช่วยเลือกว่าอยากเก็บอะไรไว้':'เด็ก ๆ ในซอยอยากมีที่นั่งอ่านหนังสือใต้ต้นไม้เก่า คุณยังจำตอนที่ตัวเองนั่งตรงนี้ได้',
-  o('บริจาคทำห้องสมุดเล็ก ๆ',{cash:-28000,bond:18,joy:14},'เด็กคนแรกที่ยืมหนังสือไปสัญญาว่าจะเอามาคืน',{library:true},pay(28000)),
-  o('ชวนเพื่อนปลูกต้นไม้เพิ่ม',{hp:8,bond:9,time:-15},'คุณตั้งชื่อต้นไม้ตามเพื่อนสนิทสมัยเด็ก',{tree:true}),
-  o('เขียนเรื่องเล่าของซอยไว้',{know:5,joy:8},'ห้องสมุดเก็บต้นฉบับชุดแรกไว้ให้คุณ',{memoir:true}));
- return s('เก้าอี้ว่างข้างตัว',`เย็นวันหนึ่ง มีเด็กมานั่งข้างคุณแล้วถามว่า “ถ้าเลือกเกิดใหม่ได้ จะเลือกบ้านหลังเดิมไหม”`,
-  o('เลือกสิ ยังอยากเจอคนเดิม ๆ',{joy:10,bond:10},'เด็กหัวเราะ แล้วขอให้เล่าเรื่องคนที่คุณรักมากที่สุด',{answer:'บ้านหลังเดิม'}),
-  o('บ้านเดิม แต่จะทำบางอย่างให้ต่างไป',{joy:7,stress:-16},'คุณรู้แล้วว่าความเสียใจบางอย่างก็อยู่ข้างความสุขได้',{answer:'ลองเลือกใหม่'}),
-  o('ขอลองสุ่มอีกสักครั้ง',{joy:12,know:4},'เด็กถามกลับทันทีว่า “แล้วถ้าได้อยู่ซอยเดิมอีกล่ะ”',{answer:'สุ่มอีกครั้ง'}));
-}
-
-const housing={family:'บ้านครอบครัว',shelter:'ที่พักชั่วคราว',shared:'ห้องแชร์กับเพื่อน',dorm:'หอพนักงาน',rent:'ห้องเช่าของตัวเอง',own:'บ้านของคุณ'};
-const careers=[
- ['ยังไม่มีงานประจำ',0,0,0],['พนักงานร้าน',18000,0,0],['เจ้าหน้าที่ประจำ',25000,32,2],
- ['ผู้เชี่ยวชาญ',34000,50,4],['หัวหน้าทีม',46000,65,7]
-];
-function qualifies(g,k){const j=careers[k];return g.know>=j[2]&&g.xp>=j[3]&&(k<3||g.edu>=3||g.xp>=j[3]+3)}
-function requirement(g,k){
- const j=careers[k];return `ความรู้ ${j[2]} · ประสบการณ์ ${j[3]}`+(k<3?'':` · วุฒิ 3 วิชา หรือใช้ประสบการณ์รวม ${j[3]+3} แทนวุฒิ`);
-}
-function dream(g){
- const goals={
-  money:['จะมีเงินสำรองอย่างน้อย 300,000 บาท',g.cash+g.fund>=300000,`${fmt(g.cash+g.fund)} / 300,000 บาท`],
-  shop:['จะเปิดร้านของตัวเองให้ได้ 2 สาขา',g.shops>=2,`ร้าน ${g.shops} / 2 สาขา`],
-  job:['จะได้เป็นหัวหน้าทีมสักครั้ง',g.job>=4,careers[g.job][0]],
-  family:['จะมีเวลากินข้าวกับคนที่รัก',g.visits>=5&&g.bond>=75,`ใช้เวลาด้วยกัน ${g.visits||0}/5 ตอน · ผูกพัน ${g.bond}/75`]
- };
- const [name,done,progress]=goals[g.flags.dream]||['ยังไม่ได้เขียนจดหมาย',false,''];
- return {name,done,progress};
-}
-const towns=[
-  ['งานวัดริมคลอง · ขายของได้เพิ่ม 6,000 บาทต่อครั้ง',6000,0,0],
-  ['ฤดูรับคนเพิ่ม · ค่าแรงเพิ่ม 4,000 บาทต่อครั้ง',0,4000,0],
-  ['ค่าครองชีพสูงขึ้น · บิลเพิ่ม 4,000 บาท',0,0,4000],
-  ['เทศกาลเรียนรู้ · ค่าเรียนลด 5,000 บาท',0,0,0,'study'],
-  ['เปิดสวนใหม่ · ออกกำลังได้สุขภาพเพิ่ม 5 แต้ม',0,0,0,'sport'],
-  ['ปีเงียบ ๆ ริมคลอง · ราคาปกติ',0,0,0],
-  ['บัตรโดยสารฟรี · เดินทางไม่เสียเวลา',0,0,0,'pass'],
-  ['ตลาดนัดกลางคืน · รายได้จากงานเสริมเพิ่ม 5,000 บาท',0,0,0,'extra']
-];
-const news=g=>pick(g.seed,'news'+stage(g).age,towns);
-function travel(g,place){
- if(g.mod?.transit||place===g.where||g.area[1]===place||(place==='ที่ทำงาน'&&['rent','dorm'].includes(g.homeType))||
-   (place==='ตลาด'&&g.homeType==='shared')||(place==='สวน'&&g.flags.cycling)||g.flags.bike||stage(g).phase===0||
-   (stage(g).phase>=3 && news(g)[4]==='pass'))return 0;
- return g.homeType==='shelter'?10:5;
-}
-const ageLabel=a=>a===0?'แรกเกิด':`อายุ ${a} ปี`;
-function actions(g){
- const {phase:h,age}=stage(g),f=g.flags,t=g.talent,ls=[],loc=h>=3?'ที่พัก':'บ้าน',today=news(g);
- const cool=t==='ใจเย็น'?3:0,smart=t==='หัวไว'?2:0,social=t==='ช่างคุย'?3:0;
- function add(id,place,what,cost,delta,note='',lock='',flags={}){
-  const mod=g.mod;
-  if(mod?.faster===id)cost-=5;
-  if(mod?.slower===id)cost+=10;
-  if(mod?.income&&['gig','sell','teach'].includes(id))delta.cash+=mod.income;
-  const move=travel(g,place),spent=cost+move;
-  if(!lock&&delta.cash<0)lock=afford(g,-delta.cash);
-  if(!lock&&spent>g.time)lock='เวลาไม่พอ';
-  ls.push({id,place,what,cost,move,spent,delta,note,lock,flags});
- }
- if(h===0){
-  add('play','บ้าน',age===0?'มองตามของเล่น':'ต่อบล็อกไม้',15,{know:2+smart,joy:4});
-  add('hug','บ้าน','เล่นกับพ่อแม่',15,{bond:5+social,joy:3});
-  add('crawl','บ้าน',age===0?'ยืดแขนขา':'ฝึกเดิน',15,{hp:5,joy:2});
-  add('sleep','บ้าน','นอนกลางวัน',10,{hp:3,stress:-8});
-  return ls;
- }
- if(h===1||h===2){
-  add('learn','โรงเรียน',h===1?'ตั้งใจเรียน':'อ่านหนังสือสอบ',20,{know:6+smart,stress:7-cool,joy:-1});
-  add('pals','โรงเรียน',`เล่นกับ${g.friend}`,15,{joy:6,bond:4+social,stress:-5});
-  add('chores','บ้าน','ช่วยงานที่บ้าน',20,{cash:h===1?900:1900,bond:5+social,stress:3});
-  if(g.version>=2&&f.lastLesson!==age){
-   const dad=[6,12,16].includes(age),parent=dad?g.dad:g.mom;
-   const who=(dad?'พ่อ':'แม่')+parent.name,num=(f.lessons||0)+1;
-   const gain={know:2+parent.job[2]+smart,bond:4+social,stress:parent.trait[0]==='เข้มงวด'?4:0,joy:parent.trait[0]==='ขี้เล่น'?4:0};
-   if(num%3===0)gain.xp=1;
-   add('shadow','บ้าน',`${parent.job[0]} · ${familyTasks[parent.job[0]]}กับ${who}`,20,gain,
-     num%3===0?`ฝึกครบ ${num} ครั้งแล้ว`:`ฝึกอีก ${3-num%3} ครั้งหลังจากนี้ จะได้ประสบการณ์ 1`,'',{lessons:num,lastLesson:age,teacher:who});
-  }
-  if(h===2){
-   add('side','ตลาด','ทำงานพิเศษ',25,{cash:f.seller?6400:4800,xp:1,hp:-3,stress:9-cool});
-   if(!f.bike)add('bike','ตลาด','ซื้อจักรยาน',10,{cash:-9500},'เดินทางฟรีทุกที่ตลอดเกม','',{bike:true});
-  }
- }else{
-  if(!g.fed){
-   add('meal','ตลาด','กินข้าวที่ตลาด',10,{cash:-1200,hp:3,joy:4},'อิ่มถึงจบตอน');
-   add('cook',loc,'ทำข้าวกินเอง',15,{hp:2,stress:-3},'อิ่มถึงจบตอน');
-  }
-  if(h===3){
-   const pay=careers[g.job][1]+today[2];
-   if(g.job)add('work','ที่ทำงาน','ทำงาน · '+careers[g.job][0],20,{cash:pay,xp:1,hp:-3,stress:11-cool});
-   if(g.job<4){
-    let j=g.job+1;for(let k=4;k>g.job;k--)if(qualifies(g,k)){j=k;break}
-    const lock=qualifies(g,j)?'':'ต้องมี'+requirement(g,j);
-    const dorm=g.homeType==='dorm'?' · ย้ายออกจากหอเมื่อเปลี่ยนงาน':'';
-    add('hire','ศูนย์งาน','สมัคร'+careers[j][0],10,{job:j-g.job},`ได้ ${baht(careers[j][1])} ต่อครั้ง${dorm}`,lock,dorm?{stay:'shelter'}:{});
-   }
-   add('gig','ตลาด','รับจ้างรายครั้ง',20,{cash:13000+(today[4]==='extra'?5000:0),xp:1,hp:-2,stress:8-cool});
-   if(g.edu<3){
-    const tuition=g.help>0?0:12000-(today[4]==='study'?5000:0);
-    add('study','วิทยาลัย',`เรียนวิชาที่ ${g.edu+1} จาก 3`,20,{cash:-tuition,edu:1,know:12+smart,stress:6-cool,help:g.help?-1:0},g.edu===2?'เรียนจบรับวุฒิ':'');
-   }
-   if(g.know<100)add('library','ห้องสมุด','เรียนด้วยตัวเอง',15,{know:5+smart,stress:3-cool});
-  }else{
-   add('teach','ศูนย์ชุมชน',f.mentor?'สอนอาชีพรุ่นน้อง':'ช่วยงานชุมชน',20,{cash:f.mentor?18000:11000,joy:3,bond:3+social,hp:-3,stress:5-cool});
-   if(g.know<100)add('library','ห้องสมุด','เรียนสิ่งที่ค้างคาใจ',15,{know:6+smart,joy:5,stress:-5});
-  }
-  if(g.shops>0){
-   const val=17500+g.shops*4700+(t==='หัวการค้า'?4000:0)+today[1]+(f.seller?1500:0);
-   add('sell','ร้านของฉัน','ลงมือขายของ',20,{cash:val,sold:1,xp:1,stress:9-cool,hp:-2},`ขายสะสม ${g.sold+1} ครั้ง`);
-  }
-  if(g.shops<3){
-   const ask=[0,3,8][g.shops],price=[45000,85000,140000][g.shops]-(f.kitchen?10000:0);
-   add('shop','ตลาด',g.shops?'เปิดสาขาที่ '+(g.shops+1):'เปิดร้านแรก',25,{cash:-price,shops:1,stress:6},`รายรับประจำรวม ${baht([8000,20000,37000][g.shops]+(f.regular?5000:0))} ต่อตอน`,g.sold<ask?`ต้องขายของอีก ${ask-g.sold} ครั้ง`:'');
-  }
-  if(g.version>=2&&f.reconcile&&!f.movedBack&&h===3&&!['family','own'].includes(g.homeType))
-   add('homecoming','ที่พัก','ย้ายกลับไปอยู่กับครอบครัว',15,{bond:8,stress:-10},'อยู่บ้านเดิมโดยไม่มีค่าเช่า','',{stay:'family',movedBack:true});
-  if(g.homeType==='shelter'||g.homeType==='shared'||g.homeType==='dorm')
-   add('rent','ที่พัก','เช่าห้องใกล้ที่ทำงาน',10,{cash:-9800,joy:10,stress:-12},'เดินทางไปทำงานฟรี · ค่าเช่า 5,000 บาทต่อตอน','',{stay:'rent'});
-  if(!f.bike)add('bike','ตลาด','ซื้อจักรยาน',10,{cash:-9500},'เดินทางฟรีทุกที่ตลอดเกม','',{bike:true});
-  if(!f.fridge&&g.homeType!=='shelter')add('fridge','ตลาด','ซื้อตู้เย็นพร้อมเสบียง',10,{cash:-20500,joy:3},'อิ่มอัตโนมัติทุกตอน เริ่มตอนนี้','',{fridge:true});
-  if(g.homeType!=='own')add('buy','ที่พัก','ซื้อบ้าน',20,{cash:-165000,bond:8,joy:12,stress:-10},'ไม่ต้องจ่ายค่าเช่า · บ้านนับเป็นทรัพย์สิน','',{stay:'own'});
-  if(!g.traded){
-   add('fund','ธนาคาร','ลงทุนในกองทุน',10,{cash:-25000,fund:25000},'ผลตอบแทน −15% ถึง +25% เมื่อตัดจบตอน');
-   if(g.fund)add('redeem','ธนาคาร','ถอนกองทุนทั้งหมด',10,{cash:g.fund,fund:-g.fund},'รับเงินทันที');
-  }
-  add('treat','คลินิก','ตรวจสุขภาพ',10,{cash:-7800,hp:18,stress:-6});
- }
- add('sport','สวน',h===4?'เดินรอบคลอง':'ออกกำลัง',15,{hp:9+(t==='แข็งแรง'?4:0)+(h>=3&&today[4]==='sport'?5:0),joy:2,stress:-7});
- add('family',loc,h>=3?'ใช้เวลากับคนที่รัก':'คุยกับคนที่บ้าน',15,{bond:9+social,joy:6,stress:-6},h===3&&!g.seen&&f.dream==='family'?'นับ 1 ตอนสำหรับสัญญาครอบครัว':'');
- add('rest',loc,'พักผ่อน',10,{joy:5,stress:-14,hp:1});
- return ls;
-}
-
-function finances(g){
- const {phase:h}=stage(g);
- if(h<3)return {living:0,shop:0,pension:0,interest:0,net:0};
- const housingFee={family:0,dorm:0,shelter:0,shared:3200,rent:5000,own:0};
- const living=(h===4?14500:13500)+housingFee[g.homeType]+news(g)[3];
- const shop=[0,8000,20000,37000][g.shops]+(g.shops&&g.flags.regular?5000:0);
- const pension=h===4?11000+g.job*3000+(g.flags.pension?13000:0):0;
- const coffee=h===4&&g.flags.coffee?10000:0;
- const interest=Math.round(Math.max(0,-g.startCash)*.06);
- return {living,shop,pension,interest,coffee,net:shop+pension+coffee-living-interest};
-}
-function score(g){
- const wealth=g.cash+g.fund+(g.homeType==='own'?165000:0)+[0,35000,100000,210000][g.shops]-g.initial;
- const lines=[['สุขภาพ',Math.round(g.hp*.16),16],['ความสุข',Math.round(g.joy*.16),16],
- ['ความผูกพัน',Math.round(g.bond*.16),16],['ความรู้',Math.round(g.know*.12),12],
- ['ตั้งตัวจากทุนเดิม',clamp(wealth/16000,0,20),20],['สัญญาตอนอายุ 17',g.promise?.done?20:0,20]];
- return {wealth,lines,total:lines.reduce((n,d)=>n+d[1],0)};
-}
-function ending(g) {
- const f=g.flags;
- const title=g.shops>=3?'เจ้าของร้านสามสาขา':g.job===4?'หัวหน้าที่รุ่นน้องยังโทรหา':g.bond>=85&&g.visits>=5?'บ้านที่มีคนแวะมาเสมอ':g.cash+g.fund>=300000?'เงินก้อนแรกกับวันว่างที่ตามมา':g.hp>=80&&g.joy>=80?'คนที่ยังออกเดินตอนเช้า':g.cash<0?'เริ่มใหม่ได้แม้ในวันที่ยาก':'ชีวิตธรรมดาที่เล่าต่อได้';
- const lines=[
-  `จาก${g.home[0]}ใน${g.area[0]} คุณผ่านวันแรกที่ต้องตัดสินใจเรื่องอนาคตด้วยตัวเอง ${({out:'วันนั้นกระเป๋าหนึ่งใบถูกวางไว้หน้าบ้าน',study:'วันนั้นมีซองค่าเทอมอยู่บนโต๊ะกินข้าว',family:'วันนั้นครอบครัวอยากให้คุณช่วยงาน',choice:'วันนั้นกุญแจสำรองอยู่ในมือคุณ'})[f.door]}`,
-  g.shops?`ร้านที่เคยมีแค่ความคิดเติบโตมาเป็น ${g.shops} สาขา คุณลงมือขายเอง ${g.sold} ครั้ง`:g.job?`คุณเกษียณจากงาน${careers[g.job][0]} และมีประสบการณ์ติดตัว ${g.xp} แต้ม`:'คุณไม่เคยยึดติดกับงานประจำ ชีวิตมีเส้นทางให้ลองอีกหลายทาง',
-  f.truth==='revealed'?(f.two?'รูปที่คุณชอบที่สุดเป็นรูปพ่อสองคนเถียงกันในร้านอาหาร':`คุณยังจำวินาทีที่รู้ว่า ลุง${g.uncle}ข้างบ้านคือพ่อแท้ ๆ ได้ ส่วนพ่อ${g.dad.name}ก็เป็นคนที่อยู่ตรงนั้นตลอดมา`):f.closed?'มีจดหมายหนึ่งฉบับที่คุณเลือกไม่เปิด และคุณพอใจกับคำตอบนั้น':f.dadStory?'เรื่องที่พ่อชอบเล่าที่สุดคือวันที่พาคุณกลับบ้าน':f.best?`${g.friend}ยังจำที่นั่งข้างคุณสมัยประถมได้แม่น`:'รูปที่ถ่ายหน้าบ้านตอนเด็กยังอยู่ในอัลบั้มเล่มแรก',
-  f.scholar?'ร้านขนมปังของเด็กที่คุณเคยให้ทุนมีเก้าอี้สำรองไว้ให้คุณเสมอ':f.walkTalk?'วันนี้มีคนมาชวนคุณเดินคิดคำตอบรอบคลองอีกคน':f.letter?'บนโต๊ะมีซองจดหมายถึงอนาคตเพิ่มขึ้นมาอีกหนึ่งฉบับ':f.library?'วันนี้เด็ก ๆ มีห้องสมุดเล็ก ๆ เพราะคุณ':f.tree?`ต้นไม้ที่คุณปลูกไว้ริมคลองมีป้ายชื่อ “${g.friend}” ติดอยู่`:'มีคนยืมบันทึกของคุณจากห้องสมุดเป็นครั้งแรกในเช้าวันนี้'
+const Town=(()=>{
+ const VERSION=1, HOURS=7*24, START_CASH=1200;
+ const capitalTarget=weeks=>({4:4000,8:5100,12:5900})[weeks];
+ const max=(v,n=100)=>Math.min(n,Math.max(0,Math.round(v)));
+ const fmt=n=>Math.round(n).toLocaleString('en-US');
+ const sign=n=>(n<0?'−':n>0?'+':'')+fmt(Math.abs(n));
+ const baht=n=>(n<0?'−':'')+fmt(Math.abs(n))+' บาท';
+ const places={work:'ศูนย์งาน',market:'ตลาด',school:'วิทยาลัย',home:'ห้องเช่า',mall:'ห้าง',bank:'ธนาคาร',pier:'ท่าน้ำ'};
+ const roles=[
+  {title:'เด็กจัดของ',pay:520,skill:0,xp:0},
+  {title:'พนักงานหน้าร้าน',pay:650,skill:1,xp:2},
+  {title:'คนคุมสต็อก',pay:800,skill:3,xp:5},
+  {title:'หัวหน้ากะ',pay:960,skill:5,xp:9},
+  {title:'ผู้จัดการสาขา',pay:1140,skill:8,xp:14}
  ];
- if(f.door==='out'&&(g.homeType==='rent'||g.homeType==='own'))lines.push('วันที่ต้องยืนหน้าบ้านพร้อมกระเป๋า คุณยังไม่รู้เลยว่าวันหนึ่งจะมีกุญแจของตัวเองอยู่ในมือ');
- if(f.movedBack)lines.push('ครั้งหนึ่งคุณต้องหอบกระเป๋าออกจากบ้าน วันที่กลับมา พ่อเป็นคนรับกระเป๋าใบนั้นไปถือให้');
- if(f.oldSign&&g.shops)lines.push('ป้ายร้านใบแรกที่พ่อเขียนให้แม่ ได้กลับมาแขวนเหนือประตูร้านของคุณ');
- const memory={spoon:'เสียงช้อนกระทบแก้วในเช้าวันแรก',dad:'อ้อมแขนพ่อในคืนแรก ๆ',mom:'มือของแม่ตอนคุณยังพูดไม่ได้',fan:'พัดลมเพดานที่คุณเคยเงยหน้ามองเป็นชั่วโมง'}[f.night];
- const finalWord=f.answer==='บ้านหลังเดิม'?`“บ้านเดิมสิ” คุณตอบ แล้วเริ่มเล่าเรื่อง${memory}`:
-  f.answer==='ลองเลือกใหม่'?`“บ้านเดิม แต่ขอลองตัดสินใจใหม่สักเรื่อง” คุณนึกถึง${g.journal[9].title}ตอนอายุ 18`:
-  `“ขอลองสุ่มอีกสักครั้ง” คุณตอบ เด็กข้าง ๆ หัวเราะ “งั้นคราวหน้า ถ้าเจอกันอีกอย่าลืมทักนะ”`;
- return {title,lines,finalWord};
-}
-function allowance(g,time,mod){
- return Math.max(30,time+(mod?.time||0)-(g.stress>=75?15:0)-(g.hp<30?10:0)-g.loss);
-}
-function enter(g){
- const {age,phase:h,time}=stage(g);
- if(age===6)g.cash+=g.initial;
- if(age===18)g.cash+=6000;
- if(age===60){g.promise=dream(g);if(g.homeType==='dorm'){g.homeType='shared';g.retiredMove=true}}
- g.pending=null;g.popup=null;g.phase='event';g.where=h<3?'บ้าน':'ที่พัก';g.fed=h<3||!!g.flags.fridge;
- g.spent=0;g.seen=false;g.traded=false;g.last='';g.startCash=g.cash;
- g.mod=g.journal.at(-1)?.mod||null;
- g.time=allowance(g,time,g.mod);g.penalty=time-g.time;g.loss=0;
- g.card=story(g);
-}
-// Short, original interruptions. The seed fixes the schedule and the place
-// or activity changes which joke gets drawn. Each one is unique to this life.
-const reply=(name,delta,after,echo)=>({name,delta,after,echo});
-const later=(delay,text,delta)=>({delay,text,delta});
-const odd=(id,phases,likes,name,text,...options)=>({id,phases,likes:likes.split(' '),name,text,options});
-const oddities=[
- odd('plane','0','crawl hug','เครื่องบินกำลังทิ้งบอมบ์','พ่อชูคุณขึ้นเล่นเครื่องบิน ผ้าอ้อมเริ่มรับน้ำหนักไม่ไหว',
-  reply('ลงจอดบนไหล่พ่อ',{joy:7,stress:-3},'ตั้งแต่นั้นพ่อใส่เสื้อกันฝนทุกครั้งที่เล่นเครื่องบิน',later(2,'พ่อส่งต่อเสื้อกันฝนให้ลุงข้างบ้าน พร้อมคำว่า “ตาเอ็ง”',{joy:5})),
-  reply('หักหลบเข้ากองผ้า',{time:-5,hp:4,stress:3},'คุณลงจอดปลอดภัย แม่เริ่มซักผ้ารอบที่สาม')),
- odd('aunt','0','sleep play','หมอดูวัยเตาะแตะ','คุณชี้พัดลม ป้าข้างบ้านจดเลขรุ่นลงสมุดทันที',
-  reply('ชี้ต่อที่หม้อหุงข้าว',{know:3,joy:5},'ป้าซื้อเครื่องใช้ไฟฟ้ามาครบชุด แต่ยังไม่รู้ว่าเลขไหน',later(3,'ป้าเลิกตีเลขแล้ว เอาหม้อหุงข้าวที่เหลือมาให้คุณขาย',{cash:2600})),
-  reply('ตีหน้าเคร่งแล้วพูดว่า “แอ๊ะ”',{joy:9},'ป้าตั้งชื่อสำนักให้แล้ว เหลือแค่รอให้เจ้าสำนักพูดได้')),
- odd('call','0','play crawl','ประชุมผู้ถือขวดนม','พ่อเปิดไมค์ประชุมค้างไว้ ทั้งบริษัทเพิ่งฟังคุณเรอ',
-  reply('เรออีกทีเพื่อยืนยัน',{joy:6,stress:-3},'ฝ่ายบัญชีพิมพ์ในแชตว่า “เห็นด้วยกับน้องครับ”',later(3,'บริษัทพ่อซื้อลิขสิทธิ์เสียงเรอไปทำเสียงแจ้งเงินเดือนเข้า',{cash:3200})),
-  reply('ทุบปุ่มปิดประชุม',{know:4,bond:4},'พนักงาน 47 คนปรบมือให้คุณอยู่ที่บ้าน')),
- odd('socks','0','sleep hug','ถุงเท้าหายอีกข้าง','ทุกคนหาถุงเท้าคุณมา 20 นาที คุณรู้ว่ามันอยู่บนหัวพ่อ',
-  reply('ปล่อยให้คดีดำเนินต่อ',{joy:8},'พ่อเดินไปถามข้างบ้านทั้งสภาพนั้น'),
-  reply('ส่งสายตาให้แม่',{bond:6,know:2},'แม่ถ่ายรูปก่อนช่วยพ่อ เป็นลำดับที่ถูกต้อง',later(3,'รูปพ่อใส่ถุงเท้าบนหัวกลายเป็นหน้าปกสมุดการบ้าน',{joy:6,stress:-3}))),
- odd('toy','0','play','คู่แข่งทางธุรกิจ','ตุ๊กตาพูดตามคุณได้ แถมแม่หัวเราะให้มันดังกว่า',
-  reply('เงียบใส่ให้มันตกงาน',{stress:-6,joy:5},'ตุ๊กตาเงียบตาม คุณชนะด้วยการไม่ทำอะไรเลย'),
-  reply('สอนมันเรียกลุงว่าพ่อ',{bond:-2,joy:10},'ลุงข้างบ้านทำช้อนหล่น พ่อถอดถ่านออกสองก้อน',later(2,'แม่ใส่ถ่านกลับเข้าไปในวันรวมญาติพอดี',{stress:6,joy:6}))),
- odd('dog','1','learn pals','พยานสี่ขา','หมากินการบ้านจริง ๆ ครูขอเชิญพยานมาหน้าห้อง',
-  reply('พาหมาไปชี้ตัว',{joy:8,know:2},'มันคาบชอล์กกลับบ้าน ครูเชื่อคุณแล้ว',later(1,'หมาได้เกียรติบัตรมาเรียนสม่ำเสมอ คุณได้เป็นคนถือกรอบ',{joy:8,stress:-4})),
-  reply('ทำใหม่บนกระดาษรสขม',{time:-5,know:6,stress:3},'ครูเขียนว่า “ความคิดดีมาก อย่าเลียอีก”')),
- odd('chair','1','learn chores','แลกของขวัญปีใหม่','เพื่อนจับได้กล่องดินสอ คุณจับได้เก้าอี้ ผอ. พร้อมป้ายชื่อ',
-  reply('นั่งแล้วประกาศพักเที่ยง',{bond:7,joy:7},'คุณบริหารโรงเรียนได้ 38 วินาที แต่มีคนรักทั้งโรงเรียน'),
-  reply('เอาไปคืนที่ห้อง ผอ.',{time:-5,know:4},'ผอ. ยืนประชุมมาตั้งแต่เช้าและอยากให้ทุนคุณ',later(1,'ทุนตามหาเก้าอี้เข้ากระปุกคุณแล้ว',{cash:3500}))),
- odd('line','12','pals sport','วิ่งผิดแถว','ตั้งใจไปเข้าแถวหน้าเสาธง รู้ตัวอีกทีอยู่ในขบวนแห่นาค',
-  reply('รำต่อให้เนียน',{cash:1300,joy:7,stress:3},'ป้าเหน็บเงินให้เพราะคิดว่าคุณเป็นญาติเจ้าภาพ',later(2,'ป้าตามตัวเจอแล้ว คราวนี้จ้างให้รำจริง',{cash:5500,joy:3})),
-  reply('ตีฉิ่งบอกเพื่อนให้มารับ',{time:-5,bond:7,stress:-5},'เพื่อนมาครบห้อง ไม่มีใครคิดจะกลับโรงเรียน')),
- odd('goose','12','sport bike pals','ห่านเก็บค่าผ่านทาง','ห่านยืนขวางซอย คอมีป้าย “เฉพาะสมาชิก”',
-  reply('ยืดคอขู่กลับ',{hp:-3,joy:8},'มันหลบให้ แล้วเดินตามคุณเข้าไปในห้องเรียน',later(1,'ห่านจำคุณได้ คราวนี้มันพาเพื่อนมาอีกเก้าตัว',{stress:7,hp:3})),
-  reply('สมัครสมาชิกด้วยขนมปัง',{cash:-300,bond:5,joy:5},'คุณได้บัตรสมาชิกหมายเลข 002 หมายเลข 001 คือห่าน')),
- odd('uniform','12','shadow chores','แผนกซักรีด','พ่อซักเสื้อนักเรียนรวมกับธงงานวัด ตอนนี้ทั้งชุดเป็นสีชมพูสะท้อนแสง',
-  reply('ใส่ไปอย่างมั่นใจ',{joy:9,stress:3},'ครูเวรยืนไกลหนึ่งสนามบอลยังเห็นว่าคุณมาแล้ว',later(2,'ร้านเสื้อจ่ายค่านายแบบให้คุณ ชุดนี้ขายหมดทั้งอำเภอ',{cash:4600})),
-  reply('ยืมเสื้อเพื่อน',{bond:8,stress:-3},'ตอนเช้าเพื่อนใส่ ตอนบ่ายคุณใส่')),
- odd('fanclub','2','learn shadow','ติวเตอร์งงทั้งห้อง','คุณเผลอเปิดกล้องตอนแม่หวีผมให้ มีคนขอลิงก์จองคิว',
-  reply('เปิดรับจองคิวให้แม่',{cash:2800,xp:1,stress:4},'ลูกค้าคนแรกคือครูฝ่ายปกครอง',later(2,'แม่ส่งส่วนแบ่งร้านทำผมมาให้ พร้อมรูปครูทรงหน้าม้า',{cash:7200,joy:5})),
-  reply('ขอให้แม่ติวแทน',{know:6,joy:5},'ติวจบแล้วแม่ยังอยู่ตอบคำถามในกลุ่มผู้ปกครองอีกสองชั่วโมง')),
- odd('bike','2','side bike sport','โดนเรียกเข้าวิน','คุณจอดจักรยานพัก มีป้าขึ้นซ้อนแล้วบอก “ตามคันนั้นไป!”',
-  reply('ถามก่อนว่าคันไหน',{joy:7,know:3},'รถขายไอติม ป้าจะเอารสเผือก'),
-  reply('ปั่นไปเลยป้า',{time:-10,cash:3600,hp:5,stress:3},'ป้าจ่ายค่ารถพร้อมไอติมสองแท่ง คุณเพิ่งวิ่งงานแรก',later(2,'ป้าแนะนำลูกค้าคนใหม่ เขาซื้อจักรยานมาให้คุณปั่นเอง',{cash:5500,xp:1}))),
- odd('crush','2','pals rest','กดส่งผิดกลุ่ม','ข้อความ “เราชอบเธอ” ไปลงกลุ่มผู้ปกครอง คุณพ่อของเพื่อนกำลังพิมพ์…',
-  reply('รออ่านคำตอบ',{stress:7,joy:8},'คุณพ่อพิมพ์ว่า “พ่อก็ชอบเรานะ เกรดดีขึ้นมาก”',later(1,'ผู้ปกครองลงมติให้คุณสอนการบ้านรุ่นน้อง',{cash:5000,know:4})),
-  reply('ต่อด้วย “ทุกคนเลยครับ”',{bond:8,stress:-4},'ได้สติกเกอร์ดอกกุหลาบกลับมา 32 ดอก')),
- odd('mascot','2','side shadow','งานพิเศษไม่ตรงปก','ประกาศรับคนแจกใบปลิว ไม่เห็นเขียนว่าต้องเป็นปลาทูสูงสองเมตร',
-  reply('สวมบทปลาทู',{cash:4200,stress:7,hp:-2},'แมวตามคุณกลับบ้านสิบเอ็ดตัว',later(1,'หนึ่งในแมวสิบเอ็ดตัวเป็นดารา เจ้าของมอบรางวัลนำส่ง',{cash:8500,joy:5})),
-  reply('ขอเป็นคนถือป้ายแทน',{cash:1600,hp:2},'ป้ายเขียนว่า “ปลาทูพักเที่ยง”')),
- odd('catboss','3','work hire gig','หัวหน้าคนใหม่เป็นแมว','แมวส้มขึ้นนั่งบนเก้าอี้ผู้จัดการ ทุกคนรอว่าคุณจะทำยังไง',
-  reply('ยื่นใบลาพักร้อน',{joy:10,stress:-11},'อนุมัติด้วยรอยเท้า แถมลาทั้งแผนก',later(1,'ฝ่ายบุคคลเลื่อนคุณเป็นล่ามประจำตัวหัวหน้าแมวส้ม',{cash:13000,xp:2})),
-  reply('ซื้อขนมแมวไปฝาก',{cash:-900,xp:2,stress:3},'หัวหน้าให้คุณดูแลโครงการเลเซอร์จุดแดง')),
- odd('meeting','3','work hire study','ประชุมด่วนห้ามสาย','หัวข้อประชุมวันนี้คือ “เราจะลดจำนวนประชุมได้อย่างไร”',
-  reply('เสนอให้เลิกตอนนี้',{bond:5,stress:-9},'จบใน 12 วินาที เพื่อนร่วมงานตั้งคุณเป็นวอลเปเปอร์',later(1,'คุณถูกเชิญไปประชุมเพื่อรับรางวัลลดเวลาประชุม',{stress:8,cash:6000})),
-  reply('ทำสไลด์ 96 หน้า',{time:-10,xp:2,stress:8,cash:9500},'เบิกโอทีได้ แต่ทุกคนตกลงเลิกคบคุณถึงวันศุกร์')),
- odd('wronghall','3','family meal rest','เข้าผิดงานแต่ง','คุณมางานแต่งเพื่อน แต่พิธีกรส่งไมค์ให้ในฐานะประธานบริษัท',
-  reply('อวยพรให้กำไรโตทุกไตรมาส',{joy:8,xp:1},'เจ้าบ่าวจดทุกคำ เจ้าสาวขอนามบัตร',later(2,'คู่บ่าวสาวเปิดบริษัทแล้วจ้างคุณไปตัดริบบิ้น',{cash:12000})),
-  reply('ย่องออกพร้อมข้าวกล่อง',{hp:5,stress:-4},'ตอนเดินออกถึงเจอเพื่อน มันก็เข้าผิดงาน')),
- odd('rice','3','cook meal fridge','หม้อหุงข้าวขอขึ้นเงินเดือน','จอหม้อดิจิทัลขึ้นว่า “ทำงานเจ็ดวัน ไม่มีวันหยุด”',
-  reply('ให้หยุดวันอาทิตย์',{joy:6,stress:-5},'คุณได้กินขนมปังทุกวันอาทิตย์',later(1,'ตู้เย็นได้ข่าว เลยขอวันหยุดตาม ค่าอาหารเพิ่ม',{cash:-1500,stress:3})),
-  reply('จ่ายเบี้ยขยัน',{cash:-1200,joy:9,hp:4},'ข้าวมื้อต่อไปเรียงเม็ดเป็นรูปหัวใจ')),
- odd('invoice','3','sell shop gig','ลูกค้าขอจ่ายด้วยคำอวยพร','ลูกค้าคนแรกบอก “ขอให้รวย ๆ นะ” แล้วเดินออกไปเลย',
-  reply('ทอนด้วยคำว่า “เช่นกัน”',{stress:5,joy:6},'ลูกค้าให้ห้าดาว ชมว่าร้านนี้ทอนเร็ว',later(1,'คลิปทอนคำอวยพรดังข้ามคืน ลูกค้ารอบนี้พกเงินจริงมา',{cash:16000})),
-  reply('วิ่งตามไปพร้อมคิวอาร์โค้ด',{time:-5,cash:6200,hp:2},'เขาจ่ายครบ แล้วขอใบกำกับคำอวยพร')),
- odd('fortune','3','fund redeem buy shop','ตู้เอทีเอ็มดูดวงได้','กดดูยอดเงิน ตู้บอกว่า “ช่วงนี้มีเกณฑ์เสียทรัพย์”',
-  reply('กดยกเลิก',{know:4,stress:3},'ตู้พิมพ์สลิปยาวสองเมตร คุณอ่านจนจบเพราะคิดว่ามีเลขเด็ด'),
-  reply('ซื้อดวงฉบับเต็ม',{cash:-500,joy:8},'“ท่านจะเสียเงิน 500 บาท” แม่นมาก',later(1,'ธนาคารคืนค่าดูดวงให้พร้อมค่าเสียเวลานั่งอ่าน',{cash:3700}))),
- odd('wrongbus','3','study library hire','รถเมล์ย้อนเวลา','คนขับตะโกน “ป้ายหน้า พ.ศ. 2546 ใครจะลงกดกริ่ง”',
-  reply('ขอลงไปซื้อขนมราคาเก่า',{time:-5,cash:-300,joy:12},'คุณกลับมาพร้อมขนมเต็มกระเป๋าและบัตรโทรศัพท์หนึ่งใบ',later(2,'นักสะสมขอซื้อบัตรโทรศัพท์เก่าของคุณ',{cash:11500})),
-  reply('บอกว่ามีสอบ ขอปัจจุบันเลย',{know:5,stress:-5},'คนขับบอก “งั้นเอาข้อสอบปีหน้ามั้ย” แล้วปิดประตู')),
- odd('parcel','34','rent buy homecoming fridge','พัสดุส่งผิดบ้าน','หน้ากล่องเขียนชื่อคุณ เปิดออกมาเป็นรูปปั้นคุณขนาดเท่าตัวจริง',
-  reply('ตั้งไว้รับแขก',{joy:9,stress:-5},'ญาติคุยกับรูปปั้นเสร็จแล้วชมว่าคุณฟังเก่งขึ้นเยอะ',later(1,'รูปปั้นได้เป็นกรรมการหมู่บ้าน คุณต้องไปประชุมแทน',{stress:8,bond:6})),
-  reply('ขายเป็นหุ่นโชว์เสื้อ',{cash:8800,stress:3},'คนรู้จักทักว่าทำไมเห็นคุณยืนหน้าร้านทุกวัน')),
- odd('lizard','34','sport rest treat','ตัวเงินตัวทองใส่เบอร์วิ่ง','คุณมาเดินเล่นในสวน แต่กองเชียร์กำลังเชียร์ให้คุณแซงมัน',
-  reply('ปล่อยให้แชมป์นำไป',{joy:7,stress:-7},'มันเข้าเส้นชัยแล้ววกกลับมารับคุณ',later(1,'ภาพคู่ของคุณกับแชมป์ได้ขึ้นเสื้อวิ่งรุ่นพิเศษ',{cash:7000,joy:4})),
-  reply('วิ่งตามเอาอันดับสอง',{time:-5,hp:7,stress:4},'อันดับสองได้เหรียญ อันดับหนึ่งได้ปลานิล')),
- odd('fan','34','family teach library','ผู้ใหญ่บ้านโทรมา','พัดลมที่คุณบริจาคให้ศาลาชุมชนส่ายหน้าเฉพาะตอนประชุมงบ',
-  reply('เสนอให้มันมีสิทธิ์โหวต',{bond:7,know:3},'มติแรกผ่านฉลุย พัดลมโหวตได้ทั้งสองฝั่ง'),
-  reply('รับไปซ่อมเอง',{time:-5,xp:1,joy:6},'ซ่อมเสร็จมันพยักหน้าเป็นแล้ว',later(1,'ทั้งชุมชนจ้างคุณซ่อมพัดลมเพื่อเตรียมประชุมใหญ่',{cash:9000}))),
- odd('morning','4','family rest','สวัสดีวันจันทร์ผิดกลุ่ม','คุณส่งรูปดอกบัวให้กลุ่มนักวิ่งตอนตีสี่ มีคนกดหัวใจ 860 คน',
-  reply('ส่งวันอังคารล่วงหน้า',{joy:8,stress:-5},'มีคนขอซื้อแพ็กเกจเหมาทั้งสัปดาห์',later(1,'คุณได้ค่าลิขสิทธิ์รูปดอกบัวจากชมรมคนตื่นเช้า',{cash:18000})),
-  reply('ตั้งชมรมคนยังไม่นอน',{bond:9,hp:-3},'ประชุมครั้งแรกยกเลิกเพราะประธานหลับ')),
- odd('tai','4','sport teach','ไทเก็กผิดเวที','กำลังรำไทเก็ก ไฟสปอร์ตไลต์ส่องมา คุณอยู่ในรอบชิงแข่งเต้น',
-  reply('รำช้ากว่าเดิมอีก',{hp:6,joy:8},'กรรมการชมว่าคุมจังหวะได้เหนือกาลเวลา',later(1,'เด็กข้างบ้านจ้างคุณไปสอนท่าสโลว์โมชัน',{cash:9500,hp:3})),
-  reply('เรียกเพื่อนทั้งชมรมขึ้นมา',{bond:12,joy:7},'เวทีรับน้ำหนักไหว แต่กรรมการโดนแย่งเก้าอี้หมด')),
- odd('teeth','4','meal treat cook','ไมค์คาราโอเกะค้าง','คุณหยุดร้องไปแล้ว แต่เสียงเอื้อนยังดังอยู่ในกระเป๋าเสื้อ',
-  reply('ร้องประสานกับตัวเอง',{joy:10,stress:-7},'ได้รางวัลนักร้องคู่ จ่ายค่าสมัครแค่คนเดียว'),
-  reply('ปิดไมค์แล้วขอค่าตัว',{cash:5800,bond:4},'เจ้าภาพยอมจ่ายทันทีที่คุณสัญญาว่าจะไม่เปิดอีก')),
- odd('parrot','4','teach library','นกแก้วสอบผ่าน','คุณเปิดคลาสสอนงานให้คนในซอย คนเดียวที่ตอบได้ทุกข้อคือนกแก้ว',
-  reply('ออกใบประกาศให้มัน',{know:4,joy:8},'มันคาบใบประกาศไปอวดครูคนเก่าที่ร้านขายสัตว์',later(1,'นกแก้วกลับมาเป็นวิทยากรรับเชิญ มันยังจำชื่อคุณได้',{joy:8,bond:5})),
-  reply('ตั้งเป็นผู้ช่วยสอน',{bond:6,cash:5000},'ตั้งแต่มีผู้ช่วย ไม่มีใครกล้าแอบคุยในห้องอีกเลย'))
-];
-// Each rule lasts for exactly one following episode. The clock and prices
-// are recalculated by the same functions that validate a player's moves.
-const disruptions={
- 'call-0':{time:10,label:'บริษัทให้พ่อกลับเร็ว · เวลาเพิ่ม 10 แต้ม'},
- 'socks-0':{time:-5,label:'ตามหาถุงเท้าต่อ · เวลาหาย 5 แต้ม'},
- 'dog-0':{faster:'learn',label:'หมาเฝ้าการบ้าน · เรียนใช้เวลาน้อยลง 5 แต้ม'},
- 'goose-0':{faster:'sport',label:'วิ่งหนีห่าน · ออกกำลังเร็วขึ้น 5 แต้ม'},
- 'goose-1':{transit:true,label:'ห่านเปิดทาง · เดินทางฟรี'},
- 'bike-1':{transit:true,label:'ป้าฝากบัตรวิน · เดินทางฟรี'},
- 'catboss-0':{time:15,label:'แมวเซ็นใบลา · เวลาเพิ่ม 15 แต้ม'},
- 'meeting-0':{time:-10,label:'ประชุมรับรางวัล · เวลาหาย 10 แต้ม'},
- 'rice-0':{slower:'cook',label:'หม้อหยุดงาน · ทำข้าวนานขึ้น 10 แต้ม'},
- 'invoice-0':{income:6000,label:'คลิปดัง · ขายของหรือรับจ้างได้เพิ่ม 6,000 บาท'},
- 'wrongbus-1':{time:10,label:'รถเมล์แถมเวลาให้ 10 แต้ม'},
- 'parcel-0':{time:-10,label:'ประชุมแทนรูปปั้น · เวลาหาย 10 แต้ม'},
- 'parrot-1':{faster:'teach',label:'นกแก้วช่วยสอน · ทำงานชุมชนเร็วขึ้น 5 แต้ม'}
-};
-function receipt(what,d){
- const t=d.time?' '+signed(d.time)+' แต้ม':'';
- const cash=d.cash?' · '+signed(d.cash)+' บาท':'';
- return what+t+cash;
-}
-function interrupt(g,finishing){
- const y=g.journal.at(-1),a=stage(g);
- if(g.version<3||y.twist)return false;
- const random=tag=>roll(g.seed,tag+a.age);
- const needOne=a.no===a.count&&!g.journal.slice(-a.count).some(z=>z.twist);
- const dry=g.i>=2&&!g.journal.at(-2).twist&&!g.journal.at(-3).twist;
- if(g.i!==0&&!needOne&&!dry&&random('odd-turn')%100>=48)return false;
- const hit=g.i===0?1:1+random('odd-time')%2;
- if(!finishing&&y.actions.length<hit)return false;
- const used=new Set(g.journal.map(z=>z.twist?.id));
- const pool=oddities.filter(z=>z.phases.includes(String(a.phase))&&!used.has(z.id));
- if(!pool.length)return false;
- const id=y.actions.at(-1)?.id;
- const nearby=pool.filter(z=>z.likes.includes(id));
- const deck=nearby.length&&random('odd-near')%4!==0?nearby:pool;
- const drawn=deck[random('odd-draw')%deck.length];
- const options=drawn.options.map(o=>({...o,lock:o.delta.time< -g.time?'เวลาไม่พอ':o.delta.cash<0?afford(g,-o.delta.cash):''}));
- g.popup={id:drawn.id,name:drawn.name,text:drawn.text,options,finishing};
- g.phase='surprise';return true;
-}
-
-function advance(g){
- g.i++;
- if(g.i===stages.length){g.phase='ending';g.card=null;g.last='';return}
- enter(g);
-}
-function settle(g){
- const year=g.journal.at(-1),last=g.i===stages.length-1;
- if(g.pending){Object.assign(g,g.pending);g.pending=null}
- // A choice can return in a later chapter, even after a change of life stage.
- year.returns=[];
- for(const old of g.journal){
-  const echo=old.twist?.echo;
-  if(!echo||echo.due!==g.i)continue;
-  const before=snap(g);shift(g,echo.delta);
-  year.returns.push({age:old.age,title:old.twist.title,text:echo.text,effect:describe(diff(before,g))});
+ const goods={
+  bike:['จักรยาน',790,'เดินทางข้ามย่านเร็วขึ้น 2 ชม.'],
+  pot:['หม้อหุงข้าว',490,'ทำอาหารที่ห้องได้เร็วและอิ่มขึ้น'],
+  laptop:['โน้ตบุ๊ก',1850,'เรียนเร็วขึ้น 3 ชม. และรับงานที่ห้องได้'],
+  bed:['ที่นอนสปริง',950,'พักที่ห้องได้แรงเพิ่ม 18 ทุกครั้ง']
+ };
+ const labels={cash:'เงิน',bank:'เงินฝาก',food:'อิ่ม',energy:'แรง',joy:'สุข',xp:'ประสบการณ์',skill:'วิชา',level:'ตำแหน่ง'};
+ const caps={food:100,energy:100,joy:100,skill:12,level:4};
+ const news=[
+  ['ตลาดเปิดดึก','ส่งของได้เพิ่ม 110 บาทต่องาน','delivery'],
+  ['สัปดาห์เปิดบ้าน','ค่าเรียนลด 120 บาทต่อวิชา','sale'],
+  ['งานเข้าโกดัง','ค่าแรงเพิ่ม 100 บาทต่อกะ','raise'],
+  ['เรือรับส่งฟรี','เดินทางไปท่าน้ำหรือตลาดฟรี','boat'],
+  ['เทศกาลของกิน','ข้าวแกงกับปิ่นโตลดครึ่งราคา','lunch'],
+  ['ฝนมาผิดคิว','ข้ามย่านใช้เวลาเพิ่ม 1 ชม. ยกเว้นคนมีจักรยาน','rain'],
+  ['ดนตรีริมคลอง','ไปเที่ยวท่าน้ำได้ความสุขเพิ่ม 8','music'],
+  ['สัปดาห์เงินออม','เงินฝากได้ดอกเบี้ย 5% รอบนี้','bonus'],
+  ['ครัวชุมชน','ทำกับข้าวที่ห้องอิ่มเพิ่ม 15','kitchen'],
+  ['ช่างช็อป','ของใช้ในห้างลดชิ้นละ 150 บาท','shop']
+ ];
+ const contracts=[
+  ['เฝ้าพวงมาลัยให้เจ้าบ่าว','market',8,880],
+  ['ขนเก้าอี้งานเลี้ยงรุ่น','school',7,790],
+  ['เดินถือป้ายลดราคาทั้งห้าง','mall',9,970],
+  ['ตามหาแมวประจำธนาคาร','bank',6,730],
+  ['พากย์แข่งเรือเป็ด','pier',8,890],
+  ['จัดคิวชิมทุเรียน','market',7,830],
+  ['คัดแยกพัสดุไลฟ์สด','work',8,920],
+  ['นั่งเป็นเพื่อนหุ่นโชว์','mall',6,710]
+ ];
+ const goals=[
+  ['งานดีมีแต้ม','ทำงานรับค่าจ้างครบ 3 ครั้ง','jobs',3],
+  ['เปิดเทอม','เรียนครบ 2 วิชาในสัปดาห์นี้','classes',2],
+  ['เดินให้ทั่ว','ทำกิจกรรมใน 5 ย่าน','areas',5],
+  ['วันหยุดของจริง','พักหรือเที่ยวครบ 3 ครั้ง','breaks',3],
+  ['กระปุกเต็ม','จบสัปดาห์ด้วยเงินฝากอย่างน้อย 1,500 บาท','saving',1500],
+  ['กินดีอยู่ดี','จบสัปดาห์ด้วยความอิ่มและแรงอย่างละ 60 ขึ้นไป','well',60]
+ ];
+ const sleeps={
+  6:{time:42,energy:-22,joy:-8},
+  8:{time:56,energy:0,joy:0},
+  10:{time:70,energy:18,joy:6}
+ };
+ function hash(seed,key){
+  let v=(seed^0x85ebca6b)>>>0;
+  for(let i=0;i<key.length;i++)v=Math.imul(v^key.charCodeAt(i),16777619);
+  v=Math.imul(v^(v>>>16),0x7feb352d);
+  v=Math.imul(v^(v>>>15),0x846ca68b);
+  return (v^(v>>>16))>>>0;
  }
- const {age,phase:h}=stage(g),s=snap(g),bill=finances(g),flags=[];
- const rate=pick(g.seed,'fund'+age,[-15,-9,-4,3,6,9,13,18,25]),gain=Math.round(g.fund*rate/100);
- if(g.fund){g.fund+=gain;flags.push(`กองทุน ${signed(rate)}% (${signed(gain)} บาท)`)}
- if(g.time>=10){const n=Math.min(3,Math.floor(g.time/10));shift(g,{joy:n,stress:-n*3});flags.push('พักสั้น ๆ จากเวลาที่เหลือ')}
- if(h>=3){
-  g.cash+=bill.net;
-  if(g.cash<0&&g.fund){const used=Math.min(g.fund,-g.cash);g.cash+=used;g.fund-=used;flags.push('ถอนกองทุนจ่ายบิล '+baht(used))}
-  if(g.cash<0){shift(g,{stress:9,joy:-6});flags.push(last?'จบชีวิตโดยมียอดหนี้คงค้าง':'ยอดติดลบเป็นหนี้ หักดอก 6% ในตอนถัดไป')}
-  if(!g.fed){shift(g,{hp:-12,joy:-8});g.loss=10;flags.push('ไม่ได้กินข้าว สุขภาพ −12 ความสุข −8'+(last?'':' เสียเวลา 10 แต้มในตอนหน้า'))}
-  if(g.homeType==='shelter'){shift(g,{stress:8,hp:-3});flags.push('ที่พักชั่วคราวทำให้พักผ่อนไม่เต็มที่')}
-  shift(g,{hp:h===4?-10:-4,bond:g.seen?0:-8,joy:-5});
- }else shift(g,{hp:-3,joy:-3,bond:-3});
- if(g.stress>=75){shift(g,{hp:-7,joy:-9});flags.push('เครียดสะสม สุขภาพ −7 ความสุข −9'+(last?'':' เสียเวลา 15 แต้มในตอนหน้า'))}
- if(!last&&g.hp<30)flags.push('สุขภาพต่ำ เสียเวลา 10 แต้มในตอนหน้า');
- year.bill=bill;year.notes=flags;year.end=describe(diff(s,g,['time']));year.balance=g.cash;year.net=g.cash-g.startCash;
- year.finish=snap(g);
- year.changes=diff(year.begin,g,['time']);
- const mod=year.twist&&disruptions[year.twist.id+'-'+year.twist.answer];
- year.mod=last||!mod?null:{...mod};
- if(year.mod?.income&&age===54)year.mod.label='คลิปดัง · ขายของหรือสอนงานได้เพิ่ม 6,000 บาท';
- year.nextTime=last?null:allowance(g,stages[g.i+1].time,year.mod);
- g.phase='report';g.card=null;g.last='';g.popup=null;
- if(g.version<3)advance(g);
-}
-function run(g,key){
- if(typeof key!=='string')throw Error('คำสั่งไม่ถูกต้อง');
- if(g.phase==='birth'&&key==='start'){g.visits=0;enter(g);return}
- if(g.phase==='report'&&key==='next'){advance(g);return}
- if(g.phase==='surprise'&&/^j[01]$/.test(key)){
-  const pop=g.popup,o=pop.options[Number(key[1])];
-  if(!o||o.lock)throw Error('เลือกไม่สำเร็จ');
-  const before=snap(g);shift(g,o.delta);
-  const y=g.journal.at(-1);
-  const echo=o.echo&&g.i+o.echo.delay<stages.length?{...o.echo,due:g.i+o.echo.delay}:null;
-  y.twist={id:pop.id,answer:Number(key[1]),title:pop.name,choice:o.name,after:o.after,effect:describe(diff(before,g)),echo};
-  g.phase='turn';g.popup=null;
-  g.last=receipt(o.name,o.delta);
-  if(pop.finishing)settle(g);
-  return
+ // A shuffled deck gives every player the same city conditions without short repeats.
+ function draw(g,deck,tag){
+  const cycle=Math.floor((g.week-1)/deck.length);
+  const cards=deck.map((item,i)=>[hash(g.seed,tag+cycle+'-'+i),item]);
+  cards.sort((a,b)=>a[0]-b[0]);
+  return cards[(g.week-1)%deck.length][1];
  }
- if(g.phase==='event'&&/^c[0-3]$/.test(key)){
-  const o=g.card.options[Number(key[1])];if(!o||o.lock)throw Error('เลือกตัวเลือกนี้ไม่ได้');
-  const before=snap(g);
-  if(g.version>=3)beginChanges(g);
-  shift(g,o.delta);Object.assign(g.flags,o.flags);
-  if(o.flags.stay)g.homeType=o.flags.stay;
-  if(o.flags.lastMeal){g.visits++;g.seen=true;g.fed=true}
-  if(o.flags.lateDinner)g.fed=true;
-  g.journal.push({age:stage(g).age,begin:before,title:g.card.name,choice:o.name,after:o.after,effect:describe(diff(before,g)),actions:[]});
-  g.phase='turn';g.last=receipt(o.name,o.delta);
-  return
+ function options(input){
+  const {mode,weeks,names,seed}=input||{};
+  if(!['solo','cpu','local'].includes(mode)||![4,8,12].includes(weeks)||!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error('ตั้งค่าเกมไม่ถูกต้อง');
+  if(!Array.isArray(names)||names.length>4||names.length<(mode==='solo'?1:2)||mode==='solo'&&names.length!==1)throw Error('เลือกจำนวนผู้เล่นใหม่');
+  const clean=names.map(n=>{
+   if(typeof n!=='string'||!n.trim()||n.length>20||/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/.test(n))throw Error('กรอกชื่อ 1–20 ตัวอักษร');
+   return n.trim();
+  });
+  const difficulty=mode==='cpu'?(input.difficulty??1):0;
+  if(![0,1,2].includes(difficulty))throw Error('เลือกระดับบอตใหม่');
+  return {mode,weeks,names:clean,seed,difficulty};
  }
- if(g.phase==='turn'){
-  if(key==='end'){if(!interrupt(g,true))settle(g);return}
-  const act=actions(g).find(x=>x.id===key);
-  if(!act||act.lock)throw Error('ทำกิจกรรมนี้ไม่ได้');
-  const before=snap(g);g.time-=act.spent;g.spent+=act.spent;
-  shift(g,act.delta);Object.assign(g.flags,act.flags);
-  if(act.flags.stay)g.homeType=act.flags.stay;
-  if(['meal','cook','fridge'].includes(key))g.fed=true;
-  if(key==='fund'||key==='redeem')g.traded=true;
-  if(key==='family'&&stage(g).phase===3&&!g.seen){g.visits++;g.seen=true}
-  const effect=describe(diff(before,g,['time']));
-  const line=`${act.place} · ${act.what} (${act.spent} แต้ม)`;
-  const result=[effect,act.note].filter(Boolean).join(' · ');
-  g.where=act.place;g.last=receipt(act.what.split(' · ').at(-1),{time:-act.spent,cash:act.delta.cash});
-  g.journal.at(-1).actions.push({id:key,line,result,what:act.what,spent:act.spent});
-  interrupt(g,false);
-  return
+ function person(name,id,bot){
+  return {id,name,bot,cash:START_CASH,bank:0,energy:76,food:72,joy:55,xp:0,skill:0,level:0,
+   room:0,gear:{},next:null,seen:[],diary:[],cur:null};
  }
- throw Error('ลำดับการเล่นไม่ตรงกัน');
-}
-function newSave(seed,name=''){
- return {version:VERSION,seed:seed>>>0,name,keys:[]}
-}
-// Keep old histories intact, including a half-played turn. Only the remaining
-// decisions use this edition. The boundary moves back if an old action is undone.
-function canonical(data){
- if(![1,2,VERSION].includes(data?.version))throw Error('เวอร์ชันบันทึกไม่ตรงกับเกมนี้');
- if(!Number.isInteger(data.seed)||data.seed<0||data.seed>4294967295||typeof data.name!=='string'||data.name.length>24||/[\u0000-\u001f]/.test(data.name)||!Array.isArray(data.keys)||data.keys.length>320)throw Error('ข้อมูลบันทึกไม่สมบูรณ์');
- const out={...newSave(data.seed,data.name),keys:data.keys.slice()};
- const old=data.version<VERSION?{v:data.version,n:data.keys.length}:data.legacy;
- if(old){
-  if(![1,2].includes(old.v)||!Number.isInteger(old.n)||old.n<0)throw Error('ประวัติการเล่นไม่ถูกต้อง');
-  if(out.keys.length&&old.n)out.legacy={v:old.v,n:Math.min(out.keys.length,old.n)};
+ const current=g=>g.people[g.order[g.slot]];
+ function create(input){
+  const o=options(input);
+  const people=o.names.map((name,i)=>person(name,i,o.mode==='cpu'&&i>0));
+  const g={version:VERSION,...o,people,week:0,slot:0,phase:'',order:[],card:null,city:null,rounds:[]};
+  startWeek(g);return g;
  }
- return out;
-}
-function load(raw){
- const d=canonical(raw),g=birth(d.seed,d.name,d.legacy?.v??VERSION);
- for(let i=0;i<d.keys.length;i++){
-  run(g,d.keys[i]);
-  if(i+1===d.legacy?.n){
-   g.version=VERSION;
-   if(g.phase==='turn')beginChanges(g);
+ function startWeek(g){
+  g.week++;g.slot=0;
+  g.order=g.people.map((_,i)=>(i+g.week-1)%g.people.length);
+  g.city={news:draw(g,news,'news'),offer:draw(g,contracts,'offer'),taken:null,goal:g.week===1?goals[0]:draw({...g,week:g.week-1},goals.slice(1),'goal')};
+  prepare(g);
+ }
+ function prepare(g){
+  const p=current(g);
+  g.card=null;
+  p.cur={start:p.cash,opening:p.cash+p.bank,priorBank:p.bank,baseEnergy:p.energy,baseJoy:p.joy,
+   sleep:8,time:HOURS-sleeps[8].time,travel:0,activity:0,where:'home',actions:[],log:[],flow:[],jobs:0,classes:0,breaks:0,areas:[],
+   event:false,replied:false,mealKit:false,deposit:false,homeMove:false};
+  g.phase=g.mode==='local'?'pass':'turn';
+  if(g.phase==='turn')openTurn(g);
+ }
+ function openTurn(g){
+  const p=current(g);
+  g.phase='turn';
+  if(p.next){
+   g.card={...followups[p.next.id],origin:p.next.origin,week:p.next.week};
+   p.next=null;g.phase='event';
   }
  }
- return g;
-}
-return {VERSION,stages,stage,fmt,baht,signed,statNames,describe,careers,housing,requirement,ageLabel,door,news,dream,score,ending,finances,canonical,newSave,load,run,actions};
+ function project(p,delta){
+  const out={};
+  for(const [k,amount] of Object.entries(delta)){
+   if(!Object.hasOwn(labels,k)||!Number.isFinite(amount))throw Error('ข้อมูลกิจกรรมไม่ถูกต้อง');
+   const v=caps[k]?max(p[k]+amount,caps[k])-p[k]:amount;
+   if(v)out[k]=v;
+  }
+  return out;
+ }
+ function apply(p,delta,label,transfer=false){
+  const d=project(p,delta);
+  for(const [k,v] of Object.entries(d))p[k]+=v;
+  if(d.cash)p.cur.flow.push({label,value:d.cash,transfer});
+  return d;
+ }
+ const describe=(d,omit=[])=>Object.entries(d).filter(([k,n])=>n&&!omit.includes(k)).map(([k,v])=>k==='cash'?sign(v)+' บาท':labels[k]+' '+sign(v)).join(' · ');
+ function changeSleep(p,hours){
+  const t=p.cur,plan=sleeps[hours];
+  if(!plan||t.actions.length||t.replied)throw Error('เลือกเวลานอนก่อนเริ่มกิจกรรม');
+  t.sleep=hours;t.time=HOURS-plan.time;
+  p.energy=max(t.baseEnergy+plan.energy);p.joy=max(t.baseJoy+plan.joy);
+ }
+ function travel(g,p,to){
+  const from=p.cur.where,n=g.city.news[2];
+  if(from===to||n==='boat'&&['market','pier'].includes(to))return 0;
+  const near=[['work','market'],['bank','mall'],['school','pier'],['market','home']].some(pair=>pair.includes(from)&&pair.includes(to));
+  return Math.max(0,(near?2:3)+(n==='rain'&&!p.gear.bike?1:0)-(p.gear.bike?2:0));
+ }
+ function bills(g,p){
+  const rent=p.room?1190:760;
+  const rate=g.city.news[2]==='bonus'?5:2;
+  const interest=Math.floor(p.bank*rate/100);
+  const debt=Math.ceil(Math.max(0,-p.cur.start)*.06);
+  return {rent,rate,interest,debt,net:interest-rent-debt};
+ }
+ function objective(g,p){
+  const [title,body,key,goal]=g.city.goal,t=p.cur;
+  const progress=key==='areas'?t.areas.length:key==='well'?Math.min(p.food,p.energy):key==='saving'?p.bank:t[key];
+  return {title,body,key,goal,progress,met:progress>=goal,reward:350};
+ }
+ function activities(g){
+  const p=current(g),t=p.cur,n=g.city.news[2],a=[],job=roles[p.level],next=roles[p.level+1];
+  const count=id=>t.actions.filter(m=>m.id===id).length;
+  function add(id,place,title,hours,delta={},note='',rule={}){
+   const trip=travel(g,p,place),total=hours+trip;
+   let lock=rule.lock||'';
+   if(rule.job){
+    const extra=Array.from({length:rule.shifts||1},(_,i)=>Math.max(0,t.jobs+i-4)).reduce((v,w)=>v+w,0);
+    delta.energy=(delta.energy||0)-extra*4;
+    delta.joy=(delta.joy||0)-extra*3;
+    if(extra)note=[note,'ล้าจากการรับงานติดกัน'].filter(Boolean).join(' · ');
+    if(!lock&&p.food<12)lock='ต้องอิ่มอย่างน้อย 12';
+   }
+   if(!lock&&delta.energy<0&&p.energy+delta.energy<0)lock='แรงไม่พอ';
+   if(!lock&&delta.cash<0&&p.cash+delta.cash<0)lock='เงินสดไม่พอ';
+   if(!lock&&total>t.time)lock='เวลาไม่พอ';
+   const effect=project(p,delta);
+   if(!lock&&!Object.keys(effect).length&&!rule.equip&&!rule.move)lock='สถานะเต็มแล้ว';
+   a.push({id,place,title,hours,trip,total,delta:effect,note,rule,lock});
+  }
+  const wage=job.pay+(n==='raise'?100:0);
+  add('shift','work','ทำงาน 1 กะ',8,{cash:wage,xp:1,food:-12,energy:-16,joy:-4},job.title,{job:true});
+  add('double','work','ทำงาน 2 กะ',16,{cash:wage*2,xp:2,food:-24,energy:-32,joy:-8},'รวมสองวัน',{job:true,shifts:2,lock:p.food<24?'ต้องอิ่มอย่างน้อย 24':''});
+  if(next){
+   const qualified=p.xp>=next.xp&&p.skill>=next.skill;
+   const req='เรียน '+next.skill+' วิชา · ประสบการณ์ '+next.xp;
+   add('promote','work','สมัคร'+next.title,3,{level:1,joy:5},'ค่าแรง '+baht(next.pay)+'/กะ',{lock:count('promote')?'เลื่อนตำแหน่งได้สัปดาห์ละครั้ง':qualified?'':'ต้อง'+req});
+  }
+  add('help','work','ไปช่วยงานครึ่งวัน',4,{cash:230,food:-6,energy:-7},'งานสั้น',{job:true});
+  add('rice','market','ข้าวแกง',2,{cash:n==='lunch'?-35:-70,food:26,energy:5,joy:2},'',{lock:p.food===100?'อิ่มแล้ว':''});
+  add('tiffin','market','ปิ่นโตสามมื้อ',4,{cash:n==='lunch'?-90:-180,food:65,energy:8,joy:4},'',{lock:p.food===100?'อิ่มแล้ว':''});
+  add('delivery','market','ส่งของ',4,{cash:n==='delivery'?370:260,energy:-8,food:-7,xp:count('delivery')%2},'ครบ 2 งานได้ประสบการณ์ 1',{job:true});
+  if(!t.mealKit)add('bulk','market','ซื้อของสดแบ่งกับเพื่อนบ้าน',3,{cash:-150,joy:4,food:15},'กับข้าวที่ห้องอิ่มเพิ่ม 20 ตลอดสัปดาห์');
+  if(p.skill<12){
+   const fee=n==='sale'?200:320;
+   add('class','school','เรียนภาคปฏิบัติ',p.gear.laptop?7:10,{cash:-fee,skill:1,energy:-10,food:-10},'ใช้สมัครงานได้ทันที',{study:true});
+   add('read','school','ติวเองที่ห้องสมุด',p.gear.laptop?13:16,{skill:1,energy:-15,food:-16,joy:-3},'ฟรี สัปดาห์ละครั้ง',{study:true,lock:count('read')?'ใช้สิทธิ์แล้ว':''});
+  }
+  add('club','school','เข้าชมรมละคร',6,{cash:-90,energy:-4,food:-6,joy:15},'ซ้อมได้สัปดาห์ละครั้ง',{relax:true,lock:count('club')?'ซ้อมแล้ว':''});
+  add('cook','home',p.gear.pot?'หุงข้าวกินเอง':'ทำข้าวต้ม',p.gear.pot?3:7,{food:(p.gear.pot?42:25)+(t.mealKit?20:0)+(n==='kitchen'?15:0),energy:3},'ใช้ของในครัวฟรี',{lock:p.food===100?'อิ่มแล้ว':''});
+  add('rest','home','พักผ่อนที่ห้อง',6,{energy:29+(p.gear.bed?18:0)+(p.room?8:0),joy:4,food:-5},'',{relax:true,lock:p.energy===100&&p.joy===100?'พักเต็มที่แล้ว':''});
+  add('chill','home','ฟังเพลง',3,{joy:count('chill')?2:7,energy:6,food:-3},'',{relax:true,lock:p.energy===100&&p.joy===100?'พักเต็มที่แล้ว':''});
+  if(p.gear.laptop)add('remote','home','รับงานออกแบบ',7,{cash:380+p.skill*50,xp:1,food:-8,energy:-11,joy:-1},'ค่าจ้างเพิ่มตามวิชาที่เรียน',{job:true,lock:count('remote')>=2?'โควตาเต็มแล้ว':''});
+  if(!t.homeMove)add('move','home',p.room?'กลับห้องธรรมดา':'ย้ายเข้าห้องวิวคลอง',5,{cash:p.room?0:-450,joy:p.room?-6:16},p.room?'ค่าเช่า 760 บาท/สัปดาห์':'ค่าเช่า 1,190 บาท/สัปดาห์ · พักได้แรงเพิ่ม 8 และสุข +6 ตอนจบสัปดาห์',{move:true});
+  for(const [id,[name,cost,benefit]] of Object.entries(goods)){
+   if(!p.gear[id])add(id,'mall','ซื้อ'+name,3,{cash:-(cost-(n==='shop'?150:0))},benefit,{equip:true});
+  }
+  add('film','mall','ดูหนังรอบค่ำ',4,{cash:-220,food:-4,energy:12,joy:15},'',{relax:true,lock:p.joy===100&&p.energy===100?'พักเต็มที่แล้ว':''});
+  if(!t.deposit){
+   for(const amount of [500,1500])add('save'+amount,'bank','ฝาก '+fmt(amount)+' บาท',2,{cash:-amount,bank:amount},'ดอกเบี้ย '+bills(g,p).rate+'% ตอนปิดสัปดาห์',{transfer:true});
+   if(p.bank)add('withdraw','bank','ถอนเงินฝากทั้งหมด',2,{cash:p.bank,bank:-p.bank},'',{transfer:true});
+  }
+  add('sort','bank','จัดเอกสารรายวัน',6,{cash:405,food:-8,energy:-9,xp:1},'รับได้ครั้งเดียวต่อสัปดาห์',{job:true,lock:count('sort')?'ทำไปแล้ว':''});
+  add('walk','pier','เดินเล่นริมคลอง',5,{energy:10,food:-5,joy:(count('walk')?5:11)+(n==='music'?8:0)},'ฟรี',{relax:true,lock:p.joy===100&&p.energy===100?'พักเต็มที่แล้ว':''});
+  add('boat','pier','ล่องเรือกินหมูกระทะ',8,{cash:-390,energy:13,food:45,joy:24+(n==='music'?8:0)},'',{relax:true,lock:count('boat')?'เรือออกไปแล้ว':''});
+  add('show','pier','เปิดหมวกร้องเพลง',4,{cash:160+Math.floor(p.joy/10)*20,food:-6,energy:-8,joy:3},'ยิ่งอารมณ์ดี คนยิ่งให้ทิป',{job:true,lock:count('show')?'ร้องไปแล้ว':''});
+  const [title,place,hours,pay]=g.city.offer;
+  add('offer',place,title,hours,{cash:pay,xp:1,energy:-14,food:-10,joy:2},'งานด่วน · ทั้งเมืองรับได้คนเดียว',{job:true,lock:g.city.taken===null?'':g.people[g.city.taken].name+' รับไปแล้ว'});
+  return a;
+ }
+ const choose=(text,hours,delta,after,next='')=>({text,hours,delta,after,next});
+ const scene=(id,title,story,a,b)=>({id,title,story,choices:[a,b]});
+ const incidents=[
+  scene('duck','ลูกค้าขอคุยกับเป็ด','เป็ดที่ท่าน้ำเดินเข้าแถวซื้อข้าว พอถึงคิวมันหันมามองคุณเหมือนรอคนจ่าย',
+   choose('ซื้อให้หนึ่งจาน',0,{cash:-70,joy:8},'มันคาบใบเสร็จกลับไปด้วย','invoice'),
+   choose('ให้เป็ดสแกนจ่ายเอง',0,{joy:3},'มันจิ้มจอจนกดตั้งปลุกตีสี่ได้สำเร็จ')),
+  scene('sound','ไมค์ลอยตามชื่อ','ไมค์งานวัดตกคลอง พิธีกรประกาศรับสมัครคนตะโกนแทนไมค์',
+   choose('รับบทไมค์มนุษย์',4,{cash:380,energy:-8,joy:4},'ทั้งซอยจำเสียงคุณได้แล้ว','voice'),
+   choose('ยืมกรวยจราจรมาช่วย',0,{joy:5},'ได้เสียงสะท้อนกลับมาจากอีกฝั่งคลอง')),
+  scene('box','พัสดุจ่าหน้าถึงแมว','หน้ากล่องเขียนว่า “ฝากมนุษย์ที่ไว้ใจได้เซ็นแทน”',
+   choose('ตามหาเจ้าของกล่อง',3,{energy:-4,joy:9},'แมวเซ็นรับด้วยรอยเท้า','cat'),
+   choose('ส่งคืนคนขับ',0,{energy:5},'คนขับเปิดประตูรถให้ดู เจ้าเหมียวนั่งอยู่ข้างหน้า')),
+  scene('fan','พัดลมขอลาพักร้อน','พัดลมที่ห้องส่ายหน้าแม้ถอดปลั๊ก ช่างบอกว่าเป็นอาการเบื่องาน',
+   choose('พาไปหาช่าง',2,{cash:-130,joy:4},'ช่างชวนคุณฝึกซ่อมของวันหลัง','repair'),
+   choose('ย้ายไปนั่งรับลมริมคลอง',0,{energy:-3,joy:5},'มันหยุดส่ายทันทีที่คุณออกจากห้อง')),
+  scene('rice','ร้านข้าวหาเสียง','แม่ค้าลงสมัครประธานตลาด นโยบายแรกคือไข่ดาวสองฟองทุกจาน',
+   choose('ช่วยเขียนป้าย',3,{food:32,energy:-4},'แม่ค้าจ่ายค่าจ้างเป็นข้าวกล่อง','egg'),
+   choose('ขออ่านนโยบายหมูกรอบก่อน',0,{joy:4},'คำตอบคือ “กำลังอยู่ระหว่างทอด”')),
+  scene('live','ลืมปิดไลฟ์','คนดู 37 คนกำลังดูคุณรอรถ ทั้งหมดพิมพ์ถามว่ารถจะมาเมื่อไหร่',
+   choose('บรรยายสดต่อ',2,{cash:160,joy:5},'เจ้าของอู่รถกดติดตามคุณแล้ว','bus'),
+   choose('จบไลฟ์แล้วงีบ',0,{energy:7},'ตื่นมาเจอรถคันเดิมติดไฟแดงอยู่')),
+  scene('parade','ขบวนแห่ผิดซอย','วงกลองยาวหยุดหน้าห้องคุณ หัวหน้าวงยืนยันว่ามีคนจ้างมาฉลองเงินเดือนออก',
+   choose('ขอเล่นฉิ่งด้วย',3,{joy:15,energy:-5},'วงดนตรีเพิ่มชื่อคุณในกลุ่มไลน์','band'),
+   choose('บอกที่อยู่ที่ถูกต้อง',0,{cash:80},'ได้ค่านำทางพร้อมเสียงกลองส่งท้าย')),
+  scene('lot','ประมูลที่จอดรองเท้า','ร้านหมูกระทะเริ่มให้จองที่จอดรองเท้าหน้าร้าน มีป้าย VIP ด้วย',
+   choose('ลองจองที่ประจำ',0,{cash:-100,joy:9},'ได้ป้ายทะเบียนรองเท้าเลขสวย','shoes'),
+   choose('เดินกลับไปกินข้าวบ้าน',0,{food:12},'รองเท้าได้จอดฟรีอยู่หน้าห้อง')),
+  scene('raincoat','ฝนตกแต่ในรถ','ข้างนอกแดดออก แต่รถสองแถวรั่วจากถังน้ำแข็งบนหลังคา',
+   choose('ช่วยคนขับย้ายถัง',2,{cash:180,energy:-4},'คนขับจดเบอร์คุณไว้ในสมุดผู้ช่วยฉุกเฉิน','ice'),
+   choose('นั่งรับความเย็น',0,{energy:6},'เป็นครั้งแรกที่ทุกคนเห็นตรงกันว่ารถคันนี้มีแอร์')),
+  scene('bakery','เค้กวันเกิดคนแปลกหน้า','ร้านเบเกอรี่เรียกคุณว่าเจ้านาย แล้วขอให้เลือกชื่อเขียนบนหน้าเค้ก',
+   choose('เขียนชื่อทั้งร้าน',2,{food:18,joy:9},'พนักงานแบ่งเค้กให้หนึ่งชิ้นใหญ่','cake'),
+   choose('บอกว่าเดินเข้าผิดร้าน',0,{joy:3},'เจ้านายตัวจริงเป็นหมาพุดเดิลสีเดียวกับเสื้อคุณ')),
+  scene('radio','คลื่นเพลงคนทำงาน','สถานีวิทยุโทรมาให้ทายเสียงปริศนา ฟังคล้ายเครื่องถ่ายเอกสารสะอื้น',
+   choose('ตอบว่าเครื่องถ่ายเอกสาร',0,{cash:90,joy:3},'ถูกครึ่งเดียว อีกครึ่งคือเสียงคนที่ซ่อมมัน'),
+   choose('ขอเลียนเสียงออกอากาศ',2,{joy:11,energy:-3},'คนฟังโหวตให้เป็นเสียงเปิดรายการ','voice')),
+  scene('bench','ม้านั่งติดมิเตอร์','มีคนเอามิเตอร์แท็กซี่มาติดที่ม้านั่งริมคลอง ตัวเลขขึ้นทุกครั้งที่นั่ง',
+   choose('นั่งยาวแล้วจ่ายค่าจอด',0,{cash:-95,energy:18},'ได้ใบเสร็จเขียนว่า “เดินทาง 0 กิโลเมตร”'),
+   choose('ยืนขายตั๋วขำ ๆ',2,{cash:120,joy:6},'มีลูกค้าขอเหมาตลอดวัน','bus'))
+ ];
+ const followups={
+  invoice:scene('invoice','ใบเสร็จของเป็ด','เป็ดกลับมาพร้อมคณะอีก 12 ตัว ร้านข้าวอยากให้คุณเป็นตัวแทนเจรจา',
+   choose('ขอส่วนลดทั้งฝูง',2,{food:40,joy:8},'ได้ส่วนลดพร้อมสมาชิกกิตติมศักดิ์'),
+   choose('ให้เช่าที่ถ่ายโฆษณา',0,{cash:280},'เป็ดขอรับค่าตัวเป็นข้าว')),
+  voice:scene('voice','เสียงที่คุ้นเคย','ตลาดอยากอัดเสียงคุณประกาศว่า “รถเข็นขวางทาง กรุณาเลื่อนด้วยค่ะ”',
+   choose('เข้าห้องอัด',4,{cash:540,xp:1,energy:-6},'ลำโพงทุกตัวยินดีต้อนรับเสียงใหม่'),
+   choose('ขอเป็นค่าบัตรงานวัด',0,{joy:13},'ได้บัตรเล่นชิงช้าสวรรค์ไม่จำกัด')),
+  cat:scene('cat','ลูกค้ามีหนวด','เจ้าของแมวอยากให้คุณดูแลร้านตอนเขาไปเที่ยว แมวจะเป็นคนตรวจงาน',
+   choose('ตกลงรับงาน',5,{cash:510,energy:-7,xp:1},'ผ่านโปรด้วยการเกาคาง'),
+   choose('ขอเล่นกับแมวแทน',0,{energy:12,joy:6},'แมวเลือกนอนทับตักคุณ')),
+  repair:scene('repair','ช่างรับลูกศิษย์','ร้านซ่อมพัดลมเปิดสอนรุ่นแรก งานแรกคือซ่อมป้ายร้านที่เพิ่งหล่น',
+   choose('ลงมือเรียน',5,{skill:1,energy:-4},'ติดป้ายได้ตรงกว่าเดิม'),
+   choose('ช่วยแนะนำลูกค้า',0,{cash:170},'ลูกค้าคนแรกคือเจ้าของห้องเช่า')),
+  egg:scene('egg','ไข่ดาวตามสัญญา','ประธานตลาดคนใหม่ชวนคุณมาเลือกสวัสดิการ',
+   choose('รับอาหาร',0,{food:52,joy:5},'ไข่ดาวสองฟองจริงตามสัญญา'),
+   choose('ขอตั้งร้านชั่วคราว',4,{cash:460,energy:-8},'เมนูไข่แดงแฝดขายดีเกินคาด')),
+  bus:scene('bus','สายด่วนรถเมล์','อู่รถอยากได้คนทดสอบป้ายบอกเวลารถมาถึง',
+   choose('นั่งรอให้ครบสาย',4,{cash:460,energy:4},'รถมาเร็วกว่าป้ายเพราะป้ายยังไม่เปิด'),
+   choose('รับบัตรขอบคุณ',0,{cash:130,joy:5},'บัตรขอบคุณขนาดเท่าตั๋วรถ')),
+  band:scene('band','วงฉิ่งขาดคน','วงดนตรีขอให้คุณมาแทนสมาชิกที่ลืมว่าวันนี้มีงาน',
+   choose('ไปออกงาน',5,{cash:570,energy:-9,joy:7},'ยืนตีฉิ่งข้างเครื่องขยายเสียงตัวใหญ่ที่สุด'),
+   choose('รับบัตรชมหน้าเวที',0,{joy:16},'เสียงฉิ่งดังพอให้จำได้ทั้งสัปดาห์')),
+  shoes:scene('shoes','ป้ายรองเท้ามีราคา','นักสะสมเห็นเลขทะเบียนรองเท้าคุณแล้วตาโต',
+   choose('ขายป้ายให้เลย',0,{cash:340},'เขาเก็บป้ายเข้าตู้กระจก'),
+   choose('ใช้สิทธิ์บุฟเฟต์ VIP',0,{food:45,joy:8},'ร้านยกหมูมาถึงที่จอดรองเท้า')),
+  ice:scene('ice','ถังน้ำแข็งกลับมาแล้ว','คนขับให้คุณเลือกค่าตอบแทนพิเศษ',
+   choose('รับงานส่งน้ำแข็ง',4,{cash:480,energy:-7,xp:1},'คราวนี้เขาเอาเชือกมาด้วย'),
+   choose('รับน้ำแข็งไส',0,{food:17,energy:9},'เย็นตั้งแต่คำแรกจนถึงหัวคิ้ว')),
+  cake:scene('cake','พุดเดิลจ้างงาน','ร้านเค้กอยากให้คุณเขียนชื่อบนเค้กงานเลี้ยงรุ่นทั้ง 40 คน',
+   choose('ลองทำงานศิลป์',6,{skill:1,cash:190,energy:-8},'เขียนจบตรงขอบถาดพอดี'),
+   choose('ขอแค่ชิม',0,{food:23,joy:9},'ได้ชิมทุกครั้งที่เขียนชื่อผิด'))
+ };
+ function eventChoices(g){
+  const p=current(g);
+  return g.card.choices.map(o=>({...o,effect:project(p,o.delta),
+   lock:o.hours>p.cur.time?'เวลาไม่พอ':o.delta.cash<0&&p.cash+o.delta.cash<0?'เงินสดไม่พอ':o.delta.energy<0&&p.energy+o.delta.energy<0?'แรงไม่พอ':''}));
+ }
+ function surprise(g,p){
+  const t=p.cur;
+  if(t.event||t.actions.length!==2||t.time<2)return;
+  const pool=incidents.filter(c=>!p.seen.includes(c.id));
+  if(!pool.length)return;
+  const card=pool[hash(g.seed,'scene'+g.week+t.where)%pool.length];
+  p.seen.push(card.id);t.event=true;g.card=card;g.phase='event';
+ }
+ function doAction(g,id){
+  const p=current(g),t=p.cur,x=activities(g).find(m=>m.id===id);
+  if(!x||x.lock)throw Error(x?.lock||'ไม่มีกิจกรรมนี้');
+  t.time-=x.total;t.travel+=x.trip;t.activity+=x.hours;t.where=x.place;
+  const delta=apply(p,x.delta,x.title,!!x.rule.transfer);
+  if(x.rule.job)t.jobs+=x.rule.shifts||1;
+  if(x.rule.study)t.classes++;
+  if(x.rule.relax)t.breaks++;
+  if(x.rule.equip)p.gear[id]=true;
+  if(x.rule.move){t.homeMove=true;p.room=1-p.room}
+  if(x.rule.transfer)t.deposit=true;
+  if(id==='bulk')t.mealKit=true;
+  if(id==='offer')g.city.taken=p.id;
+  if(!t.areas.includes(t.where))t.areas.push(t.where);
+  const entry={id,title:x.title,place:x.place,delta,hours:x.hours,trip:x.trip};
+  t.actions.push(entry);t.log.push(entry);
+  surprise(g,p);
+ }
+ function answer(g,id){
+  const p=current(g),t=p.cur,card=g.card,o=eventChoices(g)[id];
+  if(!o||o.lock)throw Error('เลือกคำตอบนี้ไม่ได้');
+  const delta=apply(p,o.delta,o.text);
+  t.activity+=o.hours;t.time-=o.hours;t.replied=true;
+  t.log.push({id:'event',title:o.text,delta,hours:o.hours,trip:0,after:o.after,story:card.title,origin:card.origin||''});
+  if(o.next&&g.week<g.weeks)p.next={id:o.next,origin:o.text,week:g.week};
+  g.card=null;g.phase='turn';
+ }
+ function forecast(g,p=current(g)){
+  const b=bills(g,p),obj=objective(g,p),prize=obj.met?obj.reward:0;
+  const cash=p.cash+b.net+prize;
+  const draw=Math.min(p.bank,Math.max(0,-cash));
+  const food=p.food<20,exhausted=p.energy<15,debt=cash+draw<0;
+  const change=(p.room?6:0)-(food?13:0)-(exhausted?10:0)-(debt?9:0);
+  return {...b,obj,prize,draw,food,exhausted,debtLeft:debt,change,balance:cash+draw};
+ }
+ function score(g,p){
+  const capital=p.cash+p.bank-START_CASH+Object.keys(p.gear).reduce((s,k)=>s+Math.round(goods[k][1]*.5),0);
+  const career=45*p.level+max(p.xp*5,70);
+  const knowledge=max(p.skill/Math.min(12,g.weeks*2)*200,200);
+  const good=p.diary.reduce((sum,w)=>sum+w.comfort,0);
+  const well=Math.round(good*3/g.weeks);
+  const money=max(capital/(g.weeks*capitalTarget(g.weeks))*250,250);
+  const lines=[['เงินและของใช้',money,250],['หน้าที่การงาน',career,250],['การเรียน',knowledge,200],['คุณภาพชีวิต',well,300]];
+  return {capital,lines,total:money+career+knowledge+well};
+ }
+ function rankings(g){
+  let rank=0,previous=-1;
+  return g.people.map(p=>({id:p.id,name:p.name,bot:p.bot,...score(g,p)})).sort((a,b)=>b.total-a.total||a.id-b.id)
+   .map((r,i)=>{if(r.total!==previous)rank=i+1;previous=r.total;return {...r,rank}});
+ }
+ function close(g){
+  const p=current(g),t=p.cur,f=forecast(g,p);
+  const before=p.joy;
+  if(f.prize)apply(p,{cash:f.prize},f.obj.title);
+  if(f.interest)apply(p,{cash:f.interest},'ดอกเบี้ยเงินฝาก');
+  apply(p,{cash:-f.rent},'ค่าเช่าห้อง');
+  if(f.debt)apply(p,{cash:-f.debt},'ดอกเบี้ยหนี้เดิม');
+  if(f.draw)apply(p,{cash:f.draw,bank:-f.draw},'ถอนอัตโนมัติจ่ายค่าเช่า',true);
+  apply(p,{joy:f.change},'สิ้นสัปดาห์');
+  const comfort=Math.round(p.joy*.6+p.energy*.2+p.food*.2);
+  const sum=fn=>t.flow.reduce((s,row)=>s+(fn(row)?row.value:0),0);
+  const income=sum(x=>!x.transfer&&x.value>0),expenses=-sum(x=>!x.transfer&&x.value<0),transfer=sum(x=>x.transfer);
+  const entry={week:g.week,start:t.start,net:p.cash-t.start,cash:p.cash,bank:p.bank,food:p.food,energy:p.energy,joy:p.joy,joyChange:p.joy-before,
+   sleep:t.sleep*7,left:t.time,travel:t.travel,activity:t.activity,log:t.log,flow:t.flow,income,expenses,transfer,f,comfort,
+   level:p.level,xp:p.xp,skill:p.skill};
+  if(t.sleep*7+t.time+t.travel+t.activity!==HOURS||entry.net!==income-expenses+transfer||p.cash!==f.balance)throw Error('ยอดรวมคลาดเคลื่อน');
+  p.diary.push(entry);g.phase='report';g.card=null;
+ }
+ function next(g){
+  if(g.slot+1<g.people.length){g.slot++;prepare(g);return}
+  g.rounds.push(rankings(g));
+  if(g.week===g.weeks){g.phase='final';return}
+  g.phase='round';
+  if(g.mode==='solo')nextWeek(g);
+ }
+ function nextWeek(g){
+  for(const p of g.people){
+   p.energy=max(p.energy+45+(p.room?10:0));
+   p.food=max(p.food-15);p.joy=max(p.joy-7);p.cur=null;
+  }
+  startWeek(g);
+ }
+ function act(g,key){
+  if(typeof key!=='string')throw Error('คำสั่งผิด');
+  if(g.phase==='pass'&&key==='ready')return openTurn(g);
+  if(g.phase==='event'&&/^answer[01]$/.test(key))return answer(g,Number(key.at(-1)));
+  if((g.phase==='turn'||g.phase==='event'&&g.card.origin)&&/^sleep(6|8|10)$/.test(key))return changeSleep(current(g),Number(key.slice(5)));
+  if(g.phase==='turn'){
+   if(key==='end')return close(g);
+   return doAction(g,key);
+  }
+  if(g.phase==='report'&&key==='next')return next(g);
+  if(g.phase==='round'&&key==='next')return nextWeek(g);
+  throw Error('เล่นผิดลำดับ');
+ }
+ // Bots use the same prices, travel times, locks, events and settlement as people.
+ function pickBot(g,style=current(g).id){
+  const p=current(g),t=p.cur,o=objective(g,p);
+  const social=style%3===2,student=style%3===0;
+  if(g.phase==='event'){
+   const available=eventChoices(g).map((e,i)=>({...e,i})).filter(e=>!e.lock);
+   available.sort((a,b)=>value(b)-value(a));
+   function value(e){const d=e.effect;return (d.cash||0)/42+(d.skill||0)*12+(d.xp||0)*2+(d.energy||0)*.5+(d.joy||0)*(social?1:.7)+(d.food||0)*.22-e.hours*.55}
+   return 'answer'+available[0].i;
+  }
+  if(g.phase!=='turn')throw Error('ยังไม่ถึงตาบอต');
+  const all=activities(g).filter(a=>!a.lock);
+  const byId=new Map(all.map(x=>[x.id,x]));
+  const has=(id,yes=true)=>yes&&byId.has(id)?id:'';
+  if(g.mode==='cpu'&&g.difficulty<2){
+   const easy=g.difficulty===0,week=g.week;
+   const appetite=easy?3:4;
+   const target=easy?Math.ceil(week*.75):Math.ceil(week*1.5);
+   const wishes=[
+    has('rice',p.food<25),has('cook',p.food<20),has('rest',p.energy<22),
+    has('promote'),has('offer',!easy&&p.id%2===1),
+    has('class',p.skill<target&&p.cash>1050&&t.classes<(easy?1:2)),
+    has('read',student&&p.skill<target&&p.cash<900),
+    has('double',t.jobs+2<=appetite&&p.food>30&&p.energy>36),
+    has('shift',t.jobs<appetite),has('club',p.joy<65&&p.cash>900),
+    has('boat',social&&p.cash>1800&&p.joy<88),
+    has('tiffin',!easy&&p.food<52),has('rest',p.energy<(easy?40:57)),
+    has('walk',p.joy<(easy?58:76)),has('save500',!easy&&p.cash>1850)
+   ];
+   return wishes.find(Boolean)||'end';
+  }
+  const needy=p.food<25||p.energy<20;
+  const list=[
+   has('promote'),has('boat',p.food<34&&p.joy<68&&p.cash>1450&&t.time>=18),
+   has('tiffin',p.food<27),has('rice',p.food<20),has('cook',p.food<25),
+   has('rest',p.energy<21),has('offer',!needy),
+   has('bike',g.week<=2&&p.cash>=1800&&g.weeks-g.week>=2),
+   has('save1500',o.key==='saving'&&!o.met&&p.cash>2400),
+   has('class',p.skill<Math.min(g.week*(student?3:2),12)&&p.cash>1150&&t.time>13),
+   has('read',student&&p.skill<Math.min(3*g.week,10)&&p.cash<1300),
+   has('club',p.joy<(social?85:68)&&p.cash>650),
+   has('walk',p.joy<(social?73:55)),has('film',p.energy<38&&p.joy<85&&p.cash>1450),
+   has('double',p.energy>43&&t.jobs<4&&p.food>35),
+   has('shift',t.jobs<5||p.cash<1200),
+   has('tiffin',p.food<53),has('rest',p.energy<60),
+   has('class',p.skill<Math.min(12,g.weeks*2)&&p.cash>1700&&t.classes<3),
+   has('boat',social&&p.cash>1800&&p.joy<90),has('film',p.joy<80&&p.cash>1300),
+   has('save1500',p.cash>2800&&t.time<20),
+   has('walk',p.joy<90),has('shift',p.energy>45),has('show',p.joy<85),
+   has('rice',p.food<72),has('chill',p.energy<85||p.joy<90),
+   has('save500',p.cash>1600),has('delivery',p.energy>38),has('help',p.energy>35)
+  ];
+  return list.find(Boolean)||'end';
+ }
+ function run(g,key){
+  const p=current(g);
+  if(p.bot&&['turn','event'].includes(g.phase)){
+   if(key!=='auto')throw Error('ถึงตาบอต');
+   for(let i=0;i<90&&g.phase!=='report';i++)act(g,pickBot(g));
+   if(g.phase!=='report')throw Error('ตรวจสอบตาบอต');
+  }else act(g,key);
+ }
+ function saveFor(config){
+  return {version:VERSION,config:options(config),moves:[]};
+ }
+ function restore(data){
+  if(data?.version!==VERSION||!Array.isArray(data.moves)||data.moves.length>4096)throw Error('อ่านบันทึกไม่ได้');
+  const g=create(data.config);
+  for(const k of data.moves)run(g,k);
+  return g;
+ }
+ return {VERSION,HOURS,START_CASH,capitalTarget,places,roles,goods,labels,sleeps,incidents,followups,fmt,sign,baht,describe,options,create,current,
+  travel,bills,objective,forecast,activities,eventChoices,score,rankings,run,pickBot,saveFor,restore};
 })();
 </script>
-
 <script>
-(()=>{
 'use strict';
-const L=Life,root=document.getElementById('game'),KEY='th.klongsabai.one-life.v1',BACK=KEY+'.last';
-const {baht,fmt,signed,ageLabel}=L;
-const safe=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const seed=()=>globalThis.crypto?.getRandomValues?crypto.getRandomValues(new Uint32Array(1))[0]:Math.floor(Math.random()*4294967296);
-let data,g,panel='',error='',recovered='',storage=true,hasNewer=false,previous='',panelScroll=0,pendingData=null;
-let busy=false,category='',anchor='',innerPanelScroll=0;
-function groups(){
- return [['work',L.stage(g).phase===4?'ชุมชน':'งาน / เรียน',['work','hire','gig','study','library','teach']],['life','กิน / พัก',['meal','cook','sport','family','rest','treat']],['invest','ร้าน / เงิน',['shop','sell','fund','redeem']],['gear','ที่พัก',['homecoming','rent','fridge','bike','buy']]];
-}
-function suggestions(a,arr){
- if(a.phase<3)return {items:arr,tabs:''};
- const cats=groups().map(([id,label,ids])=>({id,label,items:ids.map(x=>arr.find(y=>x===y.id)).filter(Boolean)})).filter(x=>x.items.length>0);
- const available=x=>x.items.some(act=>!act.lock);
- let active=cats.find(x=>x.id===category)||cats.find(x=>x.id===(!g.fed?'life':'work')&&available(x))||cats.find(available)||cats[0];
- const tabs='<nav aria-label="หมวดกิจกรรม" class="categories">'+cats.map(x=>`<button type="button" data-do="tab-${x.id}" aria-pressed="${active.id===x.id}">${x.label}</button>`).join('')+'</nav>';
- return {items:active.items,tabs,active:active.id};
-}
-function read(){
- for(const name of [KEY,BACK]){
+(()=>{
+ const T=Town,root=document.getElementById('game');
+ const {baht,fmt,sign,places,roles,describe}=T;
+ const STORAGE='th.thalom.shifts.1',BEST=STORAGE+'.records';
+ const safe=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const btn=(id,name,cls='',more='')=>`<button type="button" class="${cls}" data-do="${id}" ${more}>${safe(name)}</button>`;
+ const para=(s,cls='')=>s?`<p class="${cls}">${safe(s)}</p>`:'';
+ const pair=(name,value,cls='')=>`<div class="pair ${cls}"><span>${safe(name)}</span><strong>${safe(value)}</strong></div>`;
+ const modes={solo:'เล่นคนเดียว',cpu:'แข่งกับบอต',local:'เล่นกับเพื่อน'};
+ const seed=()=>globalThis.crypto?.getRandomValues?crypto.getRandomValues(new Uint32Array(1))[0]:Math.floor(Math.random()*4294967296);
+ let g=null,data=null,panel='',tab='quick',mode='local',count=2,weeks=4,difficulty=1,names=['','','',''],message='',pending=null;
+ let stored=null,volatile=false,recovered=false,best={},busy=false;
+ function read(){
   try{
-   const raw=localStorage.getItem(name);if(!raw)continue;
-   const d=JSON.parse(raw);
-   if(d?.version>L.VERSION){hasNewer=true;recovered='พบเซฟรุ่นใหม่กว่า เกมนี้จะไม่ทับเซฟเดิม';break}
-   const rebuilt=L.load(d);
-   data=L.canonical(d);g=rebuilt;previous=raw;
-   if(name===BACK)recovered='เปิดจากสำเนาสำรอง เพราะบันทึกล่าสุดอ่านไม่ได้';
-   return;
-  }catch(e){if(e?.name==='SecurityError'){storage=false;break}recovered='อ่านบันทึกเดิมไม่ได้ จึงเริ่มชีวิตใหม่'}
+   for(const id of [STORAGE,STORAGE+'.prev']){
+    const s=localStorage.getItem(id);
+    if(!s)continue;
+    try{const d=JSON.parse(s);const x=T.restore(d);stored={data:d,game:x};recovered=id!==STORAGE;break}catch{}
+   }
+   const record=JSON.parse(localStorage.getItem(BEST)||'{}');
+   for(const n of [4,8,12])if(Number.isInteger(record?.[n])&&record[n]>=0&&record[n]<=1000)best[n]=record[n];
+  }catch{volatile=true}
  }
- data=L.newSave(seed());g=L.load(data);
-}
-function save(){
- if(hasNewer)return;
- try{
-  const raw=JSON.stringify(data);
-  if(previous&&previous!==raw)localStorage.setItem(BACK,previous);
-  localStorage.setItem(KEY,raw);
-  if(localStorage.getItem(KEY)!==raw)throw Error('save');
-  storage=true;previous=raw;
- }catch{storage=false}
-}
-function replace(next) {
- const rebuilt=L.load(next);
- if(panel==='confirm'||panel==='manage'||panel==='custom')category='';
- data=L.canonical(next);g=rebuilt;panel='';error='';pendingData=null;
- save();
-}
-const btn=(key,label,cl='')=>`<button type="button" data-do="${key}" class="${cl}">${safe(label)}</button>`;
-const para=(t,c='')=>`<p class="${c}">${safe(t)}</p>`;
-const dl=rows=>'<dl>'+rows.map(([k,v])=>`<dt>${safe(k)}</dt><dd>${safe(v)}</dd>`).join('')+'</dl>';
-const line=(a,b)=>`<div class="line">${a}${b}</div>`;
-const row=(id,i,title,sub,cost='',locked='')=>`<button type="button" class="choice" data-do="${id}" ${locked?'disabled':''}><span class="key">${i?i+'.':''}</span><span class="caption">${safe(title)}</span><span class="price">${safe(cost)}</span>${sub||locked?`<small>${safe(sub)}${locked?`<span class="issue">${sub?' · ':''}${safe(locked)}</span>`:''}</small>`:''}</button>`;
-const menu=()=>`<header><h1>ชาตินี้เอาไงดี</h1><div class="nav">${panel?btn('back','กลับเข้าเกม'):`${g.phase!=='birth'?btn('journal','สมุดชีวิต'):''}${btn('help','วิธีเล่น')}${btn('manage','จัดการเกม')}`}</div></header>`;
-const profile=()=>dl([
- ['พ่อ',`${g.dad.name} · ${g.dad.job[0]} · ${g.dad.trait[0]}`],
- ['แม่',`${g.mom.name} · ${g.mom.job[0]} · ${g.mom.trait[0]}`],
- ['บ้าน',g.home[0]+' · '+g.area[0]],['ทำเล',g.area[2]],
- ['พรสวรรค์',g.talent],['ทุนตอน 6 ขวบ',baht(g.initial)]
-]);
-function intro(){
- return `<h2>คุณเกิดมาเป็น “${safe(g.name)}”</h2>${profile()}
- <div class="actions">${btn('start','เริ่มชีวิตนี้','primary')}${btn('reroll','สุ่มใหม่')}${btn('custom','ตั้งชื่อหรือใส่รหัสเกิด')}</div>`;
-}
-const metrics=['hp','joy','bond','know','stress'];
-function stats(state=g,delta=null){
- return '<div class="stats">'+metrics.map(k=>{
-  const v=state[k],d=delta?.[k];
-  const caution=k==='stress'&&v>=75||k==='hp'&&v<30;
-  const good=k==='stress'?d<0:d>0;
-  return `<span class="${caution?'issue':''}">${L.statNames[k]}<b>${v}</b>${d?` <em class="${good?'good':'issue'}">(${signed(d)})</em>`:''}</span>`;
- }).join('')+'</div>';
-}
-const ageLine=()=>{const a=L.stage(g);return line(`<strong>${safe(g.name)} · ${ageLabel(a.age)}</strong>`,`<span class="dim">${a.name} ${a.no}/${a.count}</span>`)};
-const money=n=>n<0?'หนี้ '+baht(-n):baht(n);
-function hud(){
- const a=L.stage(g),active=g.phase==='turn';
- return ageLine()+`<div class="hud">
- <div class="points${g.time<20?' issue':''}" role="status" aria-live="polite" aria-atomic="true">เหลือ <b id="remaining">${g.time}</b> แต้ม</div>
- ${a.phase>0?`<strong class="balance${g.cash<0?' issue':''}" id="balance">${money(g.cash)}</strong>`:''}
- ${active?btn('commit','จบตอน','primary'):' '}</div>`;
-}
-const costText=(delta,unknown=false)=>[
- delta.cash&&(!unknown||delta.cash<0)?signed(delta.cash)+' บาท':'',
- delta.time<0?(-delta.time)+' แต้ม':''
-].filter(Boolean).join(' · ');
-function eventPage(){
- const pop=g.phase==='surprise',card=pop?g.popup:g.card,a=L.stage(g);
- let num=0;
- const rows=card.options.map((o,i)=>row((pop?'j':'c')+i,o.lock?0:++num,o.name,costText(o.delta,pop),'',o.lock?'เลือกไม่ได้ · '+(o.lock.startsWith('ต้องมี')?'เงินไม่พอ':o.lock):'')).join('');
- const news=pop?(card.finishing?'เหตุการณ์สุ่มก่อนจบตอน':'เหตุการณ์สุ่ม'):
-  a.age===6?'เงินขวัญถุง +'+baht(g.initial):a.age===18?'เงินขวัญถุง +6,000 บาท':a.age===60&&g.retiredMove?'ย้ายออกจากหอพนักงานแล้ว':'';
- return hud()+`<section class="${pop?'surprise':'scene'}">${news?para(news,'eyebrow'):''}<h2>${safe(card.name)}</h2>${para(card.text)}
- <div class="choices">${rows}</div></section>`;
-}
-function localInfo(a,active){
- if(a.phase<3)return '';
- const b=L.finances(g);
- const net=b.net===0?'บิลพอดีกับรายรับ':b.net<0?'บิลสุทธิ '+baht(-b.net):'รายรับสุทธิ +'+baht(b.net);
- const status=active==='work'&&a.phase===3?
-   [L.careers[g.job][0],`เรียน ${g.edu}/3`,g.help?'ทุน '+g.help+' วิชา':'']:
-   active==='invest'?[g.shops?'ร้าน '+g.shops+' สาขา':'',g.fund?'กองทุน '+baht(g.fund):'']:
-   active==='gear'?[L.housing[g.homeType],g.flags.bike?'มีจักรยาน':'',g.flags.fridge?'มีตู้เย็น':'']:[];
- return `<div class="town"><span class="${g.fed?'':'issue'}">${g.fed?'อิ่มแล้ว':'ยังไม่ได้กินข้าว'}</span> · <span class="${g.cash+b.net<0?'issue':''}">${net}</span>${g.homeType==='shelter'?' · พักที่ศูนย์':''}</div>`+
- (status.some(Boolean)?para(status.filter(Boolean).join(' · '),'small'):'');
-}
-function shortAction(x){
- const alias={work:'ทำงาน',gig:'รับจ้าง',study:'เรียนวิชาที่ '+(g.edu+1),side:'ทำงานพิเศษ',treat:'ตรวจสุขภาพ',cook:'ทำข้าวกินเอง',meal:'กินข้าว',fridge:'ซื้อตู้เย็น',homecoming:'ย้ายกลับบ้าน',fund:'ลงทุน',redeem:'ถอนกองทุน',family:x.what};
- if(x.id==='shadow')return x.what.split(' · ').at(-1);
- return alias[x.id]||x.what;
-}
-function actionRow(x,i){
- const price=`<span class="price">${x.spent} แต้ม</span>`;
- const cash=x.delta.cash?`<span class="rowcash">${signed(x.delta.cash)} บาท</span>`:'';
- const place=x.place===g.where?'':`<span class="place"> · ${safe(x.place)}</span>`;
- const why=x.lock==='เวลาไม่พอ'?'':x.lock.startsWith('ต้องมีเงินสด')?'เงินไม่พอ':x.lock;
- const free=x.id==='study'&&g.help>0?'ใช้ทุน':x.id==='shadow'?x.what.split(' · ')[0]:'';
- const secondary=[free,why].filter(Boolean).join(' · ');
- const lock=x.lock?`disabled aria-description="${safe(x.lock)}"`:'';
- return `<button type="button" data-do="${x.id}" class="choice action-row" ${lock}>
- <span class="key">${i?i+'.':''}</span><span class="caption">${safe(shortAction(x))}${place}${cash}</span>${price}
- ${secondary?`<small>${safe(secondary)}</small>`:''}</button>`;
-}
-function basics(a,y){
- const parts=[g.area[2],g.flags.bike?'จักรยาน · เดินทางฟรี':''];
- if(a.phase>=3){
-  const b=L.finances(g);
-  parts.push(L.news(g)[0],L.housing[g.homeType],'บิล '+baht(b.living),b.shop?'รายรับร้าน '+baht(b.shop):'',b.pension?'บำนาญ '+baht(b.pension):'',b.interest?'ดอกเบี้ย '+baht(b.interest):'',b.coffee?'ร้านกาแฟ '+baht(b.coffee):'');
+ function save(){
+  if(g.phase==='final'&&g.mode==='solo')best[g.weeks]=Math.max(best[g.weeks]||0,T.score(g,g.people[0]).total);
+  try{
+   if(stored&&!recovered)localStorage.setItem(STORAGE+'.prev',JSON.stringify(stored.data));
+   localStorage.setItem(STORAGE,JSON.stringify(data));
+   localStorage.setItem(BEST,JSON.stringify(best));
+   volatile=false;recovered=false;
+  }catch{volatile=true}
+  stored={game:g,data};
  }
- const details=parts.filter(Boolean).join(' · ');
- const recent=y.actions.length?para(y.actions.map(z=>z.what).join(' / '),'small'):'';
- return `<details class="extra"><summary>${y.actions.length?'กิจกรรม '+y.actions.length+' ครั้ง · ':''}ข้อมูลตอนนี้</summary>
- ${recent}${a.phase?para(details,'small'):''}${g.flags.dream&&a.phase===3?para('เป้าหมาย · '+L.dream(g).name,'small'):''}
- ${y.actions.length>1?btn('resetPlan','เริ่มจัดเวลาใหม่'):''}</details>`;
-}
-const activeButtons=()=>L.actions(g);
-function turnPage(){
- const a=L.stage(g),y=g.journal.at(-1),all=activeButtons(),done=all.every(x=>x.lock);
- const {items,tabs,active}=suggestions(a,all);
- let num=0;
- const trans=items.map(x=>actionRow(x,x.lock?0:++num)).join('');
- const last=`<div class="receipt"><span role="status">${safe(g.last)}</span>${btn('undo','ย้อน')}</div>`;
- const hint=items.every(o=>o.lock)?para('ลองหมวดอื่น','tip'):'';
- const body=done?para(g.time?'แต้มไม่พอทำกิจกรรมต่อ':'ใช้เวลาหมดแล้ว','tip'):
-  tabs+`<div class="choices compact">${trans}</div>${hint}`;
- return hud()+last+(g.mod?para(g.mod.label,'small ongoing'):'')+localInfo(a,active)+
-  `<div class="location">${a.phase?'อยู่ที่'+safe(g.where):'ทำอะไรต่อดี'}${a.phase?' · รวมเวลาเดินทางแล้ว':''}</div>`+body+basics(a,y);
-}
-
-function reasons(y){
- const rows=[[y.choice,y.effect]];
- for(const act of y.actions)rows.push([act.what,act.result]);
- if(y.twist)rows.push([y.twist.choice,y.twist.effect]);
- for(const old of y.returns||[])rows.push([old.title,old.effect]);
- rows.push(['พักและจบตอน',y.end]);
- const record=rows.map(([title,result])=>`<li><b>${safe(title)}</b>${result?' · '+safe(result):''}</li>`).join('');
- const notes=(y.notes||[]).filter(t=>!t.startsWith('พักสั้น')).map(t=>para(t,'small')).join('');
- return `<details class="reasons"><summary>ดูผลแยกตามการเลือก</summary><ol>${record}</ol>${notes}</details>`;
-}
-function consequences(y){
- return `<div class="outcomes">${para(y.after)}
-  ${y.twist?para(y.twist.after,'punch'):''}
-  ${y.mod?para('ตอนหน้า · '+y.mod.label,'small'):''}
-  ${(y.returns||[]).map(o=>`<p class="echo"><b>จาก${ageLabel(o.age)} · ${safe(o.title)}</b> ${safe(o.text)}</p>`).join('')}</div>`;
-}
-function statement(y){
- const x=y.changes;
- const values=[
-  y.age>=6?money(y.balance)+(y.net?' ('+signed(y.net)+')':''):'',
-  x.xp?'ประสบการณ์ '+signed(x.xp):'',x.edu?'วิชา '+signed(x.edu):'',x.fund?'กองทุน '+signed(x.fund):''
- ];
- const next=L.stages.find(z=>z.age>y.age);
- if(next&&y.nextTime<next.time&&!y.mod?.time)values.push('ตอนหน้าเหลือ '+y.nextTime+' แต้ม');
- return stats(y.finish,x)+para(values.filter(Boolean).join(' · '),'summary-money');
-}
-function across(a,y){
- if(a.no!==a.count)return '';
- const first=g.journal[g.i+1-a.count].begin;
- const changes=[...metrics,'xp','cash','fund'].map(k=>[k,y.finish[k]-first[k]]).filter(([k,v])=>v);
- const str=changes.map(([k,v])=>L.statNames[k]+' '+signed(v)).join(' · ');
- const label=a.name.startsWith('วัย')?a.name:'วัย'+a.name;
- const promise=a.age===54?L.dream(g):null;
- return `<section class="period"><h3>จบ${label} · ${a.count} ตอน</h3>${para(str||'ภาพรวมคงเดิม','small')}
- ${promise?para((promise.done?'ทำได้ตามสัญญา':'ยังไปไม่ถึงเป้า')+' · '+promise.progress,'em'):''}</section>`;
-}
-function reportPage(){
- const a=L.stage(g),y=g.journal.at(-1),next=L.stages[g.i+1];
- const go=next?'ไปต่อ · '+ageLabel(next.age):'อ่านบทสรุปชีวิต';
- const title=ageLabel(a.age);
- return `<section class="report">
- <div class="line"><h2>สรุปตอน${title}</h2><span class="dim">${a.name} ${a.no}/${a.count}</span></div>
- ${consequences(y)}${statement(y)}
- ${across(a,y)}
- <div class="actions">${btn('next',go,'primary')}</div>
- ${reasons(y)}
- </section>`;
-}
-
-function endPage(){
- const s=L.score(g),e=L.ending(g);
- return `<p class="dim">บทส่งท้ายของ${safe(g.name)} · ครบ 5 ช่วงวัย 20 ตอน</p>
-  <h2>${safe(e.title)}</h2>${para(e.lines[2])}
-  <details><summary>เส้นทางที่ผ่านมา</summary>${e.lines.filter((_,i)=>i!==2).map(v=>para(v)).join('')}</details>
-  ${para(e.finalWord,'em')}
-  <h3>จดหมายถึงตัวเองตอนอายุ 60</h3>
-  ${para('“'+g.promise.name+'” · '+(g.promise.done?'ทำได้ตามสัญญา':'ยังไปไม่ถึงในวันเกษียณ'))}
-  ${para(g.promise.progress,'dim')}<hr>
-  ${line('<strong>คะแนนชีวิต '+s.total+' / 100</strong>',btn('journal','อ่านสมุดชีวิต'))}
-  ${stats()}${para(`เงินสด ${baht(g.cash)} · กองทุน ${baht(g.fund)} · ร้าน ${g.shops} สาขา`,'small')}
-  <details><summary>วิธีคิดคะแนน</summary>${dl(s.lines.map(([k,v,max])=>[k,v+' / '+max]))}${para('สินทรัพย์ที่เพิ่มจากเงินตั้งต้น '+baht(s.wealth)+' รวมมูลค่าบ้านและร้าน ทุก 16,000 บาทเท่ากับ 1 คะแนน ปัดเป็นจำนวนเต็ม สูงสุด 20 คะแนน','small')}</details>
-  <div class="actions">${btn('new','สุ่มชีวิตใหม่','primary')}${btn('replay','ลองชีวิตเดิมอีกครั้ง')}</div>`;
-}
-
-function journal(){
- const history=[...g.journal].reverse().map(y=>{
-  // Never write unrevealed effects into the open page, even collapsed.
-  if(!y.finish)return `<section><h3>${ageLabel(y.age)} · กำลังเล่น</h3>
-   ${para([y.choice,...y.actions.map(z=>z.what),y.twist?.choice].filter(Boolean).join(' / '),'small')}</section>`;
-  return `<section><details><summary>${ageLabel(y.age)} · ${safe(y.title)}</summary>
-   ${para(y.choice,'em')}${consequences(y)}${statement(y)}${reasons(y)}</details></section>`;
- }).join('');
- const d=g.promise||L.dream(g);
- const state=g.journal.at(-1);
- const before=state&&!state.finish?state.begin:g;
- return `<h2>สมุดชีวิตของ${safe(g.name)}</h2>
-  ${state&&!state.finish?para('ก่อนเริ่มตอนนี้','small'):''}${stats(before)}
-  ${g.flags.dream?para('สัญญา · '+d.name+' — '+d.progress,'em'):''}
-  ${g.i>=9?para(`ประสบการณ์ ${before.xp} · เรียน ${g.edu}/3 · ขายของ ${g.sold} ครั้ง · ${L.housing[g.homeType]}`,'dim'):''}
-  <details><summary>ครอบครัว · รหัสเกิด ${g.seed}</summary>${profile()}</details>
-  <div class="history">${history||para('จบตอนแรกแล้วกลับมาอ่านได้ที่นี่')}</div>
-  <div class="actions">${btn('back','กลับเข้าเกม')}</div>`;
-}
-function help(){
- return `<h2>วิธีเล่น</h2>
- <p>เลือกคำตอบแล้วใช้แต้มทำกิจกรรม ตัวเลขขวาสุดรวมเวลาเดินทางแล้ว</p>
- <p>เงินกับเวลาเปลี่ยนทันที กด “จบตอน” เพื่อดูผลอื่น หลังจบตอนจะย้อนไม่ได้</p>
- <p>เล่น 20 ตอนใน 5 ช่วงวัย เลือกเป้าหมายตอน 17 เช็กผลตอน 60 จบตอน 82</p>
- <details><summary>เรียน ทำงาน และเปิดร้าน</summary>
- <p>ฝึกกับพ่อแม่ครบ 3 ครั้งได้ประสบการณ์ เรียนวิทยาลัยครบ 3 วิชาได้วุฒิ หลังอายุ 18 เลือกรับจ้างหรือสมัครงาน เปิดร้านแล้วลงมือขายเพื่อขยายสาขา</p>
- ${dl(L.careers.slice(1).map(([n,p],i)=>[n,baht(p)+' ต่อครั้ง · '+(i===0?'เริ่มได้เลย':L.requirement(g,i+1))]))}
- <p>ความรู้และประสบการณ์ใหม่ใช้สมัครงานได้ในตอนถัดไป</p></details>
- <details><summary>เวลา เงิน และค่าครองชีพ</summary>
- <p>อยู่ที่เดิมไม่เสียเวลาเดินทาง จักรยานช่วยให้เดินทางฟรี แต้มที่เหลือใช้พักเล็กน้อย</p>
- <p>เริ่มกินข้าวและจ่ายบิลตอนอายุ 18 ทำกินเองได้ฟรี ตู้เย็นช่วยให้อิ่มทุกตอน หากเงินไม่พอจะถอนกองทุนก่อนเป็นหนี้ ดอกเบี้ย 6% ต่อตอน</p>
- <p>ความเครียดสูง สุขภาพแย่ และอดข้าวทำให้ตอนหน้ามีเวลาน้อยลง</p></details>
- <details><summary>แป้นพิมพ์</summary><p>กด 1–9 ตามตัวเลขหน้าตัวเลือก ใช้ Tab ย้ายปุ่มและ Enter เลือก กด Esc กลับจากเมนู</p></details>
- <div class="actions">${btn('back','กลับเข้าเกม','primary')}</div>`;
-}
-function encode(d){
- const ar=new TextEncoder().encode(JSON.stringify(d));
- return 'KS1.'+btoa(String.fromCharCode(...ar)).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
-}
-function decode(raw){
- const token=raw.trim();
- if(!/^KS1\.[a-zA-Z0-9_-]{4,12000}$/.test(token))throw Error('รหัสบันทึกไม่ถูกต้อง');
- const str=atob(token.slice(4).replaceAll('-','+').replaceAll('_','/'));
- const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(str,c=>c.charCodeAt(0))));
- L.load(d);return L.canonical(d);
-}
-function manage(){
- return `<h2>จัดการเกม</h2>
- ${para('รหัสเกิด '+g.seed+'')}
- <div class="actions">${btn('new','สุ่มชีวิตใหม่')}${btn('replay','ลองชีวิตเดิมตั้งแต่เกิด')}${btn('custom','ระบุรหัสเกิด')}</div>
- <hr><h3>เก็บบันทึกไว้เล่นต่อ</h3>
- ${para(storage&&!hasNewer?'บันทึกอัตโนมัติแล้ว คัดลอกรหัสเพื่อย้ายเครื่อง':'คัดลอกรหัสก่อนปิดเกม')}
- <label for="out">รหัสบันทึกของคุณ</label><textarea id="out" readonly spellcheck="false" aria-label="รหัสบันทึกของคุณ">${encode(data)}</textarea>
- ${btn('copy','คัดลอกรหัสบันทึก')}<output id="copyState" role="status"></output><hr>
- <label for="in">วางรหัสที่ต้องการเล่นต่อ</label><textarea maxlength="12004" id="in" spellcheck="false" placeholder="KS1.…"></textarea>
- <div class="actions">${btn('loadsave','ตรวจรหัสและเล่นต่อ','primary')}${btn('back','กลับ')}</div><output id="formError" role="alert" class="issue"></output>`;
-}
-function custom(){
- return `<h2>เริ่มชีวิตแบบระบุรหัส</h2>
- <form id="setup"><label for="who">ชื่อเล่น</label><input autocomplete="off" id="who" maxlength="24" placeholder="เว้นว่างเพื่อสุ่มชื่อ" value="${safe(data.name)}">
- <label for="code">รหัสเกิด</label><input inputmode="numeric" id="code" maxlength="10" value="${g.seed}">
- <div class="actions"><button type="submit" class="primary">ดูครอบครัวนี้</button>${btn('back','ยกเลิก')}</div><output class="issue" id="formError" role="alert"></output></form>
- <hr><h3>ลองชีวิตตัวอย่าง</h3>
- <div class="choices compact">
- ${row('sample-116',0,'ต้นกล้า · รหัส 116','ลองเปลี่ยนวัยเด็ก แล้วดูผลตอน 18')}
- ${row('sample-13',0,'อุ่น · รหัส 13','ถูกไล่ออกจากบ้านตอน 18')}
- ${row('sample-2',0,'มะลิ · รหัส 2','ทุนเรียนต่อกับกล่องเหล็กปริศนา')}
- </div>`;
-}
-function confirmPanel(){
- const d=pendingData,other=L.load(d);
- const description=d.keys.length?'เล่นต่อจากบันทึกของ '+other.name+' · '+(other.phase==='ending'?'จบชีวิตแล้ว':ageLabel(L.stage(other).age)):'เริ่มตั้งแต่เกิดเป็น '+other.name;
- return `<h2>แทนที่ชีวิตปัจจุบันไหม</h2>${para(description)}${para('ถ้าอยากเก็บชีวิตเดิมไว้ ให้คัดลอกรหัสบันทึกในเมนูจัดการเกมก่อน')}
- <div class="actions">${btn('accept','ยืนยัน','primary')}${btn('back','ยกเลิก')}</div>`;
-}
-function show(move=true){
- const top=menu();
- let body;
- if(panel==='journal')body=journal();
- else if(panel==='help')body=help();
- else if(panel==='manage')body=manage();
- else if(panel==='custom')body=custom();
- else if(panel==='confirm')body=confirmPanel();
- else if(g.phase==='birth')body=intro();
- else if(g.phase==='event'||g.phase==='surprise')body=eventPage();
- else if(g.phase==='report')body=reportPage();
- else if(g.phase==='turn')body=turnPage();
- else body=endPage();
- const note=hasNewer||!storage?'บันทึกอัตโนมัติไม่ได้ · คัดลอกรหัสที่ “จัดการเกม”':g.phase==='birth'&&!panel?'รหัสเกิด '+g.seed+' · 5 ช่วงวัย · 20 ตอน':'';
- const innerScroll=root.scrollTop;
- root.classList.toggle('live',!panel&&['event','turn','surprise'].includes(g.phase));
- root.innerHTML=top+(recovered?para(recovered,'issue small'):'')+(error?para(error,'issue'):'')+body+(note?para(note,'foot'):'');
- if(move){root.focus({preventScroll:true});root.scrollTop=0;window.scrollTo(0,0)}
- else root.scrollTop=innerScroll;
-}
-function request(d){
- if(!data.keys.length){replace(d)}
- else{pendingData=d;panel='confirm'}
-}
-function dismiss(){
- panel='';error='';pendingData=null;show(false);
- root.scrollTop=innerPanelScroll;window.scrollTo(0,panelScroll||0);
- root.querySelector('[data-do="'+anchor+'"]')?.focus({preventScroll:true});
-}
-function step(action){
- if(busy)return;
- busy=true;
- try{
-  error='';
-  if(action==='back'){dismiss();return}
-  if(action.startsWith('tab-')){category=action.slice(4);show(false);root.querySelector('.categories [aria-pressed=true]')?.focus({preventScroll:true});return}
-  if(['journal','manage','custom','help'].includes(action)){
-   if(!panel){panelScroll=window.scrollY;innerPanelScroll=root.scrollTop;anchor=action}
-   panel=action;show();return
-  }
-  if(action==='copy'){
-   const field=document.getElementById('out'),msg=document.getElementById('copyState');field.select();
-   if(navigator.clipboard?.writeText)navigator.clipboard.writeText(field.value).then(()=>msg.textContent='คัดลอกแล้ว').catch(()=>msg.textContent='เลือกข้อความไว้แล้ว ใช้คำสั่งคัดลอกได้เลย');
-   else msg.textContent='เลือกข้อความไว้แล้ว ใช้คำสั่งคัดลอกได้เลย';return
-  }
-  if(action==='loadsave'){
-   try{request(decode(document.getElementById('in').value));show()}
-   catch{document.getElementById('formError').textContent='อ่านรหัสไม่ได้ ตรวจว่าคัดลอกครบตั้งแต่ KS1. จนถึงตัวสุดท้าย บันทึกเดิมยังอยู่'}
-   return
-  }
-  if(panel==='custom'&&/^sample-(2|13|116)$/.test(action)){
-   request(L.newSave(Number(action.slice(7))));show();return
-  }
-  if(action==='new'||action==='reroll'||action==='replay'){
-   request(action==='replay'?L.newSave(data.seed,data.name):L.newSave(seed()));show();return
-  }
-  if(action==='accept'&&pendingData){replace(pendingData);show();return}
-  const keys=data.keys.slice(),was=g.phase;
-  if(action==='undo'&&['turn','surprise'].includes(g.phase))keys.pop();
-  else if(action==='resetPlan'&&g.phase==='turn'){
-   while(keys.length&&!/^c[0-3]$/.test(keys.at(-1)))keys.pop();
-  }else keys.push(action==='commit'?'end':action);
-  if(g.phase==='turn'&&L.stage(g).phase>=3){
-   const group=groups().find(x=>x[2].includes(action));
-   if(group)category=group[0];
-  }
-  replace({...data,keys});
-  if(!['turn','surprise'].includes(g.phase)||['undo','resetPlan','cook','meal','fridge'].includes(action))category='';
-  if(g.phase==='turn'&&L.stage(g).phase>=3&&category){
-   const items=suggestions(L.stage(g),activeButtons()).items;
-   if(items.every(x=>x.lock))category='';
-  }
-  const stayed=was==='turn'&&g.phase==='turn';
-  show(!stayed);
-  if(stayed){
-   const same=root.querySelector('[data-do="'+action+'"]:not(:disabled)');
-   (same||root).focus({preventScroll:true});
-  }
- }catch(e){error='ทำรายการนี้ไม่ได้ ข้อมูลเดิมยังอยู่';console.error(e);show()}
- finally{busy=false}
-}
-root.addEventListener('click',e=>{const b=e.target.closest('button[data-do]');if(b&&!b.disabled)step(b.dataset.do)});
-root.addEventListener('submit',e=>{
- e.preventDefault();if(e.target.id!=='setup')return;
- const val=document.getElementById('code').value.trim(),name=document.getElementById('who').value.trim();
- if(!/^\d{1,10}$/.test(val)||Number(val)>4294967295){document.getElementById('formError').textContent='ใช้ตัวเลข 0 ถึง 4294967295 เท่านั้น';return}
- request(L.newSave(Number(val),name));show();
-});
-document.addEventListener('keydown',e=>{
- if(e.defaultPrevented||e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return;
- if(e.key==='Escape'&&panel){dismiss();return}
- if(panel||e.target.closest('input,textarea,select,[contenteditable]'))return;
- if(/^[1-9]$/.test(e.key)){
-  const b=root.querySelectorAll('.choice:not(:disabled)')[Number(e.key)-1];
-  if(b){e.preventDefault();b.click()}
+ function player(){return T.current(g)}
+ function turn(){return player().cur}
+ function validUndo(){
+  const k=data.moves.at(-1);
+  return g.phase==='turn'&&!!k&&turn().actions.length>0&&turn().log.at(-1)?.id===k;
  }
-});
-read();if(!previous&&!hasNewer)save();show(false);
+ function play(k){
+  T.run(g,k);
+  const moves=[...data.moves];
+  if(k.startsWith('sleep')&&moves.at(-1)?.startsWith('sleep'))moves.pop();
+  moves.push(k);data={...data,moves};
+  while(['event','turn'].includes(g.phase)&&player().bot){
+   T.run(g,'auto');data.moves.push('auto');
+  }
+  if(k==='next'||k==='ready'||g.phase==='report')tab='quick';
+  panel='';message='';save();show();
+ }
+ function start(config){
+  data=T.saveFor(config);g=T.create(config);
+  tab='quick';panel='';pending=null;message='';save();show();
+ }
+ function request(config){
+  const opt=T.options(config);
+  if(stored&&stored.game.phase!=='final'&&stored.data.moves.length){
+   pending=opt;panel='replace';show();
+  }else start(opt);
+ }
+ function menu(){
+  const saved=stored?.game;
+  const resume=saved?`<div class="resume">
+    <div><b>${saved.phase==='final'?'ผลเกมล่าสุด':'เกมที่บันทึกไว้'}</b>
+    ${para(modes[saved.mode]+' · สัปดาห์ '+saved.week+'/'+saved.weeks+(saved.mode==='solo'?'':' · '+saved.people.length+' คน'),'muted')}</div>
+    ${btn('resume',saved.phase==='final'?'ดูผล':'เล่นต่อ','secondary')}</div>`:'';
+  return `<section class="menu">
+   <div class="mast"><span>ตลาดท่าลม</span>${btn('help','วิธีเล่น','link')}</div>
+   <h1>ชีวิตติดกะ</h1>
+   <p class="dek">หนึ่งสัปดาห์มี <strong>168 ชั่วโมง</strong> จะเอาไปทำอะไรดี?</p>
+   ${resume}
+   <button class="launch" data-do="demo"><span><b>เริ่มเดโมคนเดียว</b><small>4 สัปดาห์ · ตั้งเป้า 650 คะแนน</small></span><strong>เริ่มเล่น</strong></button>
+   <div class="choices">
+   <button data-do="local"><b>เล่นกับเพื่อน</b><span>2–4 คน · ผลัดกันเล่นบนเครื่องนี้</span></button>
+   <button data-do="cpu"><b>แข่งกับบอต</b><span>เลือกคู่แข่งได้ 1–3 คน</span></button>
+   <button data-do="solo"><b>ตั้งเกมเดี่ยว</b><span>เลือกเล่น 4, 8 หรือ 12 สัปดาห์</span></button>
+   </div>
+   <footer>${best[4]!=null?'สถิติเดโม 4 สัปดาห์ · '+fmt(best[4])+' / 1,000':'เริ่มต้นเท่ากันคนละ 1,200 บาท · บันทึกอัตโนมัติในเครื่อง'}</footer>
+   </section>`;
+ }
+ function setup(){
+  const number=mode==='local'?count:1;
+  return `<section class="narrow">${subhead(modes[mode])}
+  <form id="settings">
+   ${mode==='solo'?'':`<fieldset><legend>${mode==='local'?'จำนวนผู้เล่น':'จำนวนบอต'}</legend><div class="segment">${[2,3,4].map(i=>btn('count-'+i,(mode==='cpu'?i-1:i)+' คน','',`aria-pressed="${count===i}"`)).join('')}</div></fieldset>`}
+   ${mode==='cpu'?`<fieldset><legend>ระดับบอต</legend><div class="segment">${['ฝึกเล่น','ปกติ','ท้าทาย'].map((title,i)=>btn('level-'+i,title,'',`aria-pressed="${difficulty===i}"`)).join('')}</div></fieldset>`:''}
+   <fieldset><legend>ความยาวเกม</legend><div class="segment">${[4,8,12].map(i=>btn('weeks-'+i,i+' สัปดาห์','',`aria-pressed="${weeks===i}"`)).join('')}</div></fieldset>
+   ${Array.from({length:number},(_,i)=>`<label for="name${i}">${number>1?'ผู้เล่น '+(i+1):'ชื่อของคุณ'}</label>
+    <input id="name${i}" data-person="${i}" type="text" maxlength="20" autocomplete="off" value="${safe(names[i])}" placeholder="${number>1?'ผู้เล่น '+(i+1):'คุณ'}">`).join('')}
+   ${mode==='cpu'?para('บอตใช้เวลา เงิน และค่ากิจกรรมตามกติกาเดียวกับคุณ','muted'):''}
+   ${mode==='local'?para('ส่งเครื่องให้กันเมื่อจบตา คนเริ่มจะหมุนเวียนทุกสัปดาห์','muted'):''}
+   <div class="buttons"><button class="primary" type="submit">เริ่มเกม</button>${btn('back','กลับ')}</div>
+  </form></section>`;
+ }
+ function subhead(title){
+  return `<div class="mast"><strong>ชีวิตติดกะ</strong>${btn('back',g?'กลับเข้าเกม':'หน้าหลัก','link')}</div><h2>${safe(title)}</h2>`;
+ }
+ function header(){
+  return `<header><strong>ชีวิตติดกะ</strong><nav>${btn('ranking','คะแนน')}${btn('history','บัญชี')}${btn('help','กติกา')}${btn('home','เมนู')}</nav></header>`;
+ }
+ function help(){
+  return `<section class="narrow">${subhead('วิธีเล่น')}
+   <p>หาเงิน พัฒนางาน ลงเรียน และหาเวลาพัก คะแนนรวมสูงสุดเมื่อจบเกมชนะ ถ้าเสมอกันได้อันดับร่วม</p>
+   <h3>หนึ่งตาเท่ากับหนึ่งสัปดาห์</h3>
+   <p>มี 168 ชม. เลือกนอน 6, 8 หรือ 10 ชม. ต่อคืนก่อนเริ่มกิจกรรม นอน 8 ชม. จะเหลือ 112 ชม. กิจกรรมแต่ละปุ่มรวมเวลาเดินทางแล้ว ดูสถานที่ได้ฟรีจนกว่าจะลงมือทำ</p>
+   <h3>เก็บเงินไว้จ่ายค่าเช่า</h3>
+   <p>ค่าเช่าเริ่มที่ 760 บาทต่อสัปดาห์ เงินสดขาดจะถอนเงินฝากให้ก่อน ยอดติดลบคิดดอก 6% ในสัปดาห์ถัดไป ข้าวต้มกับการพักที่ห้องฟรีเสมอ</p>
+   <h3>วางแผนให้ทัน</h3>
+   <p>ทำงานเก็บประสบการณ์ เรียนเพิ่มวิชา แล้วไปศูนย์งานเพื่อสมัครตำแหน่งใหม่ ยิ่งรับงานติดกันยิ่งเหนื่อย เป้าหมายรายสัปดาห์ให้โบนัส 350 บาททุกคนที่ทำสำเร็จ งานด่วนมีคนรับได้คนเดียว</p>
+   <p>ตอนปิดสัปดาห์ ถ้าอิ่มต่ำกว่า 20 แรงต่ำกว่า 15 หรือเป็นหนี้ ความสุขจะลดลง สัปดาห์ใหม่ได้แรงคืน 45 ความอิ่มลด 15 ความสุขลด 7</p>
+   <details><summary>คิดคะแนนอย่างไร</summary>${scoreInfo()}</details>
+   <details><summary>เล่นด้วยแป้นพิมพ์</summary><p>กด 1–9 ตามหมายเลขกิจกรรม ใช้ Tab และ Enter เลือกปุ่ม กด Esc เพื่อกลับ</p></details>
+   <div class="buttons">${btn('back',g?'เล่นต่อ':'กลับหน้าหลัก','primary')}</div></section>`;
+ }
+ function scoreInfo(){
+  return `<div class="notes">
+   <p>เงินและของใช้ 250 · รวมเงินสด เงินฝาก และครึ่งราคาป้ายของใช้ หักทุนตั้งต้น 1,200 บาท เต็มเมื่อมีเพิ่มเฉลี่ยสัปดาห์ละ ${g?fmt(T.capitalTarget(g.weeks)):'4,000 / 5,100 / 5,900'} บาท${g?'':' สำหรับเกม 4 / 8 / 12 สัปดาห์'}</p>
+   <p>งาน 250 · เลื่อนตำแหน่งครั้งละ 45 และประสบการณ์ละ 5 สูงสุด 14 ครั้ง</p>
+   <p>เรียน 200 · เต็มเมื่อเรียนครบ ${g?Math.min(12,g.weeks*2):'8 หรือ 12'} วิชา</p>
+   <p>คุณภาพชีวิต 300 · ใช้ค่าปิดสัปดาห์ทุกครั้ง คิดจากความสุข 60% แรง 20% และความอิ่ม 20% แล้วเฉลี่ยตามความยาวเกม</p></div>`;
+ }
+ function stats(p){
+  return `<div class="stats">${[['food','อิ่ม',20],['energy','แรง',15],['joy','สุข',40],['skill','วิชา',-1],['xp','ประสบการณ์',-1]].map(([id,n,min])=>`<span class="${p[id]<min?'warn':''}">${n} <b data-stat="${id}">${p[id]}</b></span>`).join('')}</div>`;
+ }
+ function dashboard(){
+  const p=player(),t=turn(),f=T.forecast(g);
+  return `<div class="playerline"><span><b>${safe(p.name)}</b> · ${roles[p.level].title}</span><span>สัปดาห์ <b>${g.week} / ${g.weeks}</b></span></div>
+  <div class="hud"><div class="hudtop">
+   <button class="clock" data-do="time" title="ดูตารางเวลา" aria-label="เวลาเหลือ ${t.time} ชั่วโมง ดูตารางเวลา"><strong id="time">${t.time}</strong> ชม. <span>เหลือ</span></button>
+   <button class="cash ${p.cash<0?'warn':''}" data-do="history" aria-label="เงินสด ${baht(p.cash)} ดูบัญชี"><strong id="money">${fmt(p.cash)}</strong> บาท</button>
+   ${g.phase==='turn'?btn('end','จบสัปดาห์','primary close-week'):''}
+  </div>${stats(p)}</div>
+  <div class="meta"><button data-do="time" class="link">168 ชม. · นอน ${t.sleep*7} · ใช้ไป ${t.activity+t.travel}</button>
+  <button data-do="history" class="${f.balance<0?'warn':'link'}">หลังหักบิล ${baht(f.balance)}</button></div>`;
+ }
+ function sleepPanel(){
+  const t=turn(),can=!t.actions.length&&!t.replied;
+  return `<section class="narrow">${subhead('เวลาในสัปดาห์นี้')}
+   <div class="totals">
+    ${pair('7 วัน × 24 ชั่วโมง','168 ชม.')}
+    ${pair('นอน '+t.sleep+' ชม. × 7 คืน','−'+t.sleep*7+' ชม.')}
+    ${pair('กิจกรรม',sign(-t.activity)+' ชม.')}
+    ${pair('เดินทาง',sign(-t.travel)+' ชม.')}
+    ${pair('เหลือให้ใช้',t.time+' ชม.','sum')}
+   </div>${can?`<h3>เลือกเวลานอนต่อคืน</h3>${sleepOptions()}`:para('เปลี่ยนเวลานอนได้ก่อนทำกิจกรรมแรกของสัปดาห์','muted')}
+   <div class="buttons">${btn('back','กลับเข้าเกม','primary')}</div></section>`;
+ }
+ function sleepOptions(){
+  const t=turn(),p=player();
+  return `<div class="sleep-options">${[6,8,10].map(h=>{
+   const s=T.sleeps[h];
+   return `<button data-do="sleep${h}" aria-pressed="${h===t.sleep}"><b>${h} ชม./คืน</b><span>เหลือ ${T.HOURS-s.time} ชม.</span><small>แรง ${Math.max(0,Math.min(100,t.baseEnergy+s.energy))} · สุข ${Math.max(0,Math.min(100,t.baseJoy+s.joy))}</small></button>`;
+  }).join('')}</div>`;
+ }
+ function receipt(){
+  const p=player(),t=turn(),last=t.log.at(-1);
+  if(!last&&!t.replied)return `<div class="sleep-line"><span>นอนคืนละ</span>
+   ${[6,8,10].map(h=>btn('sleep'+h,h+' ชม.','',`aria-pressed="${t.sleep===h}"`)).join('')}
+   <span class="quiet">${t.sleep===8?'ปกติ':'แรง '+sign(p.energy-t.baseEnergy)+' · สุข '+sign(p.joy-t.baseJoy)}</span></div>`;
+  if(!last)return '';
+  return `<div class="recent"><div role="status"><b>${safe(last.title)}</b>${last.hours+last.trip?' · −'+(last.hours+last.trip)+' ชม.':''}
+   ${Object.keys(last.delta).length?' · '+safe(describe(last.delta)):''}${last.after?para(last.after,'quip'):''}</div>
+   ${validUndo()?btn('undo','ย้อน','link'):''}</div>`;
+ }
+ function city(){
+  const p=player(),c=g.city,o=T.objective(g,p),[,place]=c.offer;
+  const who=c.taken!==null?g.people[c.taken].name:'';
+  return `<div class="city"><div>${para(c.news[0]+' · '+c.news[1])}
+   <p class="${o.met?'positive':'quiet'}">${safe(o.body)} · ${o.met?'ได้โบนัส +350 บาท':fmt(o.progress)+'/'+fmt(o.goal)+' รับ 350 บาท'}</p></div>
+   ${who?para('งานด่วน · '+who+' รับไปแล้ว','quiet'):btn('loc-job','งานด่วนที่'+places[place],'offer-link')}</div>`;
+ }
+ function billWarning(x){
+  if(x.lock||!(x.delta.cash<0))return '';
+  const p=player(),t=turn();
+  const after={...p,cur:{...t,areas:t.areas.includes(x.place)?t.areas:[...t.areas,x.place]}};
+  for(const [key,value] of Object.entries(x.delta))after[key]+=value;
+  if(x.rule.move)after.room=1-p.room;
+  if(x.rule.study)after.cur.classes++;
+  if(x.rule.relax)after.cur.breaks++;
+  const f=T.forecast(g,after);
+  return f.balance<0?'จบตอนนี้จะขาด '+baht(-f.balance):f.draw?'จะถอนเงินฝาก '+baht(f.draw)+' จ่ายบิล':'';
+ }
+ function actionRow(x,i){
+  const d=x.delta;
+  const price=d.cash&&!x.rule.transfer?`<span class="price ${d.cash<0?'cost':''}">${sign(d.cash)} บาท</span>`:'';
+  const time=x.trip?`<span class="via">รวมเดินทาง ${x.trip}</span>`:'';
+  const effect=describe(d,['cash','bank','level']);
+  const meta=[effect,x.note].filter(Boolean);
+  if(x.id==='withdraw')meta.unshift('รับ '+baht(d.cash));
+  const warning=billWarning(x);
+  if(x.id==='offer'&&x.lock)meta.pop();
+  const label=x.id==='offer'?'ด่วน · '+x.title:x.title;
+  return `<button data-do="do-${x.id}" class="act" ${x.lock?'disabled':''}>
+   <span class="num">${i?i+'.':''}</span>
+   <span class="action-main"><span><b>${safe(label)}</b>${price}</span>
+   ${tab==='quick'?`<small class="place">${places[x.place]}</small>`:''}
+   <span class="impact">${safe(meta.join(' · '))}</span>
+   ${warning?`<span class="locked">${safe(warning)}</span>`:''}
+   ${x.lock?`<span class="locked">${safe(x.lock)}</span>`:''}</span>
+   <span class="costtime">${x.total} ชม.${time}</span></button>`;
+ }
+ function townPage(){
+  const p=player(),t=turn(),all=T.activities(g);
+  const index=new Map(all.map(x=>[x.id,x]));
+  const tabs=[['quick','ทางลัด'],...Object.entries(places)];
+  const actions=tab==='quick'?['offer','shift','double','promote','class','tiffin','rest','walk'].map(id=>index.get(id)).filter(x=>x&&(x.id!=='offer'||g.city.taken===null)&&(x.id!=='promote'||!x.lock)):
+   all.filter(x=>x.place===tab).sort((a,b)=>(b.id==='offer')-(a.id==='offer'));
+  const trip=tab==='quick'?0:T.travel(g,p,tab);
+  const info=tab==='work'?'ตำแหน่งปัจจุบัน · '+roles[p.level].title:tab==='bank'?'เงินฝาก '+baht(p.bank)+' · ทำรายการได้ครั้งเดียวต่อสัปดาห์':tab==='mall'?'ของที่มี · '+(Object.keys(p.gear).map(k=>T.goods[k][0]).join(', ')||'ยังไม่มี'):tab==='home'?(p.room?'ห้องวิวคลอง':'ห้องธรรมดา')+' · ค่าเช่า '+baht(T.bills(g,p).rent):'';
+  let num=0;
+  return `${dashboard()}${receipt()}${city()}
+  <div class="district"><nav class="where" aria-label="เลือกสถานที่">${tabs.map(([id,name])=>btn('loc-'+id,name,'',`aria-pressed="${tab===id}"`)).join('')}</nav>
+  <section class="actions">
+   <div class="placehead"><strong>${tab==='quick'?'ทำอะไรดี':places[tab]}</strong><span>${tab==='quick'?'อยู่ที่'+places[t.where]+' · รวมเวลาเดินทางแล้ว':trip?'เดินทาง '+trip+' ชม. รวมในปุ่มแล้ว':t.where===tab?'คุณอยู่ที่นี่':'เดินทางฟรี'}</span></div>
+   ${para(info,'muted hint')}
+   ${!all.some(x=>!x.lock)?`<div class="exhausted">${para('ทำกิจกรรมต่อไม่ได้แล้ว')}${btn('end','สรุปสัปดาห์นี้','secondary')}</div>`:
+    actions.map(x=>actionRow(x,x.lock?0:++num)).join('')+(num?'':para('ลองเลือกย่านอื่น หรือจบสัปดาห์นี้','muted hint'))}
+  </section></div>`;
+ }
+ function eventPage(){
+  const c=g.card;
+  return `${dashboard()}${receipt()}
+   <section class="event"><div class="eyebrow">${c.origin?'จากสัปดาห์ '+c.week+' · '+safe(c.origin):'เรื่องด่วนประจำย่าน'}</div>
+   <h2>${safe(c.title)}</h2>${para(c.story)}
+   <div class="answers">${T.eventChoices(g).map((o,i)=>`<button class="answer" data-do="answer${i}" ${o.lock?'disabled':''}>
+    <b>${i+1}. ${safe(o.text)}</b><span>${[o.hours?o.hours+' ชม.':'',o.delta.cash<0?sign(o.delta.cash)+' บาท':'',o.lock].filter(Boolean).join(' · ')||'เลือกได้ทันที'}</span></button>`).join('')}</div></section>`;
+ }
+ function account(t,closed=false){
+  return `<div class="totals ledger">${pair('เงินสดต้นสัปดาห์',baht(t.start))}
+   ${t.flow.map(row=>pair(row.label,sign(row.value)+' บาท')).join('')}
+   ${closed?pair('เงินสดคงเหลือ',baht(t.cash),'sum'):pair('เงินสดตอนนี้',baht(player().cash),'sum')}</div>`;
+ }
+ function log(t){
+  return `<details class="book"><summary>กิจกรรมและผลที่ได้รับ · ${t.log.length} รายการ</summary>
+   <ol>${t.log.map(row=>`<li><b>${safe(row.title)}</b>${row.place?' · '+places[row.place]:''}
+    ${row.hours+row.trip?' · '+(row.hours+row.trip)+' ชม.':''}
+    ${para(describe(row.delta),'muted')}${row.after?para(row.after,'muted'):''}</li>`).join('')}</ol></details>`;
+ }
+ function previewBills(){
+  const p=player(),f=T.forecast(g);
+  return `<div class="totals">
+   ${pair('เงินสด',baht(p.cash))}${pair('ค่าเช่า',sign(-f.rent)+' บาท')}
+   ${f.interest?pair('ดอกเบี้ยเงินฝาก','+'+baht(f.interest)):''}
+   ${f.debt?pair('ดอกเบี้ยหนี้',sign(-f.debt)+' บาท'):''}
+   ${f.prize?pair('โบนัสประจำสัปดาห์','+'+baht(f.prize)):''}
+   ${f.draw?pair('ถอนจากเงินฝากอัตโนมัติ','+'+baht(f.draw)):''}
+   ${pair('หลังหักบิล',baht(f.balance),'sum'+(f.balance<0?' warn':''))}
+   ${pair('เงินฝากคงเหลือ',baht(p.bank-f.draw))}
+  </div>${penalty(f)}`;
+ }
+ function penalty(f){
+  const reasons=[f.food?'หิว −13':'',f.exhausted?'แรงต่ำ −10':'',f.debtLeft?'เป็นหนี้ −9':'',f.rent===1190?'ห้องวิวคลอง +6':''].filter(Boolean);
+  return reasons.length?para('ความสุข · '+reasons.join(' · '),f.change<0?'warn muted':'positive muted'):'';
+ }
+ function reportInfo(t){
+  return `<div class="totals">
+   ${pair('รายรับ','+'+baht(t.income))}${pair('รายจ่ายรวมค่าเช่า',sign(-t.expenses)+' บาท')}
+   ${t.transfer?pair('เงินโอนระหว่างบัญชี',sign(t.transfer)+' บาท'):''}
+   ${pair('เงินสดคงเหลือ',baht(t.cash),'sum'+(t.cash<0?' warn':''))}
+   ${pair('เงินฝาก',baht(t.bank))}
+   ${pair('คุณภาพชีวิตสัปดาห์นี้',t.comfort+' / 100')}</div>
+   ${penalty(t.f)}
+   ${para('นอน '+t.sleep+' · กิจกรรม '+t.activity+' · เดินทาง '+t.travel+' · เหลือ '+t.left+' = 168 ชม.','muted')}
+   <details class="book"><summary>ดูรายรับรายจ่ายทีละรายการ</summary>${account(t,true)}</details>${log(t)}`;
+ }
+ function historyPage(){
+  const p=player(),live=['event','turn'].includes(g.phase);
+  return `<section class="narrow">${subhead('บัญชีของ'+p.name)}
+   ${live?`<h3>ถ้าจบสัปดาห์ตอนนี้</h3>${previewBills()}<details class="book"><summary>รายการเงินสด</summary>${account(p.cur)}</details>${log(p.cur)}`:''}
+   ${[...p.diary].reverse().map(t=>`<details class="book"><summary>สัปดาห์ ${t.week} · เงินสด ${baht(t.cash)}</summary>${reportInfo(t)}</details>`).join('')}
+   <div class="buttons">${btn('back','กลับเข้าเกม','primary')}</div></section>`;
+ }
+ function confirmEnd(){
+  const t=turn(),f=T.forecast(g);
+  return `<section class="narrow">${subhead('จบสัปดาห์ '+g.week+' เลยไหม')}
+   ${para('เวลาที่เหลือ '+t.time+' ชม. จะไม่ยกไปสัปดาห์ถัดไป')}
+   ${previewBills()}
+   ${!f.obj.met?para('ยังไม่ได้โบนัส · '+f.obj.body,'muted'):''}
+   <div class="buttons">${btn('confirm-end','ยืนยันจบสัปดาห์','primary')}${btn('back','ใช้เวลาต่อ')}</div></section>`;
+ }
+ function report(){
+  const p=player(),t=p.diary.at(-1),last=g.slot===g.people.length-1;
+  const nextName=last?(g.week===g.weeks?'ดูผลเกม':g.mode==='solo'?'ไปสัปดาห์ '+(g.week+1):'ดูอันดับสัปดาห์นี้'):
+   g.people[g.order[g.slot+1]].bot?'ดูตาบอตถัดไป':g.mode==='local'?'ส่งต่อให้ผู้เล่นถัดไป':'เริ่มตาของคุณ';
+  return `<section class="narrow report"><div class="eyebrow">สัปดาห์ ${g.week} / ${g.weeks} · ${p.bot?'บอต':'ผู้เล่น '+(p.id+1)}</div>
+  <h2>${safe(p.name)} · ${fmt(T.score(g,p).total)} คะแนน</h2>
+  ${stats(p)}
+  ${p.bot?para(t.log.filter(r=>r.id!=='event').map(r=>r.title).join(' · '),'muted bot-log'):''}
+  ${para(t.f.prize?'ทำเป้าสำเร็จ · รับโบนัส 350 บาท':'พลาดโบนัส · '+t.f.obj.body,t.f.prize?'positive':'muted')}
+  <div class="buttons">${btn('next',nextName,'primary')}</div>
+  ${reportInfo(t)}</section>`;
+ }
+ function scores(){
+  return `<div class="scores">${T.rankings(g).map(r=>`<details>
+   <summary><span class="rank">${r.rank}.</span><span>${safe(r.name)}${r.bot?' · บอต':''}</span><b>${fmt(r.total)}</b></summary>
+   <div class="totals">${r.lines.map(([n,v,m])=>pair(n,v+' / '+m)).join('')}
+    ${pair('เงินสุทธิที่สร้าง',baht(r.capital))}
+   </div></details>`).join('')}</div>
+   <details class="book"><summary>วิธีคิดคะแนนเต็ม 1,000</summary>${scoreInfo()}</details>`;
+ }
+ function rankingPage(){
+  return `<section class="narrow">${subhead('ตารางคะแนน')}${scores()}
+  ${para('คะแนนคุณภาพชีวิตจะเพิ่มเมื่อจบสัปดาห์ กดชื่อเพื่อดูคะแนนแยก','muted')}
+  <div class="buttons">${btn('back','กลับเข้าเกม','primary')}</div></section>`;
+ }
+ function round(){
+  const next=g.people[g.week%g.people.length];
+  return `<section class="narrow"><div class="eyebrow">ครบทุกคนแล้ว</div><h2>อันดับหลังสัปดาห์ ${g.week}</h2>
+  ${scores()}${para('ตาแรกสัปดาห์หน้า · '+next.name,'muted')}
+  <div class="buttons">${btn('next','ไปสัปดาห์ '+(g.week+1),'primary')}</div></section>`;
+ }
+ function finish(){
+  const r=T.rankings(g),lead=r.filter(x=>x.rank===1),solo=g.mode==='solo';
+  const title=solo?(lead[0].total>=650?'ผ่านเป้าแล้ว!':'อีก '+(650-lead[0].total)+' คะแนนจะถึงเป้า'):
+   lead.length>1?'อันดับหนึ่งร่วม · '+lead.map(x=>x.name).join(' และ '):lead[0].name+' ชนะ!';
+  return `<section class="narrow"><div class="eyebrow">จบเกม · ${g.weeks} สัปดาห์</div><h2>${safe(title)}</h2>
+   <p class="result-number"><b>${fmt(lead[0].total)}</b> / 1,000</p>
+   ${solo?para('สถิติเล่นเดี่ยว '+g.weeks+' สัปดาห์ในเครื่องนี้ · '+fmt(best[g.weeks]||lead[0].total)+' คะแนน','muted'):''}
+   ${scores()}<div class="buttons">${btn('again','เล่นตารางเดิมอีกครั้ง','primary')}${btn('home','หน้าหลัก')}</div>
+   <details class="book"><summary>ย้อนดูสรุปรายสัปดาห์</summary>
+   ${g.people.map(p=>`<h3>${safe(p.name)}</h3>${p.diary.map(t=>`<details><summary>สัปดาห์ ${t.week} · ${baht(t.cash)}</summary>${reportInfo(t)}</details>`).join('')}`).join('')}</details>
+  </section>`;
+ }
+ function handoff(){
+  const p=player();
+  return `<section class="narrow pass"><div class="eyebrow">สัปดาห์ ${g.week} / ${g.weeks} · ตาที่ ${g.slot+1} จาก ${g.people.length}</div>
+   <h2>ถึงตา${safe(p.name)}</h2>${para('ผู้เล่น '+(p.id+1)+' · รับเครื่องแล้วค่อยกดเริ่ม','muted')}
+   <div class="buttons">${btn('ready','เริ่มตาของฉัน','primary')}</div></section>`;
+ }
+ function main(){
+  if(panel==='help')return help();
+  if(panel==='setup')return setup();
+  if(panel==='replace')return `<section class="narrow">${subhead('เริ่มเกมใหม่ไหม')}
+   <p>เกมที่บันทึกไว้ในสัปดาห์ ${stored.game.week} จะถูกแทนที่</p>
+   <div class="buttons">${btn('accept','เริ่มเกมใหม่','primary')}${btn('resume','กลับไปเล่นเกมเดิม')}</div></section>`;
+  if(panel==='history')return historyPage();
+  if(panel==='end')return confirmEnd();
+  if(panel==='time')return sleepPanel();
+  if(panel==='ranking')return rankingPage();
+  if(!g)return menu();
+  if(g.phase==='pass')return handoff();
+  return header()+({turn:townPage,event:eventPage,report,round,final:finish}[g.phase])();
+ }
+ function show(stay=false){
+  const oldY=root.scrollTop;
+  root.innerHTML=(message?para(message,'warn notice'):'')+main()+(volatile?para('บันทึกอัตโนมัติไม่ได้ เล่นต่อได้จนกว่าจะปิดหน้านี้','warn muted'):recovered?para('กู้เกมจากสำเนาสำรองแล้ว','muted'):'');
+  root.classList.toggle('in-play',!!g&&!panel&&['turn','event'].includes(g.phase));
+  if(!stay){
+   root.focus({preventScroll:true});root.scrollTop=0;window.scrollTo(0,0);
+  }else root.scrollTop=oldY;
+ }
+ function dispatch(id){
+  if(busy)return;busy=true;message='';
+  try{
+   if(id==='home'||id==='back'){if(id==='home'){g=null;data=null}panel='';pending=null;show();return}
+   if(id==='resume'){if(!stored)return;g=stored.game;data=stored.data;panel='';pending=null;tab='quick';show();return}
+   if(id==='demo'){request({mode:'solo',weeks:4,names:['คุณ'],seed:seed()});return}
+   if(id==='accept'&&pending){start(pending);return}
+   if(id==='again'){start(data.config);return}
+   if(['solo','local','cpu'].includes(id)){mode=id;count=mode==='solo'?1:2;weeks=4;panel='setup';show();return}
+   if(id.startsWith('count-')||id.startsWith('weeks-')||id.startsWith('level-')){
+    const val=Number(id.slice(6));
+    if(id.startsWith('count-'))count=val;else if(id.startsWith('level-'))difficulty=val;else weeks=val;
+    show(true);root.querySelector('[data-do="'+id+'"]')?.focus({preventScroll:true});return
+   }
+   if(['help','time','ranking','history'].includes(id)){panel=id;show();return}
+   if(id==='end'){if(turn().time>0){panel='end';show()}else play('end');return}
+   if(id==='confirm-end'){play('end');return}
+   if(id==='undo'&&validUndo()){
+    data={...data,moves:data.moves.slice(0,-1)};g=T.restore(data);save();show();return
+   }
+   if(id.startsWith('loc-')){
+    tab=id==='loc-job'?g.city.offer[1]:id.slice(4);
+    show(true);const selected=root.querySelector('[data-do="loc-'+tab+'"]');
+    selected?.focus({preventScroll:true});
+    if(selected&&selected.getBoundingClientRect().top<root.querySelector('.hud').getBoundingClientRect().bottom)selected.scrollIntoView({block:'center'});
+    return;
+   }
+   if(id.startsWith('do-')){play(id.slice(3));return}
+   if(['ready','next','answer0','answer1','sleep6','sleep8','sleep10'].includes(id))play(id);
+  }catch(e){message=e.message;show()}
+  finally{busy=false}
+ }
+ root.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-do]');if(b&&!b.disabled)dispatch(b.dataset.do);
+ });
+ root.addEventListener('input',e=>{
+  if(e.target.dataset.person!=null)names[Number(e.target.dataset.person)]=e.target.value;
+ });
+ root.addEventListener('submit',e=>{
+  e.preventDefault();if(e.target.id!=='settings')return;
+  const list=Array.from({length:count},(_,i)=>{
+   if(mode==='cpu'&&i)return ['','ปังปอนด์','มิ้น','เต้าหู้'][i];
+   return names[i].trim()||(mode==='local'?'ผู้เล่น '+(i+1):'คุณ');
+  });
+  if(new Set(list.map(s=>s.toLowerCase())).size!==list.length){message='ตั้งชื่อผู้เล่นให้ต่างกัน จะได้รู้ว่าเป็นตาใคร';show();return}
+  try{request({mode,names:list,weeks,difficulty,seed:seed()})}catch(e){message=e.message;show()}
+ });
+ document.addEventListener('keydown',e=>{
+  if(e.isComposing||e.defaultPrevented||e.repeat||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.key==='Escape'&&panel){dispatch('back');return}
+  if(panel||!g||e.target.closest('input,textarea,select,[contenteditable]')||!/^[1-9]$/.test(e.key))return;
+  const b=g.phase==='event'?root.querySelector('[data-do="answer'+(Number(e.key)-1)+'"]'):root.querySelectorAll('.act:not(:disabled)')[Number(e.key)-1];
+  if(b&&!b.disabled){e.preventDefault();b.click()}
+ });
+ function launchLink(){
+  const route=location.hash;
+  if(!['#demo','#friends','#bots'].includes(route))return false;
+  try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+  if(route==='#demo'&&stored?.game.mode==='solo'&&stored.game.weeks===4&&stored.game.phase!=='final'){
+   dispatch('resume');return true
+  }
+  if(g){g=null;data=null;pending=null;panel=''}
+  dispatch(route==='#demo'?'demo':route==='#friends'?'local':'cpu');
+  return true;
+ }
+ window.addEventListener('hashchange',launchLink);
+ read();if(!launchLink())show();
 })();
 </script>
 </body>
