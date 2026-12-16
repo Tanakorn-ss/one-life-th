@@ -1118,12 +1118,10 @@ function manage(){
 }
 function custom(){
  return `<h2>เริ่มชีวิตแบบระบุรหัส</h2>
- 
  <form id="setup"><label for="who">ชื่อเล่น</label><input autocomplete="off" id="who" maxlength="24" placeholder="เว้นว่างเพื่อสุ่มชื่อ" value="${safe(data.name)}">
  <label for="code">รหัสเกิด</label><input inputmode="numeric" id="code" maxlength="10" value="${g.seed}">
  <div class="actions"><button type="submit" class="primary">ดูครอบครัวนี้</button>${btn('back','ยกเลิก')}</div><output class="issue" id="formError" role="alert"></output></form>
  <hr><h3>ลองชีวิตตัวอย่าง</h3>
- 
  <div class="choices compact">
  ${row('sample-116',0,'ต้นกล้า · รหัส 116','ลองเปลี่ยนวัยเด็ก แล้วดูผลตอน 18')}
  ${row('sample-13',0,'อุ่น · รหัส 13','ถูกไล่ออกจากบ้านตอน 18')}
