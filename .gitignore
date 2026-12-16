@@ -1,0 +1,10 @@
+.codex/
+.angysync/
+.angysync*
+.env
+.env.*
+node_modules/
+angysync-outputs/
+BRIEF.md
+check-*.cjs
+*.revision
